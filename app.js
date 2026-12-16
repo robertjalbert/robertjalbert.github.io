@@ -57,7 +57,8 @@
     if (cfg.links) {
       document.getElementById("upworkBtn").href = cfg.links.upwork || "#";
       document.getElementById("fiverrBtn").href = cfg.links.fiverr || "#";
-      document.getElementById("ytPortfolioLink").href = cfg.links.youtube || "#";
+      const ytEl = document.getElementById("ytPortfolioLink");
+      if (ytEl && cfg.links.youtube) ytEl.href = cfg.links.youtube;
       document.getElementById("flickrLink").href = cfg.links.flickr || "#";
       document.getElementById("pixotoLink").href = cfg.links.pixoto || "#";
     }

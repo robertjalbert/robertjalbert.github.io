@@ -15,7 +15,6 @@ window.SITE_CONFIG = {
   links: {
     upwork: "https://www.upwork.com/freelancers/~01b15dea4cf2e2ba3a",
     fiverr: "https://www.fiverr.com/robertalbert696",
-    youtube: "https://www.youtube.com/@robertalbert7083",
     flickr: "https://www.flickr.com/photos/robertalbert/",
     pixoto: "https://www.pixoto.com/r0bb133"
   },

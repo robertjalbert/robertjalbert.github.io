@@ -1,11 +1,10 @@
 /* ==========================================================================
-   ROBERT ALBERT — PERSONAL SHOWROOM, GALLERY & HIDDEN STUDIO LOGIC
-   Count-Up Brag Strip • Scroll Reveals • Video/GIF/Image Cards • Reading Room
+   ROBERT ALBERT — PERSONAL SHOWROOM, FLEX REEL, GALLERY & HIDDEN STUDIO (v4)
    ========================================================================== */
 
 (function () {
-  const DRAFT_PROJECTS_KEY = "ra_showroom_added_projects_v2";
-  const DRAFT_POEMS_KEY = "ra_showroom_added_poems_v2";
+  const DRAFT_PROJECTS_KEY = "ra_showroom_added_projects_v3";
+  const DRAFT_POEMS_KEY = "ra_showroom_added_poems_v3";
   const THEME_KEY = "ra_portfolio_theme";
 
   const savedDraftProjects = JSON.parse(localStorage.getItem(DRAFT_PROJECTS_KEY) || "[]");
@@ -18,7 +17,7 @@
   let activeStatus = "ALL";
   let activeCategory = "ALL";
   let searchQuery = "";
-  let poemFontRem = 1.8;
+  let poemFontRem = 1.7;
 
   function esc(str) {
     return String(str || "").replace(/[&<>"']/g, function (c) {
@@ -27,7 +26,7 @@
   }
 
   // ========================================================================
-  // 1. THEME TOGGLE (Smooth Dark / Light Transitions)
+  // 1. THEME TOGGLE
   // ========================================================================
   const savedTheme = localStorage.getItem(THEME_KEY) || "dark";
   document.documentElement.setAttribute("data-theme", savedTheme);
@@ -50,7 +49,7 @@
   });
 
   // ========================================================================
-  // 2. SCROLL-REVEAL OBSERVER & "BY THE NUMBERS" COUNT-UP ANIMATION
+  // 2. SCROLL-REVEAL & COUNT-UP BRAG STRIP
   // ========================================================================
   const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -96,7 +95,6 @@
         const start = performance.now();
         function tick(now) {
           const elapsed = Math.min((now - start) / duration, 1);
-          // Smooth quartic ease-out
           const eased = 1 - Math.pow(1 - elapsed, 4);
           const current = Math.round(eased * target);
           el.textContent = current + suffix;
@@ -117,13 +115,13 @@
           bragObserver.disconnect();
         }
       },
-      { threshold: 0.3 }
+      { threshold: 0.25 }
     );
     bragObserver.observe(strip);
   }
 
   // ========================================================================
-  // 3. HEADER / FOOTER HYDRATION
+  // 3. HERO, FLEX REEL & LINKS HYDRATION
   // ========================================================================
   function initHeroAndLinks() {
     const cfg = window.SITE_CONFIG || {};
@@ -138,10 +136,25 @@
       if (fl && cfg.links.flickr) fl.href = cfg.links.flickr;
       if (px && cfg.links.pixoto) px.href = cfg.links.pixoto;
     }
+
+    const flexGrid = document.getElementById("flexReelGrid");
+    if (flexGrid && cfg.flexHighlights) {
+      flexGrid.innerHTML = cfg.flexHighlights
+        .map(function (f, i) {
+          return (
+            '<div class="flex-card reveal" style="--reveal-delay:' + i * 60 + 'ms">' +
+            '<div class="flex-icon" aria-hidden="true">' + esc(f.icon) + "</div>" +
+            "<div><h3>" + esc(f.title) + "</h3><p>" + esc(f.text) + "</p></div>" +
+            "</div>"
+          );
+        })
+        .join("");
+      observeReveals(flexGrid);
+    }
   }
 
   // ========================================================================
-  // 4. PROJECTS & LAB SHOWROOM (Media Thumbnails + Subtle Tech Tags)
+  // 4. PROJECTS & LAB SHOWROOM
   // ========================================================================
   function statusLabel(st) {
     if (st === "COMPLETED") return { text: "Completed", cls: "sb-done" };
@@ -287,7 +300,7 @@
             : "") +
           '<div class="pcard-foot">' +
           "<span>" + esc(p.timeline || "") + "</span>" +
-          '<span class="read-more">View Story →</span>' +
+          '<span class="read-more">Full Story →</span>' +
           "</div>" +
           "</div>" +
           "</div>" +
@@ -310,7 +323,6 @@
     observeReveals(grid);
   }
 
-  // Project Story Modal
   function openDetailModal(pid) {
     const p = allProjects.find(function (item) { return item.id === pid; });
     if (!p) return;
@@ -342,7 +354,7 @@
 
     if (p.highlights && p.highlights.length) {
       html +=
-        '<div class="modal-section-lbl">How It Came Together</div>' +
+        '<div class="modal-section-lbl">How I Built It</div>' +
         '<ul class="modal-list">' +
         p.highlights.map(function (h) { return "<li>" + esc(h) + "</li>"; }).join("") +
         "</ul>";
@@ -350,7 +362,7 @@
 
     if (p.engineeringWins && p.engineeringWins.length) {
       html +=
-        '<div class="modal-section-lbl">Cool Problems Solved</div>' +
+        '<div class="modal-section-lbl">Wildest Problems Solved</div>' +
         '<ul class="modal-list">' +
         p.engineeringWins.map(function (w) { return "<li>" + esc(w) + "</li>"; }).join("") +
         "</ul>";
@@ -389,28 +401,62 @@
   };
 
   // ========================================================================
-  // 5. FRAMED URDU POETRY GALLERY & READING ROOM MODAL + VISUAL SHOWCASE
+  // 5. POETRY & ORIGINAL PHOTOGRAPHY GALLERY + READING ROOM MODAL
   // ========================================================================
+  function renderPoemBodyPreview(poem) {
+    if (poem.lang === "en" && poem.englishStanzas && poem.englishStanzas.length) {
+      const firstStanza = poem.englishStanzas[0] || [];
+      return (
+        '<div class="poem-english-preview">' +
+        "<p>" + firstStanza.map(esc).join("<br/>") + "</p>" +
+        (poem.englishStanzas.length > 1
+          ? '<div style="font-size:0.8rem;color:var(--gold);font-style:italic;">+ ' +
+            (poem.englishStanzas.length - 1) +
+            " more stanzas — tap to read full poem</div>"
+          : "") +
+        "</div>"
+      );
+    }
+    return (
+      '<div class="poem-verses-canvas" lang="ur" dir="rtl">' +
+      (poem.urduLines || []).map(function (line) { return '<div class="verse-line">' + esc(line) + "</div>"; }).join("") +
+      "</div>" +
+      (poem.romanLines && poem.romanLines.length
+        ? '<div class="poem-roman-couplet">' + poem.romanLines.map(esc).join("<br/>") + "</div>"
+        : "")
+    );
+  }
+
   function renderArt() {
     const pGrid = document.getElementById("poetryGrid");
     pGrid.innerHTML = (artData.poetry || [])
       .map(function (poem, idx) {
+        const photoHtml = poem.photo
+          ? '<div class="poem-photo-wrap">' +
+            '<img src="' + esc(poem.photo) + '" alt="' + esc(poem.photoCredit || poem.titleRoman) + '" loading="lazy" />' +
+            '<span class="shot-by-badge">📷 ' + esc(poem.photoCredit || "Shot by Robert Albert") + "</span>" +
+            "</div>"
+          : "";
+
         return (
-          '<article class="poem-frame reveal" data-poem-idx="' + idx + '" tabindex="0" role="button" aria-label="Read ' + esc(poem.titleRoman) + '">' +
+          '<article class="poem-frame reveal" style="--reveal-delay:' + idx * 70 + 'ms" data-poem-idx="' + idx + '" tabindex="0" role="button" aria-label="Read ' + esc(poem.titleRoman) + '">' +
           '<div class="poem-mat">' +
+          photoHtml +
+          '<div class="poem-body-pad">' +
+          "<div>" +
           '<div class="poem-header-bar">' +
           "<div>" +
-          '<h3 class="poem-roman-title">' + esc(poem.titleRoman) + (poem.titleEnglish ? " — " + esc(poem.titleEnglish) : "") + "</h3>" +
-          '<div class="poem-meta">' + esc(poem.form || "Urdu Verse") + (poem.date ? " • " + esc(poem.date) : "") + "</div>" +
+          '<h3 class="poem-roman-title">' + esc(poem.titleRoman) + "</h3>" +
+          '<div class="poem-meta">' + esc(poem.form || "Original Verse") + (poem.date ? " • " + esc(poem.date) : "") + "</div>" +
           "</div>" +
-          '<div class="poem-urdu-title" lang="ur" dir="rtl">' + esc(poem.titleUrdu) + "</div>" +
+          (poem.titleUrdu ? '<div class="poem-urdu-title" lang="ur" dir="rtl">' + esc(poem.titleUrdu) + "</div>" : "") +
           "</div>" +
-          '<div class="poem-verses-canvas" lang="ur" dir="rtl">' +
-          (poem.urduLines || []).map(function (line) { return '<div class="verse-line">' + esc(line) + "</div>"; }).join("") +
+          renderPoemBodyPreview(poem) +
           "</div>" +
           '<div class="poem-frame-footer">' +
-          "<span>" + esc(poem.note ? poem.note.slice(0, 72) + (poem.note.length > 72 ? "…" : "") : "Original Urdu Verse") + "</span>" +
-          '<span class="expand-poem-cta">Open Reading Room ↗</span>' +
+          "<span>" + esc(poem.note ? poem.note.slice(0, 62) + (poem.note.length > 62 ? "…" : "") : "100% Original") + "</span>" +
+          '<span class="expand-poem-cta">Open Full Artwork ↗</span>' +
+          "</div>" +
           "</div>" +
           "</div>" +
           "</article>"
@@ -476,15 +522,40 @@
     const modal = document.getElementById("poetryModal");
     modal.style.setProperty("--poem-modal-size", poemFontRem + "rem");
 
+    const photoBlock = poem.photo
+      ? '<div class="reading-room-photo"><img src="' + esc(poem.photo) + '" alt="' + esc(poem.titleRoman) + '" /></div>' +
+        '<div class="reading-room-credit">📷 ' + esc(poem.photoCredit || "Original Photograph Shot by Robert Albert") + "</div>"
+      : "";
+
+    let versesBlock = "";
+    if (poem.lang === "en" && poem.englishStanzas) {
+      versesBlock =
+        '<h2 class="reading-room-en-title">' + esc(poem.titleRoman) + "</h2>" +
+        '<div class="reading-room-sub">' + esc(poem.form || "Original Poem") + (poem.date ? " • " + esc(poem.date) : "") + "</div>" +
+        '<div class="reading-room-en-verses">' +
+        poem.englishStanzas
+          .map(function (stanza) {
+            return '<div class="stanza">' + stanza.map(esc).join("<br/>") + "</div>";
+          })
+          .join("") +
+        (poem.signature ? '<div class="reading-room-signature">' + esc(poem.signature) + "</div>" : "") +
+        "</div>";
+    } else {
+      versesBlock =
+        (poem.titleUrdu ? '<h2 class="reading-room-urdu-title" lang="ur" dir="rtl">' + esc(poem.titleUrdu) + "</h2>" : "") +
+        '<div class="reading-room-sub"><strong>' + esc(poem.titleRoman) + (poem.titleEnglish ? " — " + esc(poem.titleEnglish) : "") + "</strong> • " +
+        esc(poem.form || "Urdu Verse") + (poem.date ? " • " + esc(poem.date) : "") + "</div>" +
+        '<div class="reading-room-verses" lang="ur" dir="rtl">' +
+        (poem.urduLines || []).map(function (l) { return '<div style="margin-bottom:8px;">' + esc(l) + "</div>"; }).join("") +
+        "</div>" +
+        (poem.romanLines && poem.romanLines.length
+          ? '<div class="poem-roman-couplet" style="margin-bottom:14px;">' + poem.romanLines.map(esc).join("<br/>") + "</div>"
+          : "");
+    }
+
     document.getElementById("poetryModalBody").innerHTML =
-      '<h2 class="reading-room-urdu-title" lang="ur" dir="rtl">' + esc(poem.titleUrdu) + "</h2>" +
-      '<div class="reading-room-sub">' +
-      "<strong>" + esc(poem.titleRoman) + (poem.titleEnglish ? " — " + esc(poem.titleEnglish) : "") + "</strong>" +
-      " • " + esc(poem.form || "Urdu Verse") + (poem.date ? " • " + esc(poem.date) : "") +
-      "</div>" +
-      '<div class="reading-room-verses" lang="ur" dir="rtl">' +
-      (poem.urduLines || []).map(function (l) { return '<div style="margin-bottom:10px;">' + esc(l) + "</div>"; }).join("") +
-      "</div>" +
+      photoBlock +
+      versesBlock +
       (poem.note ? '<div class="reading-room-note">' + esc(poem.note) + "</div>" : "");
 
     modal.classList.add("open");
@@ -495,7 +566,7 @@
   };
 
   window.adjustPoemFont = function (delta) {
-    poemFontRem = Math.max(1.3, Math.min(2.6, +(poemFontRem + delta).toFixed(2)));
+    poemFontRem = Math.max(1.25, Math.min(2.6, +(poemFontRem + delta).toFixed(2)));
     document.getElementById("poetryModal").style.setProperty("--poem-modal-size", poemFontRem + "rem");
   };
 
@@ -561,19 +632,26 @@
 
   window.addPoemFromAuthor = function () {
     const titleUrdu = document.getElementById("auTitleUrdu").value.trim();
+    const titleRoman = document.getElementById("auTitleRoman").value.trim();
+    const lang = document.getElementById("auLang").value;
+    const photo = document.getElementById("auPhoto").value.trim();
     const lines = document.getElementById("auLines").value.split("\n").map(function (s) { return s.trim(); }).filter(Boolean);
-    if (!titleUrdu || !lines.length) {
-      alert("Please enter an Urdu title and at least one verse line.");
+    if ((!titleUrdu && !titleRoman) || !lines.length) {
+      alert("Please enter a title and at least one verse line.");
       return;
     }
     const newPoem = {
       id: "A-" + String((artData.poetry || []).length + 1).padStart(2, "0"),
+      lang: lang,
       titleUrdu: titleUrdu,
-      titleRoman: document.getElementById("auTitleRoman").value.trim() || "Urdu Poem",
+      titleRoman: titleRoman || "Original Verse",
       titleEnglish: "",
-      form: document.getElementById("auForm").value.trim() || "Nazm / Ghazal",
+      form: document.getElementById("auForm").value.trim() || "Original Verse",
       date: document.getElementById("auDate").value.trim() || "",
-      urduLines: lines,
+      photo: photo,
+      photoCredit: photo ? "Original Photograph Shot by Robert Albert" : "",
+      urduLines: lang === "ur" ? lines : [],
+      englishStanzas: lang === "en" ? [lines] : undefined,
       note: document.getElementById("auNote").value.trim()
     };
 
@@ -609,7 +687,6 @@
     triggerDownload("art.js", content);
   };
 
-  // Global Keyboard Shortcuts: Escape (close modals) & Ctrl/Cmd + Shift + A (Author Studio)
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") {
       closeDetailModal();

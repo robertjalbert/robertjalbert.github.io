@@ -480,10 +480,19 @@
     // Cinematography Showcase
     if (artData.cinemaPreview) {
       document.getElementById("cinemaHeroMedia").innerHTML =
-        '<div class="panel-hero-thumb"><img src="' + esc(artData.cinemaPreview) + '" alt="Atmospheric cinematography frame" loading="lazy" /></div>';
+        '<div class="panel-hero-thumb"><img src="' + esc(artData.cinemaPreview) + '" alt="Still frame from Dedaar official music video (2:52)" loading="lazy" /></div>';
     }
     document.getElementById("cinemaList").innerHTML = (artData.cinematography || [])
       .map(function (c) {
+        if (c.url) {
+          return (
+            '<a class="cinema-item cinema-link-card" href="' + esc(c.url) + '" target="_blank" rel="noopener">' +
+            '<div class="cinema-title-row"><span>' + esc(c.title) + '</span><span class="cinema-watch-group"><span class="watch-pill">▶ Watch ↗</span><span class="cinema-year">' + esc(c.year) + "</span></span></div>" +
+            '<div class="cinema-meta">' + esc(c.role) + " • " + esc(c.gear) + "</div>" +
+            '<p class="cinema-desc">' + esc(c.desc) + "</p>" +
+            "</a>"
+          );
+        }
         return (
           '<div class="cinema-item">' +
           '<div class="cinema-title-row"><span>' + esc(c.title) + '</span><span class="cinema-year">' + esc(c.year) + "</span></div>" +

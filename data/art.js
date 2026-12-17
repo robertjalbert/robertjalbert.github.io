@@ -83,13 +83,14 @@ window.ART_DATA = {
         "An introspective piece on quiet hours, memory, and the moments when time seems to stand still."
     }
   ],
-  cinemaPreview: "assets/previews/cinema-neonoir.jpg",
+  cinemaPreview: "assets/previews/dedaar-252.jpg",
   cinematography: [
     {
       title: "\"Dedaar\" — Official Music Video",
       year: "2024",
       role: "Lead Cinematographer & Editor",
       gear: "Sony Mirrorless • Premiere Pro",
+      url: "https://www.youtube.com/watch?v=UTL6ww3-BvQ&list=RDUTL6ww3-BvQ&start_radio=1",
       desc: "Shot and graded an entire official music video—low-light prime-lens cinematography, live focus pulls, multi-track sync, and narrative color."
     },
     {
@@ -97,6 +98,7 @@ window.ART_DATA = {
       year: "2015",
       role: "Director & Editor",
       gear: "Slow-Shutter Narrative Cinema",
+      url: "",
       desc: "Directed and cut a conceptual narrative short blending deliberate slow-shutter motion trails with seamless visual transitions."
     },
     {
@@ -104,11 +106,12 @@ window.ART_DATA = {
       year: "2014",
       role: "Technical Director",
       gear: "Multi-Location Production",
+      url: "https://www.youtube.com/watch?v=TT_tMkWm8zQ",
       desc: "Ran full field capture and post-production on legacy hardware that had no business rendering high-res footage—and shipped it anyway."
     }
   ],
   photography: {
-    preview: "assets/previews/pakistan-mountains.jpg",
+    preview: "assets/previews/original-photography-hero.jpg",
     summary:
       "Thirteen years chasing light from Northern Pakistan's glacial valleys to split-second tent-pegging gallops, moody twilight skies, and high-contrast monochrome portraits—winning 25 international awards along the way.",
     gear: ["Canon EOS 1200D", "50mm f/1.8 Prime", "55-250mm Telephoto", "Lightroom Grading"],

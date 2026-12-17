@@ -657,8 +657,24 @@ html[data-theme="light"] .pcard-media::after {
 .photo-summary { font-size: 0.91rem; color: var(--text-muted); margin: 0 0 16px; }
 .cinema-list { display: flex; flex-direction: column; gap: 11px; }
 .cinema-item {
+  display: block;
+  text-decoration: none;
+  color: inherit;
   padding: 13px 15px; border-radius: 12px;
   background: var(--bg-alt); border: 1px solid var(--border);
+  transition: border-color 0.18s ease, transform 0.18s ease;
+}
+.cinema-link-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+.cinema-watch-group {
+  display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0;
+}
+.watch-pill {
+  font-size: 0.72rem; font-weight: 700; color: var(--accent);
+  background: rgba(79, 140, 255, 0.12); border: 1px solid rgba(79, 140, 255, 0.32);
+  padding: 2px 8px; border-radius: 999px; white-space: nowrap;
 }
 .cinema-title-row {
   display: flex; justify-content: space-between; gap: 8px;

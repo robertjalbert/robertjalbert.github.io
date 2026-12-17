@@ -1,13 +1,13 @@
 /* ==========================================================================
-   ROBERT ALBERT — PORTFOLIO INTERACTIVE APP & AUTHOR STUDIO
+   ROBERT ALBERT — PERSONAL SHOWROOM, GALLERY & HIDDEN STUDIO LOGIC
+   Count-Up Brag Strip • Scroll Reveals • Video/GIF/Image Cards • Reading Room
    ========================================================================== */
 
 (function () {
-  const DRAFT_PROJECTS_KEY = "ra_portfolio_added_projects_v1";
-  const DRAFT_POEMS_KEY = "ra_portfolio_added_poems_v1";
+  const DRAFT_PROJECTS_KEY = "ra_showroom_added_projects_v2";
+  const DRAFT_POEMS_KEY = "ra_showroom_added_poems_v2";
   const THEME_KEY = "ra_portfolio_theme";
 
-  // Merge base data with any browser-added author drafts
   const savedDraftProjects = JSON.parse(localStorage.getItem(DRAFT_PROJECTS_KEY) || "[]");
   const savedDraftPoems = JSON.parse(localStorage.getItem(DRAFT_POEMS_KEY) || "[]");
 
@@ -18,6 +18,7 @@
   let activeStatus = "ALL";
   let activeCategory = "ALL";
   let searchQuery = "";
+  let poemFontRem = 1.8;
 
   function esc(str) {
     return String(str || "").replace(/[&<>"']/g, function (c) {
@@ -25,13 +26,15 @@
     });
   }
 
-  // Theme Initialization
+  // ========================================================================
+  // 1. THEME TOGGLE (Smooth Dark / Light Transitions)
+  // ========================================================================
   const savedTheme = localStorage.getItem(THEME_KEY) || "dark";
   document.documentElement.setAttribute("data-theme", savedTheme);
   document.getElementById("themeToggle").addEventListener("click", function () {
-    const cur = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
-    document.documentElement.setAttribute("data-theme", cur);
-    localStorage.setItem(THEME_KEY, cur);
+    const next = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", next);
+    localStorage.setItem(THEME_KEY, next);
   });
 
   // Mobile Menu
@@ -46,55 +49,126 @@
     });
   });
 
-  // Hydrate Static Config
-  function initSiteHeaderAndFooter() {
+  // ========================================================================
+  // 2. SCROLL-REVEAL OBSERVER & "BY THE NUMBERS" COUNT-UP ANIMATION
+  // ========================================================================
+  const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const revealObserver = new IntersectionObserver(
+    function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("revealed");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
+  );
+
+  function observeReveals(root) {
+    (root || document).querySelectorAll(".reveal:not(.revealed)").forEach(function (el) {
+      if (reducedMotion) {
+        el.classList.add("revealed");
+      } else {
+        revealObserver.observe(el);
+      }
+    });
+  }
+
+  function initBragCountUp() {
+    const strip = document.getElementById("bragStrip");
+    if (!strip) return;
+    let counted = false;
+
+    function runCounters() {
+      if (counted) return;
+      counted = true;
+      const nums = strip.querySelectorAll(".brag-number");
+      nums.forEach(function (el) {
+        const target = parseInt(el.getAttribute("data-target") || "0", 10);
+        const suffix = el.getAttribute("data-suffix") || "";
+        if (reducedMotion) {
+          el.textContent = target + suffix;
+          return;
+        }
+        const duration = 1550;
+        const start = performance.now();
+        function tick(now) {
+          const elapsed = Math.min((now - start) / duration, 1);
+          // Smooth quartic ease-out
+          const eased = 1 - Math.pow(1 - elapsed, 4);
+          const current = Math.round(eased * target);
+          el.textContent = current + suffix;
+          if (elapsed < 1) {
+            requestAnimationFrame(tick);
+          } else {
+            el.textContent = target + suffix;
+          }
+        }
+        requestAnimationFrame(tick);
+      });
+    }
+
+    const bragObserver = new IntersectionObserver(
+      function (entries) {
+        if (entries[0] && entries[0].isIntersecting) {
+          runCounters();
+          bragObserver.disconnect();
+        }
+      },
+      { threshold: 0.3 }
+    );
+    bragObserver.observe(strip);
+  }
+
+  // ========================================================================
+  // 3. HEADER / FOOTER HYDRATION
+  // ========================================================================
+  function initHeroAndLinks() {
     const cfg = window.SITE_CONFIG || {};
-    if (cfg.availability) document.getElementById("heroAvailability").textContent = cfg.availability;
+    if (cfg.vibe) document.getElementById("heroVibe").textContent = cfg.vibe;
     if (cfg.heroHeadline) document.getElementById("heroHeadline").textContent = cfg.heroHeadline;
     if (cfg.heroSubheadline) document.getElementById("heroSubheadline").textContent = cfg.heroSubheadline;
     document.getElementById("yearSpan").textContent = new Date().getFullYear();
 
     if (cfg.links) {
-      document.getElementById("upworkBtn").href = cfg.links.upwork || "#";
-      document.getElementById("fiverrBtn").href = cfg.links.fiverr || "#";
-      const ytEl = document.getElementById("ytPortfolioLink");
-      if (ytEl && cfg.links.youtube) ytEl.href = cfg.links.youtube;
-      document.getElementById("flickrLink").href = cfg.links.flickr || "#";
-      document.getElementById("pixotoLink").href = cfg.links.pixoto || "#";
+      const fl = document.getElementById("flickrLink");
+      const px = document.getElementById("pixotoLink");
+      if (fl && cfg.links.flickr) fl.href = cfg.links.flickr;
+      if (px && cfg.links.pixoto) px.href = cfg.links.pixoto;
     }
-
-    // Metrics
-    const mGrid = document.getElementById("metricsGrid");
-    mGrid.innerHTML = (cfg.metrics || [])
-      .map(function (m) {
-        return (
-          '<div class="metric-card">' +
-          '<div class="metric-val">' + esc(m.value) + "</div>" +
-          '<div class="metric-lbl">' + esc(m.label) + "</div>" +
-          "</div>"
-        );
-      })
-      .join("");
-
-    // Services
-    const sGrid = document.getElementById("servicesGrid");
-    sGrid.innerHTML = (cfg.services || [])
-      .map(function (s) {
-        return (
-          '<div class="service-card">' +
-          "<div><h3>" + esc(s.title) + "</h3><p>" + esc(s.desc) + "</p></div>" +
-          '<div class="tag-row">' +
-          (s.tags || []).map(function (t) { return '<span class="tag">' + esc(t) + "</span>"; }).join("") +
-          "</div></div>"
-        );
-      })
-      .join("");
   }
 
+  // ========================================================================
+  // 4. PROJECTS & LAB SHOWROOM (Media Thumbnails + Subtle Tech Tags)
+  // ========================================================================
   function statusLabel(st) {
     if (st === "COMPLETED") return { text: "Completed", cls: "sb-done" };
     if (st === "UNDER PROCESS") return { text: "In the Lab", cls: "sb-wip" };
-    return { text: "R&D Concept", cls: "sb-brain" };
+    return { text: "R&D Idea", cls: "sb-brain" };
+  }
+
+  function renderCardMedia(media, title) {
+    if (!media || !media.src) return "";
+    const alt = esc(media.alt || title);
+    const src = esc(media.src);
+    if (media.type === "video") {
+      const posterAttr = media.poster ? ' poster="' + esc(media.poster) + '"' : "";
+      return (
+        '<div class="pcard-media">' +
+        '<video src="' + src + '"' + posterAttr + ' muted loop playsinline preload="metadata"></video>' +
+        '<span class="media-badge">▶ VIDEO</span>' +
+        "</div>"
+      );
+    }
+    const badge = media.type === "gif" ? '<span class="media-badge">GIF</span>' : "";
+    return (
+      '<div class="pcard-media">' +
+      '<img src="' + src + '" alt="' + alt + '" loading="lazy" />' +
+      badge +
+      "</div>"
+    );
   }
 
   function renderFilters() {
@@ -106,10 +180,10 @@
     };
 
     const tabs = [
-      { key: "ALL", label: "All Work" },
-      { key: "COMPLETED", label: "Completed Case Studies" },
-      { key: "UNDER PROCESS", label: "In the Lab / Under Process" },
-      { key: "BRAINSTORMING", label: "R&D & Brainstorming" }
+      { key: "ALL", label: "All Builds" },
+      { key: "COMPLETED", label: "Completed" },
+      { key: "UNDER PROCESS", label: "In the Lab" },
+      { key: "BRAINSTORMING", label: "R&D Ideas" }
     ];
 
     document.getElementById("statusTabs").innerHTML = tabs
@@ -117,7 +191,7 @@
         const cls = activeStatus === t.key ? "stab active" : "stab";
         return (
           '<button class="' + cls + '" data-st="' + esc(t.key) + '">' +
-          esc(t.label) + '<span class="count">(' + counts[t.key] + ")</span></button>"
+          esc(t.label) + '<span class="count">' + counts[t.key] + "</span></button>"
         );
       })
       .join("");
@@ -130,7 +204,6 @@
       });
     });
 
-    // Dynamic categories from current status slice
     const scoped = allProjects.filter(function (p) {
       return activeStatus === "ALL" || p.status === activeStatus;
     });
@@ -143,7 +216,7 @@
     document.getElementById("categoryPills").innerHTML = pills
       .map(function (c) {
         const cls = activeCategory === c ? "cpill active" : "cpill";
-        const label = c === "ALL" ? "All Categories" : c;
+        const label = c === "ALL" ? "All Worlds" : c;
         return '<button class="' + cls + '" data-cat="' + esc(c) + '">' + esc(label) + "</button>";
       })
       .join("");
@@ -182,18 +255,21 @@
     const grid = document.getElementById("projectsGrid");
     if (!filtered.length) {
       grid.innerHTML =
-        '<div style="grid-column:1/-1;text-align:center;padding:42px;color:var(--text-muted);">' +
-        "No entries match that filter. Try clearing the search or switching tabs.</div>";
+        '<div style="grid-column:1/-1;text-align:center;padding:44px;color:var(--text-muted);">' +
+        "Nothing matched that search—try another keyword or switch tabs.</div>";
       return;
     }
 
     grid.innerHTML = filtered
-      .map(function (p) {
+      .map(function (p, idx) {
         const st = statusLabel(p.status);
-        const topTags = (p.stack || []).slice(0, 5);
-        const extra = (p.stack || []).length - topTags.length;
+        const subtleTags = (p.stack || []).slice(0, 3);
+        const extra = (p.stack || []).length - subtleTags.length;
+        const delayMs = Math.min(idx % 6, 5) * 45;
         return (
-          '<article class="pcard" data-pid="' + esc(p.id) + '">' +
+          '<article class="pcard reveal" style="--reveal-delay:' + delayMs + 'ms" data-pid="' + esc(p.id) + '">' +
+          renderCardMedia(p.media, p.title) +
+          '<div class="pcard-inner">' +
           "<div>" +
           '<div class="pcard-top">' +
           '<span class="pcard-cat">' + esc(p.category) + "</span>" +
@@ -203,13 +279,16 @@
           '<p class="pcard-desc">' + esc(p.summary) + "</p>" +
           "</div>" +
           "<div>" +
-          '<div class="tag-row">' +
-          topTags.map(function (t) { return '<span class="tag">' + esc(t) + "</span>"; }).join("") +
-          (extra > 0 ? '<span class="tag">+' + extra + "</span>" : "") +
-          "</div>" +
+          (subtleTags.length
+            ? '<div class="subtle-tag-row">' +
+              subtleTags.map(function (t) { return '<span class="subtle-tag">' + esc(t) + "</span>"; }).join("") +
+              (extra > 0 ? '<span class="subtle-tag">+' + extra + "</span>" : "") +
+              "</div>"
+            : "") +
           '<div class="pcard-foot">' +
           "<span>" + esc(p.timeline || "") + "</span>" +
-          '<span class="read-more">Case Study →</span>' +
+          '<span class="read-more">View Story →</span>' +
+          "</div>" +
           "</div>" +
           "</div>" +
           "</article>"
@@ -218,32 +297,52 @@
       .join("");
 
     grid.querySelectorAll(".pcard").forEach(function (card) {
+      const vid = card.querySelector("video");
+      if (vid) {
+        card.addEventListener("mouseenter", function () { vid.play().catch(function () {}); });
+        card.addEventListener("mouseleave", function () { vid.pause(); });
+      }
       card.addEventListener("click", function () {
         openDetailModal(card.getAttribute("data-pid"));
       });
     });
+
+    observeReveals(grid);
   }
 
-  // Detail Modal
+  // Project Story Modal
   function openDetailModal(pid) {
     const p = allProjects.find(function (item) { return item.id === pid; });
     if (!p) return;
     const st = statusLabel(p.status);
 
+    let mediaHtml = "";
+    if (p.media && p.media.src) {
+      if (p.media.type === "video") {
+        mediaHtml =
+          '<div class="modal-hero-media">' +
+          '<video src="' + esc(p.media.src) + '" controls autoplay muted loop playsinline></video>' +
+          "</div>";
+      } else {
+        mediaHtml =
+          '<div class="modal-hero-media">' +
+          '<img src="' + esc(p.media.src) + '" alt="' + esc(p.media.alt || p.title) + '" />' +
+          "</div>";
+      }
+    }
+
     let html =
+      mediaHtml +
       '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px;">' +
       '<span class="sbadge ' + st.cls + '">' + esc(st.text) + "</span>" +
-      '<span class="pcard-cat">' + esc(p.category) + " • " + esc(p.timeline || "") + "</span>" +
+      '<span class="pcard-cat">' + esc(p.category) + (p.timeline ? " • " + esc(p.timeline) : "") + "</span>" +
       "</div>" +
-      '<h2 style="margin:6px 0 10px;font-size:1.45rem;line-height:1.3;">' + esc(p.title) + "</h2>" +
-      '<p style="color:var(--text-muted);margin:0 0 16px;">' + esc(p.summary) + "</p>" +
-      '<div class="tag-row">' +
-      (p.stack || []).map(function (t) { return '<span class="tag">' + esc(t) + "</span>"; }).join("") +
-      "</div>";
+      '<h2 id="detailModalTitle" style="margin:6px 0 10px;font-size:1.45rem;line-height:1.3;">' + esc(p.title) + "</h2>" +
+      '<p style="color:var(--text-muted);margin:0 0 16px;">' + esc(p.summary) + "</p>";
 
     if (p.highlights && p.highlights.length) {
       html +=
-        '<div class="modal-section-lbl">Architecture &amp; Key Deliverables</div>' +
+        '<div class="modal-section-lbl">How It Came Together</div>' +
         '<ul class="modal-list">' +
         p.highlights.map(function (h) { return "<li>" + esc(h) + "</li>"; }).join("") +
         "</ul>";
@@ -251,7 +350,7 @@
 
     if (p.engineeringWins && p.engineeringWins.length) {
       html +=
-        '<div class="modal-section-lbl">Key Engineering &amp; Troubleshooting Wins</div>' +
+        '<div class="modal-section-lbl">Cool Problems Solved</div>' +
         '<ul class="modal-list">' +
         p.engineeringWins.map(function (w) { return "<li>" + esc(w) + "</li>"; }).join("") +
         "</ul>";
@@ -259,9 +358,18 @@
 
     if (p.nextMilestone) {
       html +=
-        '<div class="milestone-box"><strong>Next Lab Milestone:</strong> ' +
+        '<div class="milestone-box"><strong>Up Next in the Lab:</strong> ' +
         esc(p.nextMilestone) +
         "</div>";
+    }
+
+    if (p.stack && p.stack.length) {
+      html +=
+        '<div class="modal-tech-drawer">' +
+        '<div style="font-size:0.75rem;color:var(--text-subtle);margin-bottom:7px;">Under the hood</div>' +
+        '<div class="subtle-tag-row">' +
+        p.stack.map(function (t) { return '<span class="subtle-tag">' + esc(t) + "</span>"; }).join("") +
+        "</div></div>";
     }
 
     document.getElementById("detailModalBody").innerHTML = html;
@@ -270,6 +378,7 @@
 
   window.closeDetailModal = function () {
     document.getElementById("detailModal").classList.remove("open");
+    document.getElementById("detailModalBody").innerHTML = "";
   };
 
   window.quickJumpStatus = function (statusKey) {
@@ -279,31 +388,54 @@
     renderProjects();
   };
 
-  // Render Art Section
+  // ========================================================================
+  // 5. FRAMED URDU POETRY GALLERY & READING ROOM MODAL + VISUAL SHOWCASE
+  // ========================================================================
   function renderArt() {
-    // Urdu Poetry
     const pGrid = document.getElementById("poetryGrid");
     pGrid.innerHTML = (artData.poetry || [])
-      .map(function (poem) {
+      .map(function (poem, idx) {
         return (
-          '<article class="poem-card">' +
-          '<div class="poem-head">' +
+          '<article class="poem-frame reveal" data-poem-idx="' + idx + '" tabindex="0" role="button" aria-label="Read ' + esc(poem.titleRoman) + '">' +
+          '<div class="poem-mat">' +
+          '<div class="poem-header-bar">' +
           "<div>" +
-          '<p class="poem-roman">' + esc(poem.titleRoman) + (poem.titleEnglish ? " — " + esc(poem.titleEnglish) : "") + "</p>" +
+          '<h3 class="poem-roman-title">' + esc(poem.titleRoman) + (poem.titleEnglish ? " — " + esc(poem.titleEnglish) : "") + "</h3>" +
           '<div class="poem-meta">' + esc(poem.form || "Urdu Verse") + (poem.date ? " • " + esc(poem.date) : "") + "</div>" +
           "</div>" +
-          '<h4 class="poem-urdu-title" lang="ur" dir="rtl">' + esc(poem.titleUrdu) + "</h4>" +
+          '<div class="poem-urdu-title" lang="ur" dir="rtl">' + esc(poem.titleUrdu) + "</div>" +
           "</div>" +
-          '<div class="poem-verses" lang="ur" dir="rtl">' +
-          (poem.urduLines || []).map(function (line) { return "<div>" + esc(line) + "</div>"; }).join("") +
+          '<div class="poem-verses-canvas" lang="ur" dir="rtl">' +
+          (poem.urduLines || []).map(function (line) { return '<div class="verse-line">' + esc(line) + "</div>"; }).join("") +
           "</div>" +
-          (poem.note ? '<p class="poem-note">' + esc(poem.note) + "</p>" : "") +
+          '<div class="poem-frame-footer">' +
+          "<span>" + esc(poem.note ? poem.note.slice(0, 72) + (poem.note.length > 72 ? "…" : "") : "Original Urdu Verse") + "</span>" +
+          '<span class="expand-poem-cta">Open Reading Room ↗</span>' +
+          "</div>" +
+          "</div>" +
           "</article>"
         );
       })
       .join("");
 
-    // Cinematography
+    pGrid.querySelectorAll(".poem-frame").forEach(function (frame) {
+      frame.addEventListener("click", function () {
+        openPoetryModal(parseInt(frame.getAttribute("data-poem-idx"), 10));
+      });
+      frame.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openPoetryModal(parseInt(frame.getAttribute("data-poem-idx"), 10));
+        }
+      });
+    });
+    observeReveals(pGrid);
+
+    // Cinematography Showcase
+    if (artData.cinemaPreview) {
+      document.getElementById("cinemaHeroMedia").innerHTML =
+        '<div class="panel-hero-thumb"><img src="' + esc(artData.cinemaPreview) + '" alt="Atmospheric cinematography frame" loading="lazy" /></div>';
+    }
     document.getElementById("cinemaList").innerHTML = (artData.cinematography || [])
       .map(function (c) {
         return (
@@ -316,8 +448,12 @@
       })
       .join("");
 
-    // Photography
+    // Photography Showcase
     const ph = artData.photography || {};
+    if (ph.preview) {
+      document.getElementById("photoHeroMedia").innerHTML =
+        '<div class="panel-hero-thumb"><img src="' + esc(ph.preview) + '" alt="Northern Pakistan twilight mountain photography" loading="lazy" /></div>';
+    }
     document.getElementById("photoSummary").textContent = ph.summary || "";
     document.getElementById("photoHighlights").innerHTML = (ph.highlights || [])
       .map(function (h) {
@@ -330,9 +466,38 @@
       })
       .join("");
     document.getElementById("photoGear").innerHTML = (ph.gear || [])
-      .map(function (g) { return '<span class="tag">' + esc(g) + "</span>"; })
+      .map(function (g) { return '<span class="subtle-tag">' + esc(g) + "</span>"; })
       .join("");
   }
+
+  function openPoetryModal(idx) {
+    const poem = (artData.poetry || [])[idx];
+    if (!poem) return;
+    const modal = document.getElementById("poetryModal");
+    modal.style.setProperty("--poem-modal-size", poemFontRem + "rem");
+
+    document.getElementById("poetryModalBody").innerHTML =
+      '<h2 class="reading-room-urdu-title" lang="ur" dir="rtl">' + esc(poem.titleUrdu) + "</h2>" +
+      '<div class="reading-room-sub">' +
+      "<strong>" + esc(poem.titleRoman) + (poem.titleEnglish ? " — " + esc(poem.titleEnglish) : "") + "</strong>" +
+      " • " + esc(poem.form || "Urdu Verse") + (poem.date ? " • " + esc(poem.date) : "") +
+      "</div>" +
+      '<div class="reading-room-verses" lang="ur" dir="rtl">' +
+      (poem.urduLines || []).map(function (l) { return '<div style="margin-bottom:10px;">' + esc(l) + "</div>"; }).join("") +
+      "</div>" +
+      (poem.note ? '<div class="reading-room-note">' + esc(poem.note) + "</div>" : "");
+
+    modal.classList.add("open");
+  }
+
+  window.closePoetryModal = function () {
+    document.getElementById("poetryModal").classList.remove("open");
+  };
+
+  window.adjustPoemFont = function (delta) {
+    poemFontRem = Math.max(1.3, Math.min(2.6, +(poemFontRem + delta).toFixed(2)));
+    document.getElementById("poetryModal").style.setProperty("--poem-modal-size", poemFontRem + "rem");
+  };
 
   // Search Input
   document.getElementById("searchInput").addEventListener("input", function (e) {
@@ -340,7 +505,9 @@
     renderProjects();
   });
 
-  // Author Mode Modal
+  // ========================================================================
+  // 6. HIDDEN AUTHOR CONTENT STUDIO (Ctrl/Cmd + Shift + A + Discreet Footer)
+  // ========================================================================
   window.openAuthorModal = function () {
     document.getElementById("authorModal").classList.add("open");
   };
@@ -358,16 +525,20 @@
   window.addProjectFromAuthor = function () {
     const title = document.getElementById("apTitle").value.trim();
     if (!title) {
-      alert("Please enter a project title.");
+      alert("Please enter a build title.");
       return;
     }
+    const mediaSrc = document.getElementById("apMediaSrc").value.trim();
+    const mediaType = document.getElementById("apMediaType").value;
+
     const newEntry = {
       id: "P-" + String(allProjects.length + 1).padStart(2, "0"),
       title: title,
-      category: document.getElementById("apCategory").value.trim() || "Automation & Software",
+      category: document.getElementById("apCategory").value.trim() || "IoT & Hardware",
       status: document.getElementById("apStatus").value,
-      featured: false,
+      featured: Boolean(mediaSrc),
       timeline: document.getElementById("apTimeline").value.trim() || "2027",
+      media: mediaSrc ? { type: mediaType, src: mediaSrc, alt: title } : undefined,
       summary: document.getElementById("apSummary").value.trim(),
       stack: document.getElementById("apStack").value.split(",").map(function (s) { return s.trim(); }).filter(Boolean),
       highlights: document.getElementById("apHighlights").value.split("\n").map(function (s) { return s.trim(); }).filter(Boolean),
@@ -413,7 +584,7 @@
 
     renderArt();
     closeAuthorModal();
-    document.getElementById("art").scrollIntoView({ behavior: "smooth" });
+    document.getElementById("poetry").scrollIntoView({ behavior: "smooth" });
   };
 
   function triggerDownload(filename, text) {
@@ -425,7 +596,7 @@
 
   window.downloadUpdatedProjectsJS = function () {
     const content =
-      "// Auto-generated by Robert Albert Portfolio Author Mode\n" +
+      "// Auto-generated by Robert Albert Showroom Author Studio (Ctrl+Shift+A)\n" +
       "window.SITE_CONFIG = " + JSON.stringify(window.SITE_CONFIG, null, 2) + ";\n\n" +
       "window.PROJECTS = " + JSON.stringify(allProjects, null, 2) + ";\n";
     triggerDownload("projects.js", content);
@@ -433,22 +604,35 @@
 
   window.downloadUpdatedArtJS = function () {
     const content =
-      "// Auto-generated by Robert Albert Portfolio Author Mode\n" +
+      "// Auto-generated by Robert Albert Showroom Author Studio (Ctrl+Shift+A)\n" +
       "window.ART_DATA = " + JSON.stringify(artData, null, 2) + ";\n";
     triggerDownload("art.js", content);
   };
 
-  // Close modals on Escape key
+  // Global Keyboard Shortcuts: Escape (close modals) & Ctrl/Cmd + Shift + A (Author Studio)
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") {
       closeDetailModal();
+      closePoetryModal();
       closeAuthorModal();
+      return;
+    }
+    if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === "A" || e.key === "a")) {
+      e.preventDefault();
+      const modal = document.getElementById("authorModal");
+      if (modal.classList.contains("open")) {
+        closeAuthorModal();
+      } else {
+        openAuthorModal();
+      }
     }
   });
 
-  // Boot
-  initSiteHeaderAndFooter();
+  // Boot Showroom
+  initHeroAndLinks();
   renderFilters();
   renderProjects();
   renderArt();
+  observeReveals(document);
+  initBragCountUp();
 })();

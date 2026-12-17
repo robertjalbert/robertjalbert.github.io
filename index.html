@@ -3,17 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Robert Albert — Web, Automation, IT Systems & Creative Portfolio</title>
-  <meta name="description" content="Portfolio & engineering build journal of Robert Albert: WordPress & WooCommerce development, Python & Google Apps Script automation, IT infrastructure, ESP32 IoT hardware, cinematography, photography, and Urdu poetry." />
+  <title>Robert Albert — Personal Showroom, Lab &amp; Creative Archive</title>
+  <meta name="description" content="Personal showroom of Robert Albert — custom hardware & ESP32 builds, autonomous software, audio & optical experiments, photography, cinematography, and original Urdu poetry." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Ambient Background Glows -->
+  <!-- Ambient Showroom Lighting -->
   <div class="bg-orb orb-1" aria-hidden="true"></div>
   <div class="bg-orb orb-2" aria-hidden="true"></div>
+  <div class="bg-orb orb-3" aria-hidden="true"></div>
 
   <!-- Navigation -->
   <header class="navbar">
@@ -23,134 +24,167 @@
         <span class="brand-text">Robert Albert</span>
       </a>
       <nav class="nav-links" id="navLinks">
-        <a href="#services">What I Do</a>
+        <a href="#work" onclick="quickJumpStatus('ALL')">Showroom</a>
         <a href="#work" onclick="quickJumpStatus('COMPLETED')">Completed</a>
         <a href="#work" onclick="quickJumpStatus('UNDER PROCESS')">In the Lab</a>
         <a href="#work" onclick="quickJumpStatus('BRAINSTORMING')">R&amp;D Ideas</a>
-        <a href="#art">Art &amp; Poetry</a>
-        <a href="#contact" class="nav-cta">Hire Me</a>
+        <a href="#poetry">Urdu Poetry</a>
+        <a href="#visuals">Film &amp; Lens</a>
       </nav>
       <div class="nav-actions">
-        <button class="icon-btn" id="themeToggle" title="Toggle Dark / Light Theme" aria-label="Toggle Theme">◐</button>
-        <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">☰</button>
+        <button class="theme-toggle" id="themeToggle" title="Switch Dark / Light Mode" aria-label="Toggle Dark or Light Mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Open Navigation Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
       </div>
     </div>
   </header>
 
   <main id="top">
-    <!-- Hero -->
+    <!-- Hero Showroom Intro -->
     <section class="hero container">
-      <div class="avail-pill">
-        <span class="pulse-dot"></span>
-        <span id="heroAvailability">Available for Freelance &amp; Daytime Remote Roles</span>
-      </div>
-      <h1 id="heroHeadline">Building reliable web platforms, autonomous cloud pipelines &amp; practical hardware systems.</h1>
-      <p class="hero-sub" id="heroSubheadline"></p>
-      <div class="hero-btns">
-        <a href="#work" class="btn btn-primary">Explore 30 Projects &amp; Lab Builds</a>
-        <a href="#art" class="btn btn-ghost">Art, Film &amp; Urdu Poetry</a>
-        <a href="#contact" class="btn btn-outline">Work With Me →</a>
-      </div>
-
-      <!-- Metrics Strip -->
-      <div class="metrics-grid" id="metricsGrid"></div>
-    </section>
-
-    <!-- Core Capabilities / Services -->
-    <section id="services" class="section container">
-      <div class="section-head">
-        <div>
-          <span class="eyebrow">Capabilities</span>
-          <h2>Full-Stack Problem Solving — Software to Silicon</h2>
+      <div class="hero-content reveal">
+        <div class="maker-pill">
+          <span class="spark-dot" aria-hidden="true">✦</span>
+          <span id="heroVibe">Built from scratch with code, coffee, and curiosity.</span>
         </div>
-        <p class="section-desc">Bridging a decade of enterprise IT administration and operations leadership with modern web development, Python automation, and embedded hardware.</p>
+        <h1 id="heroHeadline">Where late-night ideas turn into glowing hardware, living code &amp; visual stories.</h1>
+        <p class="hero-sub" id="heroSubheadline"></p>
+        <div class="hero-btns">
+          <a href="#work" class="btn btn-primary">Explore the Showroom</a>
+          <a href="#poetry" class="btn btn-outline">Urdu Poetry Gallery</a>
+          <a href="#visuals" class="btn btn-ghost">Film &amp; Photography →</a>
+        </div>
       </div>
-      <div class="services-grid" id="servicesGrid"></div>
+
+      <!-- "By the Numbers" Animated Brag Strip -->
+      <div class="brag-strip reveal" id="bragStrip" aria-label="Milestones by the numbers">
+        <div class="brag-item">
+          <div class="brag-number" data-target="30" data-suffix="+">0+</div>
+          <div class="brag-label">Builds &amp; Lab Projects</div>
+        </div>
+        <div class="brag-divider" aria-hidden="true"></div>
+        <div class="brag-item">
+          <div class="brag-number" data-target="25" data-suffix="">0</div>
+          <div class="brag-label">Photography Awards</div>
+        </div>
+        <div class="brag-divider" aria-hidden="true"></div>
+        <div class="brag-item">
+          <div class="brag-number" data-target="13" data-suffix="">0</div>
+          <div class="brag-label">Years Behind the Lens</div>
+        </div>
+        <div class="brag-divider" aria-hidden="true"></div>
+        <div class="brag-item">
+          <div class="brag-number" data-target="10" data-suffix="+">0+</div>
+          <div class="brag-label">Websites Built</div>
+        </div>
+      </div>
     </section>
 
-    <!-- Engineering Portfolio, Active Lab & R&D Brainstorming -->
+    <!-- Projects, Active Lab & R&D Showroom -->
     <section id="work" class="section container">
-      <div class="section-head">
+      <div class="section-head reveal">
         <div>
-          <span class="eyebrow">Engineering &amp; Build Journal</span>
-          <h2>Projects, Active Lab &amp; R&amp;D Concepts</h2>
+          <span class="eyebrow">The Workshop &amp; Build Log</span>
+          <h2>Projects, Lab Experiments &amp; Ideas</h2>
         </div>
-        <p class="section-desc">Click any card to read the full technical breakdown, stack, and engineering lessons solved along the way.</p>
+        <p class="section-desc">Everything from custom ESP32 lighting rigs, optical projectors, and home audio builds to autonomous software. Tap any card for the full story.</p>
       </div>
 
-      <!-- Section Status Tabs -->
-      <div class="status-tabs" id="statusTabs"></div>
+      <!-- Status Tabs -->
+      <div class="status-tabs reveal" id="statusTabs"></div>
 
       <!-- Search & Dynamic Category Pills -->
-      <div class="filter-bar">
+      <div class="filter-bar reveal">
         <div class="search-wrap">
-          <span class="search-icon">⌕</span>
-          <input type="text" id="searchInput" placeholder="Search by technology, device, or keyword (Python, ESP32, WordPress, Wi-Fi 6, ADB)..." />
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input type="text" id="searchInput" placeholder="Search builds &amp; experiments (lighting, camera, audio, smartwatch, web, AI)..." />
         </div>
         <div class="cat-pills" id="categoryPills"></div>
       </div>
 
-      <!-- Projects Grid -->
+      <!-- Visual Projects Grid -->
       <div class="projects-grid" id="projectsGrid"></div>
     </section>
 
-    <!-- Art & Creative Corner -->
-    <section id="art" class="section art-section">
+    <!-- Gallery Section: Original Urdu Poetry -->
+    <section id="poetry" class="section gallery-section">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head reveal">
           <div>
-            <span class="eyebrow eyebrow-gold">Art &amp; Creative Archive</span>
-            <h2>Urdu Poetry, Cinematography &amp; Photography</h2>
+            <span class="eyebrow eyebrow-gold">The Verse Gallery</span>
+            <h2 class="poetry-heading">
+              <span>Original Urdu Poetry</span>
+              <span class="urdu-badge" lang="ur" dir="rtl">اردو شاعری</span>
+            </h2>
           </div>
-          <p class="section-desc">Thirteen years behind the lens and on the page—combining original Urdu verse, music video direction, and 25x award-winning photography.</p>
+          <p class="section-desc">Quiet reflections written in Urdu—framed for unhurried reading. Tap any piece to open it in the full-screen reading room.</p>
         </div>
 
-        <!-- Sub-section 1: Original Urdu Poetry -->
-        <div class="art-block">
-          <div class="art-block-head">
-            <h3>Original Urdu Poetry <span class="urdu-inline" lang="ur" dir="rtl">اردو شاعری</span></h3>
-            <span class="art-sub">Nazms, Ghazals &amp; Reflections</span>
+        <div class="poetry-gallery-grid" id="poetryGrid"></div>
+      </div>
+    </section>
+
+    <!-- Film & Photography Showcase -->
+    <section id="visuals" class="section container">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">Behind the Lens</span>
+          <h2>Cinematography &amp; Award-Winning Photography</h2>
+        </div>
+        <p class="section-desc">Thirteen years capturing Northern Pakistan's mountains, monochrome portraits, high-speed equestrian sports, and narrative music videos.</p>
+      </div>
+
+      <div class="visuals-showcase" id="visualsShowcase">
+        <div class="art-panel reveal">
+          <div class="art-panel-head">
+            <div>
+              <span class="mini-eyebrow">Motion &amp; Direction</span>
+              <h3>Cinematography &amp; Short Films</h3>
+            </div>
           </div>
-          <div class="poetry-grid" id="poetryGrid"></div>
+          <div id="cinemaHeroMedia"></div>
+          <div id="cinemaList" class="cinema-list"></div>
         </div>
 
-        <!-- Sub-section 2: Cinematography & Photography -->
-        <div class="art-two-col">
-          <div class="art-panel">
-            <div class="art-panel-head">
-              <h3>Cinematography &amp; Direction</h3>
+        <div class="art-panel reveal">
+          <div class="art-panel-head">
+            <div>
+              <span class="mini-eyebrow">25 International Awards</span>
+              <h3>Photography Archive</h3>
             </div>
-            <div id="cinemaList" class="cinema-list"></div>
-          </div>
-
-          <div class="art-panel">
-            <div class="art-panel-head">
-              <h3>Award-Winning Photography</h3>
-              <div class="inline-links">
-                <a id="flickrLink" href="#" target="_blank" rel="noopener" class="text-link">Flickr ↗</a>
-                <a id="pixotoLink" href="#" target="_blank" rel="noopener" class="text-link">Pixoto (25 Awards) ↗</a>
-              </div>
+            <div class="inline-links">
+              <a id="flickrLink" href="#" target="_blank" rel="noopener" class="pill-link">Flickr Gallery ↗</a>
+              <a id="pixotoLink" href="#" target="_blank" rel="noopener" class="pill-link">Pixoto Awards ↗</a>
             </div>
-            <p id="photoSummary" class="photo-summary"></p>
-            <div id="photoHighlights" class="cinema-list"></div>
-            <div id="photoGear" class="tag-row" style="margin-top:14px;"></div>
           </div>
+          <div id="photoHeroMedia"></div>
+          <p id="photoSummary" class="photo-summary"></p>
+          <div id="photoHighlights" class="cinema-list"></div>
+          <div id="photoGear" class="subtle-tag-row" style="margin-top:16px;"></div>
         </div>
       </div>
     </section>
 
-    <!-- Work With Me / Contact -->
-    <section id="contact" class="section container">
-      <div class="cta-banner">
-        <div>
-          <span class="eyebrow">Let's Build Together</span>
-          <h2>Need a WordPress fix, a Python automation, or reliable IT support?</h2>
-          <p>Available for fixed-scope freelance projects and daytime-aligned remote contracts across GCC/UAE, Europe, APAC, and asynchronous workflows.</p>
-        </div>
-        <div class="cta-buttons">
-          <a id="upworkBtn" href="#" target="_blank" rel="noopener" class="btn btn-primary">Hire on Upwork ↗</a>
-          <a id="fiverrBtn" href="#" target="_blank" rel="noopener" class="btn btn-outline">View Fiverr Services ↗</a>
-        </div>
+    <!-- Personal Workshop Credo (Replaces Corporate Pitch) -->
+    <section class="section container">
+      <div class="credo-banner reveal">
+        <div class="credo-ornament" aria-hidden="true">✦</div>
+        <h2>“Built from scratch with code, coffee, and curiosity.”</h2>
+        <p>Every circuit, script, camera rig, and couplet in this showroom started as a late-night <em>“what if?”</em>—a personal archive of things built, broken, rewired, and imagined.</p>
+        <div class="credo-meta">Crafted by Robert Albert • Rawalpindi &amp; Islamabad</div>
       </div>
     </section>
   </main>
@@ -159,32 +193,47 @@
   <footer class="footer container">
     <div class="footer-left">
       <span class="brand-mark small">RA</span>
-      <span>© <span id="yearSpan"></span> Robert Albert • Rawalpindi / Islamabad, Pakistan</span>
+      <span>© <span id="yearSpan"></span> Robert Albert — Personal Showroom &amp; Archive</span>
     </div>
     <div class="footer-right">
-      <button class="author-btn" onclick="openAuthorModal()">+ Author Mode: Add Project or Poem</button>
+      <a href="#top" class="back-top-link">Back to top ↑</a>
+      <button class="discreet-studio-trigger" onclick="openAuthorModal()" title="Content Studio (Ctrl+Shift+A)" aria-label="Open Author Content Studio">✦</button>
     </div>
   </footer>
 
-  <!-- Case-Study Detail Modal -->
+  <!-- Project Story Detail Modal -->
   <div class="modal-backdrop" id="detailModal" onclick="if(event.target===this)closeDetailModal()">
-    <div class="modal-card" role="dialog" aria-modal="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="detailModalTitle">
       <button class="modal-close" onclick="closeDetailModal()" aria-label="Close">✕</button>
       <div id="detailModalBody"></div>
     </div>
   </div>
 
-  <!-- Author Mode Modal (Easy Future Additions!) -->
+  <!-- Urdu Poetry Gallery Reading Room Modal -->
+  <div class="modal-backdrop poetry-modal-backdrop" id="poetryModal" onclick="if(event.target===this)closePoetryModal()">
+    <div class="modal-card poetry-reading-card" role="dialog" aria-modal="true">
+      <div class="poetry-modal-toolbar">
+        <div class="font-controls" aria-label="Adjust verse text size">
+          <button class="fsize-btn" onclick="adjustPoemFont(-0.18)" title="Smaller text">A−</button>
+          <button class="fsize-btn" onclick="adjustPoemFont(0.18)" title="Larger text">A+</button>
+        </div>
+        <button class="modal-close static-close" onclick="closePoetryModal()" aria-label="Close Reading Room">✕</button>
+      </div>
+      <div id="poetryModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Hidden Author Content Studio Modal (Triggered via Ctrl/Cmd+Shift+A or discreet footer ✦) -->
   <div class="modal-backdrop" id="authorModal" onclick="if(event.target===this)closeAuthorModal()">
     <div class="modal-card" role="dialog" aria-modal="true">
       <button class="modal-close" onclick="closeAuthorModal()" aria-label="Close">✕</button>
-      <span class="eyebrow">Author Content Studio</span>
-      <h3 style="margin:4px 0 6px;">Add a New Project or Urdu Poem</h3>
-      <p class="modal-note">Preview new entries immediately in your browser, and download the updated <code>projects.js</code> or <code>art.js</code> file with one click to save permanently to your website folder.</p>
+      <span class="eyebrow">Author Content Studio (Ctrl + Shift + A)</span>
+      <h3 style="margin:4px 0 6px;">Add a New Build or Urdu Poem</h3>
+      <p class="modal-note">Preview new entries live in your browser, and download the updated <code>projects.js</code> or <code>art.js</code> file in one click.</p>
 
       <div class="author-tabs">
-        <button class="atab active" id="tabBtnProj" onclick="switchAuthorTab('project')">New Project / Idea</button>
-        <button class="atab" id="tabBtnPoem" onclick="switchAuthorTab('poem')">New Urdu Poem (Art)</button>
+        <button class="atab active" id="tabBtnProj" onclick="switchAuthorTab('project')">New Build / Idea</button>
+        <button class="atab" id="tabBtnPoem" onclick="switchAuthorTab('poem')">New Urdu Poem</button>
       </div>
 
       <!-- Project Form -->
@@ -193,14 +242,14 @@
           <div class="fgroup">
             <label>Section / Status</label>
             <select id="apStatus">
-              <option value="COMPLETED">Completed Case Study</option>
-              <option value="UNDER PROCESS">In the Lab / Under Process</option>
-              <option value="BRAINSTORMING">Brainstorming / R&amp;D Idea</option>
+              <option value="COMPLETED">Completed</option>
+              <option value="UNDER PROCESS">In the Lab</option>
+              <option value="BRAINSTORMING">R&amp;D Idea</option>
             </select>
           </div>
           <div class="fgroup">
             <label>Category (pick or type a new one)</label>
-            <input type="text" id="apCategory" list="catSuggestions" placeholder="e.g. Automation & Software" />
+            <input type="text" id="apCategory" list="catSuggestions" placeholder="e.g. IoT & Hardware" />
             <datalist id="catSuggestions">
               <option value="Automation & Software"></option>
               <option value="IoT & Hardware"></option>
@@ -208,43 +257,56 @@
               <option value="OS & Device Tuning"></option>
               <option value="Audio & Automotive"></option>
               <option value="Web & Creative"></option>
-              <option value="Career & Freelance"></option>
             </datalist>
           </div>
         </div>
         <div class="form-row2">
           <div class="fgroup">
-            <label>Project Title</label>
-            <input type="text" id="apTitle" placeholder="e.g. Automated WooCommerce Order Sync" />
+            <label>Build Title</label>
+            <input type="text" id="apTitle" placeholder="e.g. Screen-Reactive Ambilight Controller" />
           </div>
           <div class="fgroup">
             <label>Timeline</label>
             <input type="text" id="apTimeline" placeholder="e.g. Jan 2027" />
           </div>
         </div>
+        <div class="form-row2">
+          <div class="fgroup">
+            <label>Preview Media Path or URL (optional)</label>
+            <input type="text" id="apMediaSrc" placeholder="assets/previews/my-build.jpg or .gif / .mp4" />
+          </div>
+          <div class="fgroup">
+            <label>Media Type</label>
+            <select id="apMediaType">
+              <option value="image">Image (.jpg / .png / .webp)</option>
+              <option value="gif">Looping GIF (.gif)</option>
+              <option value="video">Looping Video (.mp4 / .webm)</option>
+            </select>
+          </div>
+        </div>
         <div class="fgroup">
-          <label>Public Summary (1–2 sentences)</label>
+          <label>Story Summary (1–2 sentences)</label>
           <textarea id="apSummary" rows="2"></textarea>
         </div>
         <div class="fgroup">
-          <label>Tech Stack Tags (comma-separated)</label>
-          <input type="text" id="apStack" placeholder="Python, WooCommerce REST API, GitHub Actions" />
+          <label>Tools / Tech Tags (comma-separated, shown subtly)</label>
+          <input type="text" id="apStack" placeholder="ESP32-S3, WS2811, C++" />
         </div>
         <div class="fgroup">
-          <label>Key Highlights / What Was Built (one bullet per line)</label>
+          <label>What Was Built / Highlights (one bullet per line)</label>
           <textarea id="apHighlights" rows="3"></textarea>
         </div>
         <div class="fgroup">
-          <label>Engineering Wins / Problems Solved (optional, one per line)</label>
+          <label>Cool Problems Solved (optional, one per line)</label>
           <textarea id="apWins" rows="2"></textarea>
         </div>
         <div class="fgroup">
-          <label>Next Milestone (for In the Lab projects)</label>
-          <input type="text" id="apNext" placeholder="Optional next milestone..." />
+          <label>Next Lab Milestone (optional)</label>
+          <input type="text" id="apNext" placeholder="Next step in the lab..." />
         </div>
         <div class="modal-actions">
           <button class="btn btn-primary" onclick="addProjectFromAuthor()">Add &amp; Preview Live</button>
-          <button class="btn btn-outline" onclick="downloadUpdatedProjectsJS()">Download Updated projects.js</button>
+          <button class="btn btn-outline" onclick="downloadUpdatedProjectsJS()">Download projects.js</button>
         </div>
       </div>
 
@@ -263,7 +325,7 @@
         <div class="form-row2">
           <div class="fgroup">
             <label>Form (Ghazal / Nazm / Sher)</label>
-            <input type="text" id="auForm" placeholder="Ghazal" />
+            <input type="text" id="auForm" placeholder="Nazm" />
           </div>
           <div class="fgroup">
             <label>Date</label>
@@ -271,16 +333,16 @@
           </div>
         </div>
         <div class="fgroup">
-          <label>Urdu Verses (one line / misra per line)</label>
-          <textarea id="auLines" rows="4" dir="rtl" style="font-family:'Noto Nastaliq Urdu',serif;line-height:2.2;"></textarea>
+          <label>Urdu Verses (one misra / line per line)</label>
+          <textarea id="auLines" rows="4" dir="rtl" style="font-family:'Noto Nastaliq Urdu',serif;line-height:2.3;"></textarea>
         </div>
         <div class="fgroup">
-          <label>Context / Translation / Note (optional)</label>
+          <label>Reflection / Translation Note (optional)</label>
           <textarea id="auNote" rows="2"></textarea>
         </div>
         <div class="modal-actions">
           <button class="btn btn-primary" onclick="addPoemFromAuthor()">Add Poem &amp; Preview</button>
-          <button class="btn btn-outline" onclick="downloadUpdatedArtJS()">Download Updated art.js</button>
+          <button class="btn btn-outline" onclick="downloadUpdatedArtJS()">Download art.js</button>
         </div>
       </div>
     </div>

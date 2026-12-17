@@ -76,22 +76,22 @@ window.PROJECTS = [
   },
   {
     id: "P-02",
-    title: "ESP32-S3 Offline Captive-Portal Ambient Lamp & Multi-Voltage LED Controller",
+    title: "ESP32-S3 Captive-Portal Ambient Lamp & Smart TV WS2811 Bias-Lighting System",
     category: "IoT & Hardware",
     status: "COMPLETED",
     featured: true,
     timeline: "Nov – Dec 2026",
     summary:
-      "Standalone Wi-Fi SoftAP lighting controller on an ESP32-S3 featuring a zero-dependency HTML5 Canvas HSV color wheel UI and synchronized 5V WS2812B / 12V WS2811 LED strip control.",
-    stack: ["ESP32-S3 (16MB/8MB PSRAM)", "PlatformIO", "Arduino C++", "Adafruit NeoPixel", "HTML5 Canvas", "Captive Portal DNS", "12V WS2811"],
+      "Standalone ESP32-S3 Wi-Fi SoftAP lighting controller with an HTML5 Canvas HSV color wheel UI, paired with a 450-LED 12V WS2811 addressable Smart TV rear bias-lighting installation.",
+    stack: ["ESP32-S3 (16MB/8MB PSRAM)", "PlatformIO / C++", "HTML5 Canvas", "Captive Portal DNS", "12V WS2811 (450 LEDs)", "5V WS2812B", "12V 400W SMPS", "BLE Controller"],
     highlights: [
-      "Built a pure offline SoftAP + DNS captive portal serving an instant mobile control interface with zero external apps or internet dependency.",
-      "Created a custom touch-friendly HTML5 Canvas HSV color wheel, brightness value slider, live HEX/RGB telemetry, 8 curated lighting presets, and procedural animations.",
-      "Engineered safe multi-voltage power distribution driving onboard NeoPixel status lighting alongside a 5-meter, 450-LED (150-IC) 12V WS2811 strip on a 400W switching supply."
+      "Built a pure offline SoftAP + DNS captive portal on ESP32-S3 serving an instant mobile control interface (custom HTML5 Canvas HSV color wheel, brightness slider, live HEX/RGB telemetry, 8 presets, and procedural animations) with zero external apps or internet dependency.",
+      "Engineered and deployed a 5-meter, 450-LED (150-IC zone) 12V WS2811 addressable rear bias-lighting installation behind a Smart TV powered by a dedicated 12V 400W (33.3A) switching power supply to boost dark-room contrast and reduce eye strain.",
+      "Configured multi-controller flexibility across both ESP32-S3 GPIO output and BLE hardware controller apps with thermal ventilation and copper cut-line expansion planning."
     ],
     engineeringWins: [
       "Eliminated ESP32-S3 octal-PSRAM flash bootloops via DIO partition tuning and cured mobile captive-portal disconnects using HTTP 302 redirects and 60ms single-in-flight JS request throttling.",
-      "Resolved hardware signal-direction, common-ground reference, 3-LED-per-IC addressing, and BRG channel-order mismatches."
+      "Resolved hardware signal-direction (DO vs Din), common-ground reference, dual JST-SM 4A–6A trace current limits, 3-LED-per-IC zone addressing (150 logical pixels), and swapped BRG channel-order calibration."
     ],
     nextMilestone: ""
   },

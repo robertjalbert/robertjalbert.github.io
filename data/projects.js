@@ -57,17 +57,17 @@ window.PROJECTS = [
       alt: "Home NVR dark web dashboard streaming Living Room and Doorway WebRTC feeds with ONVIF PTZ controls"
     },
     summary:
-      "Turned an unrooted Samsung Galaxy S8 (Snapdragon 835) into a 100% local, zero-cloud Network Video Recorder and Edge-AI surveillance hub with sub-0.5s WebRTC feeds, ONVIF pan/tilt & anti-glare auto-contrast, 7-day rolling recordings, and self-tagging AI push alerts.",
-    stack: ["Galaxy S8 (Termux)", "go2rtc WebRTC", "Python 3.14 & FFmpeg 9.1", "ONVIF PTZ & Imaging", "Few-Shot Edge AI", "Tailscale & ntfy"],
+      "Turned an unrooted Samsung Galaxy S8 (Snapdragon 835) into a 100% local, zero-cloud Network Video Recorder and Edge-AI surveillance hub—complete with adaptive LAN WebRTC / mobile Tailscale streaming, ONVIF pan/tilt & anti-glare control, 7-day rolling recordings, TV kiosk mode, and self-tagging AI push alerts.",
+    stack: ["Galaxy S8 (Termux)", "go2rtc WebRTC / MSE / HLS", "Tailscale Userspace VPN", "Python 3.14 & FFmpeg 9.1", "ONVIF PTZ & Imaging", "Few-Shot Edge AI", "ntfy"],
     highlights: [
-      "Sub-Second WebRTC Live Streaming (go2rtc + FFmpeg): Remuxed V380 Pro proprietary RTSP streams (-c:v copy) to strip non-standard AAC headers and serve <0.5s latency WebRTC video with per-camera SD/HD switching.",
-      "24/7 Zero-Heat Rolling NVR & ONVIF PTZ: Direct stream-copy recording into 5-minute MP4 segments with automatic 7-day cleanup, plus full ONVIF ContinuousMove/Stop pan-tilt controls and saved P1/P2 camera angle presets.",
-      "Offline Few-Shot Self-Tagging AI & Smart Alerts: Monitors lightweight SD feeds for motion, grabs an HD snapshot, matches a 16×16 RGB spatial fingerprint via cosine similarity against custom household/guest/delivery/pet/ignore tags, and fires ntfy push alerts with HD snapshots while silencing Ignore events.",
-      "D-Pad Android TV & Mobile Web Dashboard (nvr_server.py): Custom multi-threaded Python server hosting a remote-friendly Live View, Recordings browser, and full-screen HD lightbox for one-tap AI training."
+      "Adaptive LAN & Encrypted 4G Streaming (go2rtc + Tailscale): Remuxes V380 Pro RTSP feeds (-c:v copy) to strip non-standard AAC headers—auto-selecting sub-0.5s WebRTC on home Wi-Fi and switching to MSE/HLS with Tap-to-Stream snapshot previews over userspace Tailscale (--tun=userspace-networking) so mobile data isn't saturated.",
+      "24/7 Zero-Heat Rolling NVR & ONVIF PTZ: Direct stream-copy recording into 5-minute MP4 segments with automatic 7-day rolling cleanup, plus ONVIF ContinuousMove/Stop pan-tilt controls and saved P1/P2 camera angle presets.",
+      "Offline Few-Shot Self-Tagging AI & Smart Alerts: Watches lightweight SD feeds for motion, grabs an HD snapshot, matches a 16×16 RGB spatial fingerprint via cosine similarity against custom household/guest/delivery/pet/ignore tags, and fires ntfy push alerts with HD snapshots while silencing Ignore triggers.",
+      "TV Kiosk Collage (?kiosk=1) & Full-Window Focus Mode (nvr_server.py): Responsive D-pad-navigable web UI featuring a dedicated Android TV side-by-side kiosk layout (28vw 16:9), double-click / ⛶ 100vw×100vh focus view with floating translucent PTZ controls, Recordings browser, and one-tap AI tagging lightbox."
     ],
     engineeringWins: [
-      "Built a real-time 4-second luminance & overexposure anti-glare loop that dynamically tunes ONVIF Brightness and Contrast (SetImagingSettings) alongside a Day/Night schedule so bright bulbs never wash out faces.",
-      "Achieved continuous 24/7 recording, WebRTC restreaming, and AI motion fingerprinting inside 3.3 GB RAM on an unrooted 2017 smartphone over Tailscale/SSH."
+      "Built a real-time 4-second luminance & overexposure anti-glare loop that dynamically adjusts ONVIF Brightness and Contrast (SetImagingSettings) alongside a Day/Night schedule so bright bulbs never wash out faces.",
+      "Enabled zero-port-forwarding encrypted remote access on an unrooted 2017 Android 9 handset via tailscaled userspace networking while running 24/7 NVR recording, WebRTC/HLS restreaming, and AI fingerprinting inside 3.3 GB RAM."
     ],
     nextMilestone: ""
   },

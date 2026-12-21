@@ -28,9 +28,9 @@ window.SITE_CONFIG = {
       text: "Backed my TV with 150 addressable RGB zones and coded an ESP32 chip that hosts its own offline touch color-wheel web app."
     },
     {
-      icon: "🔬",
-      title: "Out-Diagnosed a Dead 5G Phone at Home",
-      text: "Opened a black-screen Galaxy A53 with zero lab gear, proved the OLED screen was spotless, and pinpointed the exact motherboard short."
+      icon: "🛡️",
+      title: "Turned an Old Galaxy S8 Into an Edge-AI Home NVR",
+      text: "Sub-0.5s WebRTC live feeds, ONVIF pan/tilt & anti-glare control, 7-day rolling recording, and offline self-tagging AI alerts—100% zero-cloud."
     },
     {
       icon: "📸",
@@ -42,8 +42,35 @@ window.SITE_CONFIG = {
 
 window.PROJECTS = [
   // ==========================================================================
-  // 1. COMPLETED BUILDS (15)
+  // 1. COMPLETED BUILDS (16)
   // ==========================================================================
+  {
+    id: "P-31",
+    title: "Local-First Home NVR & Edge-AI Surveillance Hub (Repurposed Galaxy S8)",
+    category: "IoT & Hardware",
+    status: "COMPLETED",
+    featured: true,
+    timeline: "Dec 2026 — Running 24/7",
+    media: {
+      type: "image",
+      src: "assets/previews/home-nvr-s8.jpg",
+      alt: "Home NVR dark web dashboard streaming Living Room and Doorway WebRTC feeds with ONVIF PTZ controls"
+    },
+    summary:
+      "Turned an unrooted Samsung Galaxy S8 (Snapdragon 835) into a 100% local, zero-cloud Network Video Recorder and Edge-AI surveillance hub with sub-0.5s WebRTC feeds, ONVIF pan/tilt & anti-glare auto-contrast, 7-day rolling recordings, and self-tagging AI push alerts.",
+    stack: ["Galaxy S8 (Termux)", "go2rtc WebRTC", "Python 3.14 & FFmpeg 9.1", "ONVIF PTZ & Imaging", "Few-Shot Edge AI", "Tailscale & ntfy"],
+    highlights: [
+      "Sub-Second WebRTC Live Streaming (go2rtc + FFmpeg): Remuxed V380 Pro proprietary RTSP streams (-c:v copy) to strip non-standard AAC headers and serve <0.5s latency WebRTC video with per-camera SD/HD switching.",
+      "24/7 Zero-Heat Rolling NVR & ONVIF PTZ: Direct stream-copy recording into 5-minute MP4 segments with automatic 7-day cleanup, plus full ONVIF ContinuousMove/Stop pan-tilt controls and saved P1/P2 camera angle presets.",
+      "Offline Few-Shot Self-Tagging AI & Smart Alerts: Monitors lightweight SD feeds for motion, grabs an HD snapshot, matches a 16×16 RGB spatial fingerprint via cosine similarity against custom household/guest/delivery/pet/ignore tags, and fires ntfy push alerts with HD snapshots while silencing Ignore events.",
+      "D-Pad Android TV & Mobile Web Dashboard (nvr_server.py): Custom multi-threaded Python server hosting a remote-friendly Live View, Recordings browser, and full-screen HD lightbox for one-tap AI training."
+    ],
+    engineeringWins: [
+      "Built a real-time 4-second luminance & overexposure anti-glare loop that dynamically tunes ONVIF Brightness and Contrast (SetImagingSettings) alongside a Day/Night schedule so bright bulbs never wash out faces.",
+      "Achieved continuous 24/7 recording, WebRTC restreaming, and AI motion fingerprinting inside 3.3 GB RAM on an unrooted 2017 smartphone over Tailscale/SSH."
+    ],
+    nextMilestone: ""
+  },
   {
     id: "P-02",
     title: "ESP32-S3 Ambient Lamp & 450-LED Smart TV Bias-Lighting Rig",

@@ -29,8 +29,8 @@ window.SITE_CONFIG = {
     },
     {
       icon: "🛡️",
-      title: "Turned an Old Galaxy S8 Into an Edge-AI Home NVR",
-      text: "Sub-0.5s WebRTC live feeds, ONVIF pan/tilt & anti-glare control, 7-day rolling recording, and offline self-tagging AI alerts—100% zero-cloud."
+      title: "Turned an Old Galaxy S8 Into an Edge-AI + 5 TB Cloud NVR",
+      text: "Sub-0.5s WebRTC feeds, dual-cam 24/7 recording (3-day local + 30-day 5 TB Drive sync), ONVIF pan/tilt & anti-glare, and self-tagging AI alerts."
     },
     {
       icon: "📸",
@@ -57,17 +57,17 @@ window.PROJECTS = [
       alt: "Home NVR dark web dashboard streaming Living Room and Doorway WebRTC feeds with ONVIF PTZ controls"
     },
     summary:
-      "Turned an unrooted Samsung Galaxy S8 (Snapdragon 835) into a 100% local, zero-cloud Network Video Recorder and Edge-AI surveillance hub—complete with adaptive LAN WebRTC / mobile Tailscale streaming, ONVIF pan/tilt & anti-glare control, 7-day rolling recordings, TV kiosk mode, and self-tagging AI push alerts.",
-    stack: ["Galaxy S8 (Termux)", "go2rtc WebRTC / MSE / HLS", "Tailscale Userspace VPN", "Python 3.14 & FFmpeg 9.1", "ONVIF PTZ & Imaging", "Few-Shot Edge AI", "ntfy"],
+      "Turned an unrooted Samsung Galaxy S8 (Snapdragon 835) into a self-hosted Network Video Recorder and Edge-AI surveillance hub—featuring adaptive LAN WebRTC / 4G Tailscale streaming, dual-camera 24/7 recording with tiered 3-day local + 30-day 5 TB Google Drive backup, ONVIF pan/tilt & anti-glare control, and self-tagging AI push alerts.",
+    stack: ["Galaxy S8 (Termux)", "go2rtc WebRTC / MSE / HLS", "rclone (5 TB Drive API)", "Tailscale Userspace VPN", "Python 3.14 & FFmpeg 9.1", "ONVIF PTZ & Imaging", "Few-Shot Edge AI", "ntfy"],
     highlights: [
       "Adaptive LAN & Encrypted 4G Streaming (go2rtc + Tailscale): Remuxes V380 Pro RTSP feeds (-c:v copy) to strip non-standard AAC headers—auto-selecting sub-0.5s WebRTC on home Wi-Fi and switching to MSE/HLS with Tap-to-Stream snapshot previews over userspace Tailscale (--tun=userspace-networking) so mobile data isn't saturated.",
-      "24/7 Zero-Heat Rolling NVR & ONVIF PTZ: Direct stream-copy recording into 5-minute MP4 segments with automatic 7-day rolling cleanup, plus ONVIF ContinuousMove/Stop pan-tilt controls and saved P1/P2 camera angle presets.",
-      "Offline Few-Shot Self-Tagging AI & Smart Alerts: Watches lightweight SD feeds for motion, grabs an HD snapshot, matches a 16×16 RGB spatial fingerprint via cosine similarity against custom household/guest/delivery/pet/ignore tags, and fires ntfy push alerts with HD snapshots while silencing Ignore triggers.",
-      "TV Kiosk Collage (?kiosk=1) & Full-Window Focus Mode (nvr_server.py): Responsive D-pad-navigable web UI featuring a dedicated Android TV side-by-side kiosk layout (28vw 16:9), double-click / ⛶ 100vw×100vh focus view with floating translucent PTZ controls, Recordings browser, and one-tap AI tagging lightbox."
+      "Dual-Camera 24/7 NVR + Automated 5 TB Cloud Tiering (rclone): Stream-copy records both cameras 24/7 into 5-minute MP4 segments with 3-day local retention on the S8, syncing recordings, HD snapshots, and AI tags every 30 minutes via custom Google Drive OAuth (30-day cloud retention) with browser-ready direct cloud playback (rclone serve http).",
+      "ONVIF PTZ & Offline Few-Shot Self-Tagging AI: Full ONVIF ContinuousMove/Stop pan-tilt controls and P1/P2 presets, paired with an offline 16×16 RGB cosine-similarity AI engine that matches motion events against custom household/guest/delivery/pet/ignore tags and fires ntfy HD snapshot push alerts.",
+      "TV Kiosk Collage (?kiosk=1) & Full-Window Focus Mode (nvr_server.py): Responsive D-pad-navigable web UI featuring an Android TV side-by-side kiosk layout (28vw 16:9), double-click / ⛶ 100vw×100vh focus view with floating PTZ controls, local + cloud Recordings playback, and one-tap AI tagging lightbox."
     ],
     engineeringWins: [
       "Built a real-time 4-second luminance & overexposure anti-glare loop that dynamically adjusts ONVIF Brightness and Contrast (SetImagingSettings) alongside a Day/Night schedule so bright bulbs never wash out faces.",
-      "Enabled zero-port-forwarding encrypted remote access on an unrooted 2017 Android 9 handset via tailscaled userspace networking while running 24/7 NVR recording, WebRTC/HLS restreaming, and AI fingerprinting inside 3.3 GB RAM."
+      "Orchestrated dual-camera 24/7 recording, WebRTC/HLS restreaming, userspace Tailscale VPN, 30-minute 5 TB rclone cloud sync + HTTP streaming, and AI fingerprinting inside 3.3 GB RAM on an unrooted 2017 Android 9 handset."
     ],
     nextMilestone: ""
   },

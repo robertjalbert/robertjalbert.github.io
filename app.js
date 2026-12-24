@@ -275,12 +275,13 @@
 
     grid.innerHTML = filtered
       .map(function (p, idx) {
-        const st = statusLabel(p.status);
+        const st = p.isCrownJewel ? { text: "★ #1 Flagship", cls: "sb-crown" } : statusLabel(p.status);
         const subtleTags = (p.stack || []).slice(0, 3);
         const extra = (p.stack || []).length - subtleTags.length;
         const delayMs = Math.min(idx % 6, 5) * 45;
+        const cardCls = p.isCrownJewel ? "pcard crown-card reveal" : "pcard reveal";
         return (
-          '<article class="pcard reveal" style="--reveal-delay:' + delayMs + 'ms" data-pid="' + esc(p.id) + '">' +
+          '<article class="' + cardCls + '" style="--reveal-delay:' + delayMs + 'ms" data-pid="' + esc(p.id) + '">' +
           renderCardMedia(p.media, p.title) +
           '<div class="pcard-inner">' +
           "<div>" +
@@ -387,6 +388,10 @@
     document.getElementById("detailModalBody").innerHTML = html;
     document.getElementById("detailModal").classList.add("open");
   }
+
+  window.openProjectById = function (pid) {
+    openDetailModal(pid);
+  };
 
   window.closeDetailModal = function () {
     document.getElementById("detailModal").classList.remove("open");

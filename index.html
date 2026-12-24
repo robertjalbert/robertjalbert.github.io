@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=8" />
+  <link rel="stylesheet" href="styles.css?v=9" />
 </head>
 <body>
   <!-- Ambient Showroom Lighting -->
@@ -24,6 +24,7 @@
         <span class="brand-text">Robert Albert</span>
       </a>
       <nav class="nav-links" id="navLinks">
+        <a href="#flagship">★ Best Build</a>
         <a href="#work" onclick="quickJumpStatus('ALL')">The Vault</a>
         <a href="#work" onclick="quickJumpStatus('COMPLETED')">Completed</a>
         <a href="#work" onclick="quickJumpStatus('UNDER PROCESS')">In the Lab</a>
@@ -63,9 +64,9 @@
         <h1 id="heroHeadline">Most people buy the gadget, stream the show &amp; hang someone else’s art. I wire the circuits, write the code, shoot the frame &amp; pen the verse.</h1>
         <p class="hero-sub" id="heroSubheadline"></p>
         <div class="hero-btns">
-          <a href="#work" class="btn btn-primary">Step Into the Vault (30+ Builds)</a>
-          <a href="#poetry" class="btn btn-outline">My Photos &amp; Original Poetry</a>
-          <a href="#visuals" class="btn btn-ghost">25x Award Photography &amp; Film →</a>
+          <a href="#flagship" class="btn btn-primary">★ See My #1 Flagship Build</a>
+          <a href="#work" class="btn btn-outline">Explore All 31 Builds</a>
+          <a href="#poetry" class="btn btn-ghost">My Photos &amp; Poetry →</a>
         </div>
       </div>
 
@@ -98,6 +99,77 @@
 
       <!-- Signature Flex Reel Bento -->
       <div class="flex-reel-grid" id="flexReelGrid"></div>
+    </section>
+
+    <!-- Crown Jewel / #1 Best Build Spotlight (P-31) -->
+    <section id="flagship" class="section container" style="padding-top:24px;">
+      <div class="flagship-shell reveal">
+        <div class="flagship-badge-row">
+          <span class="crown-pill">★ CROWN JEWEL • BEST BUILD SO FAR</span>
+          <span class="flagship-sub-pill">Zero Paid Subscriptions • 4-Node Home Ecosystem • Running 24/7</span>
+        </div>
+
+        <div class="flagship-grid">
+          <div class="flagship-media-col">
+            <div class="flagship-screen" onclick="openProjectById('P-31')" role="button" tabindex="0" aria-label="Open full P-31 architecture">
+              <img src="assets/previews/home-nvr-s8.jpg" alt="Live Home NVR dual-camera WebRTC dashboard with PTZ and AI Tags" />
+              <span class="flagship-zoom-hint">Click for Full 8-Part Architecture ↗</span>
+            </div>
+
+            <!-- 4-Node Hardware Ecosystem Mini-Diagram -->
+            <div class="node-mesh">
+              <div class="node-chip">
+                <span class="node-dot dot-cyan"></span>
+                <div>
+                  <strong>Galaxy S8 Core</strong>
+                  <span>go2rtc &lt;0.5s WebRTC • 24h Pinch-Zoom DVR • 60s Watchdog</span>
+                </div>
+              </div>
+              <div class="node-chip">
+                <span class="node-dot dot-purple"></span>
+                <div>
+                  <strong>GPU Vision Brain</strong>
+                  <span>Local Ollama Moondream2 • 99.5% Matcher • Cat Alarm</span>
+                </div>
+              </div>
+              <div class="node-chip">
+                <span class="node-dot dot-amber"></span>
+                <div>
+                  <strong>ESP32-S3 + BLE Strip</strong>
+                  <span>Doorway LED: 🔵 Family • 🔴 Cat Alert • 🟢 Motion</span>
+                </div>
+              </div>
+              <div class="node-chip">
+                <span class="node-dot dot-emerald"></span>
+                <div>
+                  <strong>5 TB Cloud + Tailscale</strong>
+                  <span>3d Local / 30d Drive Sync • :8086 Stream • 4G Remote</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flagship-copy-col">
+            <span class="eyebrow eyebrow-gold">Featured Masterpiece • P-31</span>
+            <h2>Local-First Home NVR, Edge-AI Vision &amp; BLE Hardware Alert Ecosystem</h2>
+            <p class="flagship-lead">
+              Instead of paying monthly cloud camera fees, I retired an unrooted 2017 <strong>Samsung Galaxy S8</strong> into a 24/7 self-healing surveillance server—linking two ONVIF pan/tilt cameras, a local laptop GPU running <strong>Moondream2</strong> vision AI, <strong>5 TB Google Drive</strong> tiered recording, and an <strong>ESP32-S3</strong> that physically lights up my doorway Bluetooth LED strip by color whenever family—or a stray cat—walks up.
+            </p>
+
+            <div class="flagship-feature-list">
+              <div class="ff-item"><strong>⚡ Sub-0.5s WebRTC &amp; Swipe-to-PTZ:</strong> Remuxes raw RTSP feeds with drag-on-video pan/tilt, P1/P2 presets, and a 4-second anti-glare exposure loop that stops bright bulbs from washing out faces.</div>
+              <div class="ff-item"><strong>🧠 Self-Training AI + Cat Siren:</strong> Captures 5s motion clips, pairs a 99.5% cosine-similarity recognizer (trained live from phone notifications via MacroDroid + InsightFace) with Moondream2 GPU descriptions &amp; instant <code>ntfy</code> alerts.</div>
+              <div class="ff-item"><strong>🚨 Physical Doorway LED Alerts:</strong> Dual-mode ESP32-S3 keeps my captive-portal desk lamp alive while driving a BLE doorway strip for 30s on triggers—<strong>Blue</strong> for family, <strong>Red</strong> for cat alerts, <strong>Green</strong> for visitors.</div>
+              <div class="ff-item"><strong>🎞️ 24h Pinch-Zoom DVR &amp; 5 TB Cloud Play:</strong> 3-day local + 30-day Drive archive playable directly in any browser (<code>1×–10×</code> speed, HTTP 206 scrubbing, TV <code>?kiosk=1</code> collage &amp; 4G Tailscale Tap-to-Stream).</div>
+            </div>
+
+            <div class="flagship-cta-row">
+              <button class="btn btn-primary" onclick="openProjectById('P-31')">Read All 8 System Layers →</button>
+              <span class="flagship-immortal">Self-healed every 60s by <code>watchdog.sh</code></span>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- Gallery Section: Original Poetry & Self-Shot Photography (Moved high so friends & family see his real art early!) -->
@@ -368,8 +440,8 @@
     </div>
   </div>
 
-  <script src="data/projects.js?v=8"></script>
-  <script src="data/art.js?v=8"></script>
-  <script src="app.js?v=8"></script>
+  <script src="data/projects.js?v=9"></script>
+  <script src="data/art.js?v=9"></script>
+  <script src="app.js?v=9"></script>
 </body>
 </html>

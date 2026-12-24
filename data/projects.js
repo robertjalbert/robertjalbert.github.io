@@ -28,9 +28,9 @@ window.SITE_CONFIG = {
       text: "Backed my TV with 150 addressable RGB zones and coded an ESP32 chip that hosts its own offline touch color-wheel web app."
     },
     {
-      icon: "🛡️",
-      title: "Turned an Old Galaxy S8 Into an Edge-AI + 5 TB Cloud NVR",
-      text: "Sub-0.5s WebRTC feeds, dual-cam 24/7 recording (3-day local + 30-day 5 TB Drive sync), ONVIF pan/tilt & anti-glare, and self-tagging AI alerts."
+      icon: "🏆",
+      title: "Built a 4-Node Edge-AI NVR + BLE LED Alert Ecosystem",
+      text: "Retired Galaxy S8 NVR + local GPU Moondream2 AI + 5 TB cloud tiering + an ESP32 lighting my doorway Blue for family and Red for cat intrusions."
     },
     {
       icon: "📸",
@@ -46,28 +46,40 @@ window.PROJECTS = [
   // ==========================================================================
   {
     id: "P-31",
-    title: "Local-First Home NVR & Edge-AI Surveillance Hub (Repurposed Galaxy S8)",
+    title: "Local-First Home NVR, Edge-AI Vision & BLE Hardware Alert Ecosystem",
     category: "IoT & Hardware",
     status: "COMPLETED",
+    isCrownJewel: true,
     featured: true,
-    timeline: "Dec 2026 — Running 24/7",
+    timeline: "Dec 2026 — Flagship Ecosystem (Running 24/7)",
     media: {
       type: "image",
       src: "assets/previews/home-nvr-s8.jpg",
       alt: "Home NVR dark web dashboard streaming Living Room and Doorway WebRTC feeds with ONVIF PTZ controls"
     },
     summary:
-      "Turned an unrooted Samsung Galaxy S8 (Snapdragon 835) into a self-hosted Network Video Recorder and Edge-AI surveillance hub—featuring adaptive LAN WebRTC / 4G Tailscale streaming, dual-camera 24/7 recording with tiered 3-day local + 30-day 5 TB Google Drive backup, ONVIF pan/tilt & anti-glare control, and self-tagging AI push alerts.",
-    stack: ["Galaxy S8 (Termux)", "go2rtc WebRTC / MSE / HLS", "rclone (5 TB Drive API)", "Tailscale Userspace VPN", "Python 3.14 & FFmpeg 9.1", "ONVIF PTZ & Imaging", "Few-Shot Edge AI", "ntfy"],
+      "Ditched paid cloud camera subscriptions by engineering a 100% self-owned, 4-node smart surveillance ecosystem: an unrooted Galaxy S8 running a sub-0.5s WebRTC NVR & 24-hour pinch-to-zoom DVR, 5 TB tiered cloud archival, a local GPU vision LLM (Moondream2) + 99.5% cosine-similarity recognizer, and an ESP32-S3 that flashes a Bluetooth doorway LED strip Blue for family and Red for cat intrusions.",
+    stack: [
+      "Galaxy S8 NVR (Termux)",
+      "go2rtc WebRTC + FFmpeg 9.1",
+      "Python 3.14 REST & Byte-Range",
+      "Ollama Moondream2 GPU + Gemini",
+      "ESP32-S3 + BLE ELK-BLEDOM",
+      "ONVIF Swipe-PTZ & Anti-Glare",
+      "rclone 5 TB Drive Tiering",
+      "Tailscale 4G & 60s Watchdog"
+    ],
     highlights: [
-      "Adaptive LAN & Encrypted 4G Streaming (go2rtc + Tailscale): Remuxes V380 Pro RTSP feeds (-c:v copy) to strip non-standard AAC headers—auto-selecting sub-0.5s WebRTC on home Wi-Fi and switching to MSE/HLS with Tap-to-Stream snapshot previews over userspace Tailscale (--tun=userspace-networking) so mobile data isn't saturated.",
-      "Dual-Camera 24/7 NVR + Automated 5 TB Cloud Tiering (rclone): Stream-copy records both cameras 24/7 into 5-minute MP4 segments with 3-day local retention on the S8, syncing recordings, HD snapshots, and AI tags every 30 minutes via custom Google Drive OAuth (30-day cloud retention) with browser-ready direct cloud playback (rclone serve http).",
-      "ONVIF PTZ & Offline Few-Shot Self-Tagging AI: Full ONVIF ContinuousMove/Stop pan-tilt controls and P1/P2 presets, paired with an offline 16×16 RGB cosine-similarity AI engine that matches motion events against custom household/guest/delivery/pet/ignore tags and fires ntfy HD snapshot push alerts.",
-      "TV Kiosk Collage (?kiosk=1) & Full-Window Focus Mode (nvr_server.py): Responsive D-pad-navigable web UI featuring an Android TV side-by-side kiosk layout (28vw 16:9), double-click / ⛶ 100vw×100vh focus view with floating PTZ controls, local + cloud Recordings playback, and one-tap AI tagging lightbox."
+      "1. Pocket NVR Core & Sub-0.5s WebRTC (Galaxy S8 + go2rtc + Python 3.14): Unrooted Snapdragon 835 handset (3.3 GB RAM, 48 GB storage) remuxing dual V380 Pro RTSP feeds to strip non-standard empty AAC headers—serving <0.5s WebRTC live video with SD/HD toggles, 9 REST API endpoints, and HTTP 206 Partial Content byte-range streaming for smooth mobile Chrome scrubbing.",
+      "2. Dual-Camera 24/7 Recording, 5 TB Cloud Tiering & On-Device Timelapses: Zero-reencode (-c:v copy -an) 5-minute MP4 segments across both cameras with 3-day local S8 retention, 30-minute rclone custom-OAuth sync to 5 TB Google Drive (30-day archive), root-free direct browser cloud playback (rclone serve http), and on-phone FFmpeg 30×–45× timelapses.",
+      "3. Touch Swipe-to-PTZ, IR & 4-Second Anti-Glare Auto-Exposure: Full ONVIF WS-Security ContinuousMove/Stop, P1/P2 presets, direct drag/swipe-on-video pan/tilt, IR (AUTO/ON/OFF) control, and a 4-second luminance analyzer (SetImagingSettings) that drops Brightness (35) and boosts Contrast (60) whenever bulbs or doorway LEDs cause washout.",
+      "4. Hybrid Edge-AI Vision (Local GPU Moondream2 + 99.5% Matcher + MacroDroid + Cat Alarm): Captures 5-second motion clips and t=2s keyframes; pairs a 0.995 cosine-similarity multi-tag offline recognizer (Me, Mom, Wife, House Help, Guests, Delivery, Cat, Ignore + custom sentences, trainable live via MacroDroid notification forwarding and sorted with InsightFace) with local laptop GPU Ollama (Moondream2 + Gemini fallback) to fire rich ntfy alerts—including urgent CAT ALERT sirens.",
+      "5. ESP32-S3 Dual-Mode Lamp + Bluetooth Doorway LED Color Alerts: Custom WIFI_AP_STA firmware preserves the standalone captive-portal RGB lamp (/) while maintaining a self-healing BLE connection to an ELK-BLEDOM doorway LED strip (/strip)—automatically lighting the door for 30s on AI triggers: Blue (Me & Family), Red (Cat Intrusion), or Green (General Motion).",
+      "6. 24-Hour Pinch-to-Zoom Timeline, TV Kiosk, 4G Tailscale & 60s Self-Healing Watchdog: Interactive 00:00→24:00 scrubber with 2-finger pinch-to-zoom, 10-min ticks, 1×–10× speed & auto-next-clip; distraction-free ?kiosk=1 TV/MediaPad collage; 100vw×100vh Focus Mode; userspace Tailscale Tap-to-Stream 4G view; and a 60-second watchdog.sh daemon keeping all 6 background services immortal."
     ],
     engineeringWins: [
-      "Built a real-time 4-second luminance & overexposure anti-glare loop that dynamically adjusts ONVIF Brightness and Contrast (SetImagingSettings) alongside a Day/Night schedule so bright bulbs never wash out faces.",
-      "Orchestrated dual-camera 24/7 recording, WebRTC/HLS restreaming, userspace Tailscale VPN, 30-minute 5 TB rclone cloud sync + HTTP streaming, and AI fingerprinting inside 3.3 GB RAM on an unrooted 2017 Android 9 handset."
+      "Unified 4 heterogeneous hardware nodes (2017 Android ARM64 phone + 2× ONVIF IP cameras + Windows GPU Ollama node + ESP32-S3 Wi-Fi/BLE bridge) into one seamless, zero-subscription smart-home nervous system.",
+      "Solved mobile browser MP4 timeline scrubbing via custom HTTP 206 byte-range serving, bypassed Android's lack of root/TUN/FUSE using userspace Tailscale and rclone HTTP streaming, and reverse-engineered BLE ELK-BLEDOM auto-reconnect for physical doorway color alerts."
     ],
     nextMilestone: ""
   },

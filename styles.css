@@ -465,8 +465,15 @@ html[data-theme="light"] .flagship-shell {
   gap: 24px;
   align-items: stretch;
 }
+.poetry-gallery-grid > .poem-frame:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+  max-width: 680px;
+  width: 100%;
+  justify-self: center;
+}
 @media (max-width: 760px) {
   .poetry-gallery-grid { grid-template-columns: 1fr; }
+  .poetry-gallery-grid > .poem-frame:last-child:nth-child(odd) { max-width: 100%; }
 }
 
 .poem-frame {

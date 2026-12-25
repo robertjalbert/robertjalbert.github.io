@@ -103,6 +103,51 @@ window.ART_DATA = {
         "An unfiltered reflection on youth, heartbreak, hollow judgments, and human vulnerability when life tests the rules you once swore by."
     },
     {
+      id: "A-05",
+      lang: "ur",
+      titleUrdu: "خوابوں کی کہکشاں",
+      titleRoman: "Khwabon Ki Kehkashan",
+      titleEnglish: "The Galaxy of Dreams",
+      form: "Original Urdu Nazm (7 Couplets)",
+      date: "Written by Robert Albert",
+      photo: "",
+      photoCredit: "",
+      urduLines: [
+        "خوابوں کی کہکشاں میں، ہے کشمکش عجیب",
+        "اُٹھتا ہوں نیند میں ڈر کے، ڈرتا ہوں پھر میں نیند سے",
+        "کابوس نہ تھے کہ چیخوں میں اِس سے",
+        "بے معنی، عجیب، اَن کہی باتوں سے",
+        "جاگوں جو تو سوچوں کیا دیکھا میں نے",
+        "سوچوں جو پھر سویا تو دیکھوں گا وہیں سے",
+        "نہ چاہتے بھی سو جاؤں یہ سوچ کے پھر میں",
+        "کیا کر سکوں گا کام یوں رتجگ کے پھر سے",
+        "سوتا ہوں تو پھر یوں ہی اُلجھا ہوا سا میں",
+        "جگ جاؤں تو وہی دیوانوں کی طرح سے",
+        "اب کے جو سوؤں گا تو یہ فریاد ہے میری",
+        "خدایا تو سکوں دے اپنے دستِ شفا سے",
+        "اُلجھا ہوں کن خیالوں میں، یہ جانتا نہیں",
+        "ڈر لگتا ہے پھر خواب میں، یوں خود کو کھونے سے"
+      ],
+      romanLines: [
+        "Khwaboon ki kehkishaan main, hai kashmakash ajeeb",
+        "Uth'ta hoon nend main dar k, darta hoon phir main nend sy",
+        "Kaboos na thay kay chekhoon main es sy",
+        "Be-mainey, ajeeb, unkahi batoon sy",
+        "Jagon jo to sochon kia dekha main ny",
+        "Sochon jo phir soya to dekhon ga waheen sy",
+        "Na-chahty bhi so jaon ye soch k phir main",
+        "Kia kr sakon ga kaam yun ratjag k phir sy",
+        "Sota hoon to phir yunhi uljha hua sa main",
+        "Jg jaon to wohi dewanoon ki trha say",
+        "Ab kay jo soun ga to ye faryad hai myri",
+        "KHUDAYA tu sakon dy apny dast-e-shifa sy",
+        "Uljha hoon kin khayaloon main, ye janta nahi",
+        "Dar lagta hai phir khawab maih, yun khud ko khony sy"
+      ],
+      note:
+        "A late-night piece on restless sleep, nameless dreams that aren't quite nightmares (kaboos), and a quiet prayer for peace before closing your eyes again."
+    },
+    {
       id: "A-01",
       lang: "ur",
       titleUrdu: "وقت کا ٹھہراؤ",

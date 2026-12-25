@@ -62,6 +62,47 @@ window.ART_DATA = {
         "Shot through mountain pine silhouettes under a crescent moon and glowing valley lights—written as a personal milestone piece on turning 35."
     },
     {
+      id: "A-04",
+      lang: "ur",
+      titleUrdu: "نہ میں حاجی، نہ میں قاضی",
+      titleRoman: "Na Main Hajji, Na Main Qaazi",
+      titleEnglish: "Neither Saint Nor Judge",
+      form: "Original Urdu Nazm (6 Couplets)",
+      date: "Written by Robert Albert",
+      photo: "",
+      photoCredit: "",
+      urduLines: [
+        "سگریٹ، شراب، ویپ اور شباب",
+        "روکا تھا خود کو اِن سب سے جناب",
+        "وہ آئی تھی زندگی میں، انجانے میں سب سکھا گئی",
+        "خود تو گئی، پھر انجانے میں ساری لتیں لگا گئی",
+        "گو بیٹھا تھا ہر محفل میں، سب دوست نہ تھے میرے حاجی",
+        "رُت بدلی یوں کچھ زندگی نے کہ بیعت بھی نہ لے سکا قاضی",
+        "سوچا تھا اک بار بچپن میں، یہ کام ہیں سب اُن لوگوں کے",
+        "جو کہتے تو ہیں مضبوط ہیں ہم، پر اندر سے ہیں کھوکھلے",
+        "پر جانا اب جب خود پہ پڑی، یہ شوق نہیں، ضرورت ہے",
+        "دِکھا نہ کوئی رستہ جب اور، جانا اِن سب میں سرورت ہے",
+        "اے کاش کہ اب وہ بُلا لے مجھ کو، کہ رکھا کیا اِس دنیا میں",
+        "پر کیسے بھولوں، یا امید رکھوں، نہ میں حاجی، نہ میں قاضی"
+      ],
+      romanLines: [
+        "Cigarette, sharab, vape aur shabab",
+        "Roka tha khud ko en sb sy janab",
+        "Wo aayi thi zindgi main, anjany main sb sikha gae",
+        "Khud to gae, phir, anjany main, saari laaten lga gae",
+        "Gooh betha tha her mehfil main, sb dost na thy myry hajji",
+        "Rut badlee yun kuch zindagi ny kay baiitt bhi na ly saka qazi",
+        "Socha tha ek bar bchpan main, ye kam hain sb un logon kay",
+        "Jo kehten to hain, mazboot hain hum, par andar sy hain khokhaly",
+        "Par jana ab jab khud pay pari, ye shoq nahi, zroorat hai",
+        "Dikha na koi rasta jb aur, jana en sb main saroorat hai",
+        "Aye kash kay ab WO bula lay mujh ko, k rakha kia es dunia main,",
+        "Par kesy bhulon, ya umeed rakhon, na main Hajji, na main Qaazi"
+      ],
+      note:
+        "An unfiltered reflection on youth, heartbreak, hollow judgments, and human vulnerability when life tests the rules you once swore by."
+    },
+    {
       id: "A-01",
       lang: "ur",
       titleUrdu: "وقت کا ٹھہراؤ",

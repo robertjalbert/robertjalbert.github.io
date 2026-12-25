@@ -422,12 +422,21 @@
         "</div>"
       );
     }
+    const allUrdu = poem.urduLines || [];
+    const previewUrdu = allUrdu.slice(0, 4);
+    const remainingCouplets = Math.max(0, Math.ceil((allUrdu.length - 4) / 2));
+    const previewRoman = (poem.romanLines || []).slice(0, 2);
     return (
       '<div class="poem-verses-canvas" lang="ur" dir="rtl">' +
-      (poem.urduLines || []).map(function (line) { return '<div class="verse-line">' + esc(line) + "</div>"; }).join("") +
+      previewUrdu.map(function (line) { return '<div class="verse-line">' + esc(line) + "</div>"; }).join("") +
       "</div>" +
-      (poem.romanLines && poem.romanLines.length
-        ? '<div class="poem-roman-couplet">' + poem.romanLines.map(esc).join("<br/>") + "</div>"
+      (previewRoman.length
+        ? '<div class="poem-roman-couplet">' + previewRoman.map(esc).join("<br/>") + "</div>"
+        : "") +
+      (remainingCouplets > 0
+        ? '<div style="text-align:center;margin-top:10px;font-size:0.8rem;color:var(--gold);font-style:italic;">+ ' +
+          remainingCouplets +
+          " more couplets — tap to read full nazm</div>"
         : "")
     );
   }
@@ -555,15 +564,33 @@
         (poem.signature ? '<div class="reading-room-signature">' + esc(poem.signature) + "</div>" : "") +
         "</div>";
     } else {
+      const uLines = poem.urduLines || [];
+      let groupedUrdu = "";
+      for (let i = 0; i < uLines.length; i += 2) {
+        groupedUrdu +=
+          '<div style="margin-bottom:22px;">' +
+          "<div>" + esc(uLines[i]) + "</div>" +
+          (uLines[i + 1] ? "<div>" + esc(uLines[i + 1]) + "</div>" : "") +
+          "</div>";
+      }
+      const rLines = poem.romanLines || [];
+      let groupedRoman = "";
+      for (let j = 0; j < rLines.length; j += 2) {
+        groupedRoman +=
+          '<div style="margin-bottom:14px;">' +
+          esc(rLines[j]) +
+          (rLines[j + 1] ? "<br/>" + esc(rLines[j + 1]) : "") +
+          "</div>";
+      }
       versesBlock =
         (poem.titleUrdu ? '<h2 class="reading-room-urdu-title" lang="ur" dir="rtl">' + esc(poem.titleUrdu) + "</h2>" : "") +
         '<div class="reading-room-sub"><strong>' + esc(poem.titleRoman) + (poem.titleEnglish ? " — " + esc(poem.titleEnglish) : "") + "</strong> • " +
         esc(poem.form || "Urdu Verse") + (poem.date ? " • " + esc(poem.date) : "") + "</div>" +
-        '<div class="reading-room-verses" lang="ur" dir="rtl">' +
-        (poem.urduLines || []).map(function (l) { return '<div style="margin-bottom:8px;">' + esc(l) + "</div>"; }).join("") +
-        "</div>" +
-        (poem.romanLines && poem.romanLines.length
-          ? '<div class="poem-roman-couplet" style="margin-bottom:14px;">' + poem.romanLines.map(esc).join("<br/>") + "</div>"
+        '<div class="reading-room-verses" lang="ur" dir="rtl">' + groupedUrdu + "</div>" +
+        (groupedRoman
+          ? '<div class="poem-roman-couplet" style="margin-bottom:16px;padding-top:14px;border-top:1px dashed var(--border);">' +
+            groupedRoman +
+            "</div>"
           : "");
     }
 

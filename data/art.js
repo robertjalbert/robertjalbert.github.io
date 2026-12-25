@@ -207,5 +207,111 @@ window.ART_DATA = {
       { title: "Northern Pakistan Peaks, Twilights & Mountain Jeeps", meta: "Pixoto Day #6 Winner (Top 30% All-Time), Glacial Lakes & Dusk Horizons" },
       { title: "High-Speed Wildlife & Tent-Pegging Action", meta: "Mid-air galloping horses & raptors frozen by hand-timed shutter instincts" }
     ]
-  }
+  },
+  gallery: [
+    {
+      id: "G-01",
+      src: "assets/gallery/supermoon-239yr.jpg",
+      title: "The 239-Year Christmas Eve Cold Supermoon",
+      category: "Night Sky & Astro",
+      meta: "Dec 24, 2026 • Handheld Phone Shot",
+      caption: "Closest Christmas Eve supermoon in 239 years (~356,740 km away)—exposed to preserve the fiery amber lunar maria."
+    },
+    {
+      id: "G-02",
+      src: "assets/gallery/khaira-gali-meteor-night.jpg",
+      title: "Under the Pleiades in Khaira Gali",
+      category: "Night Sky & Astro",
+      meta: "Khaira Gali • Meteor Shower Night",
+      caption: "Standing beside the 2000 Suzuki Mehran under mountain pines with the Pleiades star cluster shining overhead."
+    },
+    {
+      id: "G-03",
+      src: "assets/gallery/meteor-shower-trails.jpg",
+      title: "Meteor Streaks & Star Trails",
+      category: "Night Sky & Astro",
+      meta: "Khaira Gali • Long Exposure",
+      caption: "Faint meteor streaks slicing across star trails during a once-in-a-lifetime winter meteor shower."
+    },
+    {
+      id: "G-04",
+      src: "assets/gallery/holy-trinity-murree.jpg",
+      title: "Holy Trinity Church, Murree",
+      category: "Golden Hour & Silhouettes",
+      meta: "Canon EOS 60D • 280mm • f/5.6 • 1/1600s • ISO 100",
+      caption: "Stone bell-tower spires and cross silhouetted against brooding golden-teal mountain clouds (Nov 29, 2026)."
+    },
+    {
+      id: "G-05",
+      src: "assets/gallery/twilight-tree-silhouette.jpg",
+      title: "Indigo-to-Ember Winter Silhouette",
+      category: "Golden Hour & Silhouettes",
+      meta: "Twilight Sky",
+      caption: "Bare winter branches etched against a deep indigo, magenta, and fiery orange horizon."
+    },
+    {
+      id: "G-06",
+      src: "assets/gallery/wedding-sunset-silhouette.jpg",
+      title: "Golden-Hour Aisle Silhouette",
+      category: "Golden Hour & Silhouettes",
+      meta: "Backlit Portrait",
+      caption: "Warm sunset backlighting illuminating the veil and casting a golden reflection down the aisle."
+    },
+    {
+      id: "G-07",
+      src: "assets/gallery/crimson-highway-sunset.jpg",
+      title: "Crimson Horizon & Curve Sign",
+      category: "Golden Hour & Silhouettes",
+      meta: "Dusk Silhouette",
+      caption: "A glowing crimson-orange band beneath dark storm clouds framing a highway chevron and power lines."
+    },
+    {
+      id: "G-08",
+      src: "assets/gallery/golden-forest-road.jpg",
+      title: "Sunbeams Through the Pines",
+      category: "Mountain & Road Trips",
+      meta: "Golden Hour",
+      caption: "Warm afternoon light spilling through dense mountain foliage onto a quiet winding road."
+    },
+    {
+      id: "G-09",
+      src: "assets/gallery/mehran-pine-sunset.jpg",
+      title: "Sunset Through the Windshield",
+      category: "Mountain & Road Trips",
+      meta: "Khaira Gali • 2000 Suzuki Mehran",
+      caption: "Low mountain sun blazing straight through the windshield under tall pines."
+    },
+    {
+      id: "G-10",
+      src: "assets/gallery/mehran-snow-peaks.jpg",
+      title: "Snow-Capped Peaks & The Mehran",
+      category: "Mountain & Road Trips",
+      meta: "High-Altitude Pass",
+      caption: "Taking the trusty 2000 Suzuki Mehran all the way up to snow-dusted mountain ridges."
+    },
+    {
+      id: "G-11",
+      src: "assets/gallery/mehran-rocky-trail.jpg",
+      title: "Off-Road on the Mountain Trail",
+      category: "Mountain & Road Trips",
+      meta: "Rocky Mountain Pass",
+      caption: "Navigating rough boulder-strewn mountain terrain—no 4×4 required."
+    },
+    {
+      id: "G-12",
+      src: "assets/gallery/rainy-night-bokeh.jpg",
+      title: "Raindrop Bokeh & Wet Asphalt",
+      category: "Moody & Street",
+      meta: "Rainy Night",
+      caption: "Streetlamps and moonlight refracted through rain-beaded glass over a glistening quiet street."
+    },
+    {
+      id: "G-13",
+      src: "assets/gallery/chalet-night-reflections.jpg",
+      title: "Warm Chalets on Still Water",
+      category: "Moody & Street",
+      meta: "Night Reflection",
+      caption: "Amber-lit wooden chalets mirrored cleanly in dark, glassy water at night."
+    }
+  ]
 };

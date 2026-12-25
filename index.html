@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=12" />
+  <link rel="stylesheet" href="styles.css?v=13" />
 </head>
 <body>
   <!-- Ambient Showroom Lighting -->
@@ -255,6 +255,18 @@
           <div id="photoGear" class="subtle-tag-row" style="margin-top:16px;"></div>
         </div>
       </div>
+
+      <!-- Interactive Photography Gallery -->
+      <div class="gallery-wall-wrap reveal" id="gallery">
+        <div class="gallery-wall-head">
+          <div>
+            <span class="eyebrow eyebrow-gold">Original Clicks • Unedited Colors</span>
+            <h3>Selected Photo Gallery</h3>
+          </div>
+          <div class="cat-pills" id="galleryPills"></div>
+        </div>
+        <div class="photo-wall-grid" id="photoWallGrid"></div>
+      </div>
     </section>
 
     <!-- Editorial Closing Manifesto: Letter to My Future Self (2025) -->
@@ -321,6 +333,28 @@
         <button class="modal-close static-close" onclick="closePoetryModal()" aria-label="Close Reading Room">✕</button>
       </div>
       <div id="poetryModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Full-Screen Photo Lightbox Modal -->
+  <div class="modal-backdrop" id="lightboxModal" onclick="if(event.target===this)closeLightbox()">
+    <div class="modal-card lightbox-card" role="dialog" aria-modal="true">
+      <div class="lightbox-toolbar">
+        <span id="lbCounter" class="pcard-cat"></span>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button class="fsize-btn" onclick="stepLightbox(-1)" aria-label="Previous photo">← Prev</button>
+          <button class="fsize-btn" onclick="stepLightbox(1)" aria-label="Next photo">Next →</button>
+          <button class="modal-close static-close" onclick="closeLightbox()" aria-label="Close">✕</button>
+        </div>
+      </div>
+      <div class="lightbox-img-wrap">
+        <img id="lbImg" src="" alt="" />
+      </div>
+      <div class="lightbox-meta">
+        <h3 id="lbTitle" style="margin:0 0 4px;"></h3>
+        <div id="lbSpecs" style="font-size:0.8rem;color:var(--gold);margin-bottom:6px;font-weight:600;"></div>
+        <p id="lbCaption" style="margin:0;color:var(--text-muted);font-size:0.9rem;"></p>
+      </div>
     </div>
   </div>
 
@@ -462,8 +496,8 @@
     </div>
   </div>
 
-  <script src="data/projects.js?v=12"></script>
-  <script src="data/art.js?v=12"></script>
-  <script src="app.js?v=12"></script>
+  <script src="data/projects.js?v=13"></script>
+  <script src="data/art.js?v=13"></script>
+  <script src="app.js?v=13"></script>
 </body>
 </html>

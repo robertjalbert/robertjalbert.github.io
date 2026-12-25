@@ -16,6 +16,8 @@
 
   let activeStatus = "ALL";
   let activeCategory = "ALL";
+  let activeGalleryCat = "ALL";
+  let lightboxIdx = 0;
   let searchQuery = "";
   let poemFontRem = 1.7;
 
@@ -537,7 +539,79 @@
     document.getElementById("photoGear").innerHTML = (ph.gear || [])
       .map(function (g) { return '<span class="subtle-tag">' + esc(g) + "</span>"; })
       .join("");
+
+    renderGallery();
   }
+
+  function renderGallery() {
+    const items = artData.gallery || [];
+    const pillsWrap = document.getElementById("galleryPills");
+    const grid = document.getElementById("photoWallGrid");
+    if (!pillsWrap || !grid) return;
+
+    const cats = ["ALL"].concat(Array.from(new Set(items.map(function (i) { return i.category; }))));
+    pillsWrap.innerHTML = cats
+      .map(function (c) {
+        const cls = activeGalleryCat === c ? "cpill active" : "cpill";
+        return '<button class="' + cls + '" data-gcat="' + esc(c) + '">' + esc(c === "ALL" ? "All (" + items.length + ")" : c) + "</button>";
+      })
+      .join("");
+
+    pillsWrap.querySelectorAll(".cpill").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        activeGalleryCat = btn.getAttribute("data-gcat");
+        renderGallery();
+      });
+    });
+
+    const filtered = items.filter(function (i) {
+      return activeGalleryCat === "ALL" || i.category === activeGalleryCat;
+    });
+
+    grid.innerHTML = filtered
+      .map(function (item) {
+        const realIdx = items.indexOf(item);
+        return (
+          '<article class="gcard reveal" data-gidx="' + realIdx + '">' +
+          '<div class="gcard-img"><img src="' + esc(item.src) + '" alt="' + esc(item.title) + '" loading="lazy" /></div>' +
+          '<div class="gcard-body">' +
+          '<div class="gcard-cat">' + esc(item.category) + "</div>" +
+          '<div class="gcard-title">' + esc(item.title) + "</div>" +
+          '<div class="gcard-meta">' + esc(item.meta) + "</div>" +
+          "</div></article>"
+        );
+      })
+      .join("");
+
+    grid.querySelectorAll(".gcard").forEach(function (card) {
+      card.addEventListener("click", function () {
+        openLightbox(parseInt(card.getAttribute("data-gidx"), 10));
+      });
+    });
+    observeReveals(grid);
+  }
+
+  function openLightbox(idx) {
+    const items = artData.gallery || [];
+    if (!items.length) return;
+    lightboxIdx = (idx + items.length) % items.length;
+    const item = items[lightboxIdx];
+    document.getElementById("lbCounter").textContent = (lightboxIdx + 1) + " / " + items.length + " • " + item.category;
+    document.getElementById("lbImg").src = item.src;
+    document.getElementById("lbImg").alt = item.title;
+    document.getElementById("lbTitle").textContent = item.title;
+    document.getElementById("lbSpecs").textContent = item.meta || "";
+    document.getElementById("lbCaption").textContent = item.caption || "";
+    document.getElementById("lightboxModal").classList.add("open");
+  }
+
+  window.closeLightbox = function () {
+    document.getElementById("lightboxModal").classList.remove("open");
+  };
+
+  window.stepLightbox = function (delta) {
+    openLightbox(lightboxIdx + delta);
+  };
 
   function openPoetryModal(idx) {
     const poem = (artData.poetry || [])[idx];
@@ -732,6 +806,7 @@
     if (e.key === "Escape") {
       closeDetailModal();
       closePoetryModal();
+      closeLightbox();
       closeAuthorModal();
       return;
     }

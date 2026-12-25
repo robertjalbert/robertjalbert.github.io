@@ -815,6 +815,46 @@ html[data-theme="light"] .pcard-media::after {
 .cinema-meta { font-size: 0.8rem; color: var(--accent); margin: 2px 0 5px; font-weight: 600; }
 .cinema-desc { font-size: 0.85rem; color: var(--text-muted); margin: 0; }
 
+/* Interactive Photo Gallery Wall & Lightbox */
+.gallery-wall-wrap { margin-top: 42px; }
+.gallery-wall-head {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end;
+  gap: 14px; margin-bottom: 20px;
+}
+.gallery-wall-head h3 { margin: 0; font-size: 1.45rem; letter-spacing: -0.02em; }
+.photo-wall-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+.gcard {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 15px; overflow: hidden; cursor: pointer;
+  display: flex; flex-direction: column;
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+.gcard:hover { transform: translateY(-4px); border-color: var(--gold-border); box-shadow: var(--shadow-card); }
+.gcard-img { width: 100%; aspect-ratio: 4 / 3; overflow: hidden; background: #05070c; }
+.gcard-img img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.gcard:hover .gcard-img img { transform: scale(1.06); }
+.gcard-body { padding: 13px 15px 15px; }
+.gcard-cat { font-size: 0.7rem; color: var(--gold); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+.gcard-title { margin: 3px 0 4px; font-size: 0.95rem; font-weight: 700; line-height: 1.3; }
+.gcard-meta { font-size: 0.76rem; color: var(--text-muted); }
+
+.lightbox-card { max-width: 920px; padding: 20px 24px 24px; border-color: var(--gold-border); }
+.lightbox-toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.lightbox-img-wrap {
+  width: 100%; max-height: 66vh; border-radius: 12px; overflow: hidden;
+  background: #04060b; display: flex; align-items: center; justify-content: center;
+  border: 1px solid var(--border);
+}
+.lightbox-img-wrap img { max-width: 100%; max-height: 66vh; width: auto; height: auto; display: block; }
+.lightbox-meta { margin-top: 14px; }
+
 /* Editorial Closing Manifesto Spread (2025 Letter to Future Self) */
 .manifesto-spread {
   position: relative;

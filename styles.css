@@ -996,6 +996,18 @@ html[data-theme="light"] .pcard-media::after {
 .modal-tech-drawer {
   margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--border);
 }
+.related-builds-row {
+  display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px;
+}
+.related-pill {
+  background: var(--surface); color: var(--text); border: 1px solid var(--gold-border);
+  padding: 7px 13px; border-radius: 10px; font-size: 0.82rem; font-weight: 600;
+  cursor: pointer; font-family: inherit; text-align: left;
+  transition: border-color 0.16s ease, transform 0.16s ease, background-color 0.16s ease;
+}
+.related-pill:hover {
+  border-color: var(--accent); background: var(--surface-elevated); transform: translateY(-1px);
+}
 
 /* Poetry & Photo Reading Room Modal */
 .poetry-reading-card {

@@ -24,8 +24,8 @@ window.SITE_CONFIG = {
     },
     {
       icon: "💡",
-      title: "Wired a 450-LED, 400W Living-Room Halo",
-      text: "Backed my TV with 150 addressable RGB zones and coded an ESP32 chip that hosts its own offline touch color-wheel web app."
+      title: "Doorway LEDs Synced to My Camera's AI Alerts",
+      text: "Moved my 450-LED strip to the door and synced it with an ESP32 chip so it lights up Blue for family, Red for cats, and Green for visitors."
     },
     {
       icon: "🏆",
@@ -45,6 +45,29 @@ window.PROJECTS = [
   // 1. COMPLETED BUILDS (16)
   // ==========================================================================
   {
+    id: "P-32",
+    title: "4-App Custom Native Android Suite (NVR, Lamp, AI Tagger & KitKat Display)",
+    category: "Automation & Software",
+    status: "COMPLETED",
+    featured: true,
+    timeline: "Dec 27, 2026",
+    relatedIds: ["P-31", "P-02"],
+    summary:
+      "Built four custom native Android apps from scratch—a monochrome Media3 ExoPlayer live NVR viewer, a companion Lamp & Door Strip controller, an AI dataset labeling app, and a legacy Android 4.4 KitKat wall-display app.",
+    stack: ["Kotlin & Android SDK", "Media3 ExoPlayer", "H.264 + AAC Audio", "Python Backends", "KitKat (API 19) Support"],
+    highlights: [
+      "Home NVR v2.0: Clean #000000/#FFFFFF monochrome app using Media3 ExoPlayer for live H.264 video + AAC audio, edge-to-edge split-screen landscape viewing, and fullscreen swipe-PTZ with auto-hiding controls.",
+      "Lamp & Strip Companion: Dedicated mobile controller for the ESP32-S3 desk lamp and doorway LED strip working seamlessly over home Wi-Fi and encrypted remote VPN.",
+      "NVR AI Tagger: Custom annotation app built to label 1,100+ snapshots and 850+ motion clips, featuring a Date Filter picker to jump straight to high-activity days for local AI training.",
+      "Legacy KitKat Display App: Compiled with minSdk 19 compatibility so an old Android 4.4.2 tablet runs as a dedicated common-area camera monitor."
+    ],
+    engineeringWins: [
+      "Split the mobile APK streaming backend onto a dedicated laptop server with go2rtc so the phone NVR never crashes or drops frames.",
+      "Shipped one cohesive native Android ecosystem spanning 10-year-old KitKat hardware up to modern flagship phones."
+    ],
+    nextMilestone: ""
+  },
+  {
     id: "P-31",
     title: "Local-First Home NVR, Edge-AI Vision & BLE Hardware Alert Ecosystem",
     category: "IoT & Hardware",
@@ -52,6 +75,7 @@ window.PROJECTS = [
     isCrownJewel: true,
     featured: true,
     timeline: "Dec 2026 — Flagship Ecosystem (Running 24/7)",
+    relatedIds: ["P-32", "P-02"],
     media: {
       type: "image",
       src: "assets/previews/home-nvr-s8.jpg",
@@ -85,27 +109,28 @@ window.PROJECTS = [
   },
   {
     id: "P-02",
-    title: "ESP32-S3 Ambient Lamp & 450-LED Smart TV Bias-Lighting Rig",
+    title: "ESP32-S3 Ambient Lamp & Camera-Synced Doorway Alert LED Strip",
     category: "IoT & Hardware",
     status: "COMPLETED",
     featured: true,
     timeline: "Nov – Dec 2026",
+    relatedIds: ["P-31", "P-32"],
     media: {
       type: "image",
       src: "assets/previews/esp32-tv-bias.jpg",
-      alt: "Smart TV glowing with addressable 12V RGB bias lighting in a dark room"
+      alt: "Addressable RGB LED lighting controlled by ESP32-S3"
     },
     summary:
-      "Why buy an overpriced smart bulb locked to someone else's cloud? I flashed an ESP32-S3 with its own private Wi-Fi color-wheel app and wired a 5-meter, 450-LED, 400W addressable light halo behind my TV.",
-    stack: ["ESP32-S3", "450-LED WS2811", "400W Power Rig", "Custom C++"],
+      "A custom Wi-Fi & Bluetooth ESP32-S3 lighting controller with its own built-in color-wheel web app, paired with a 5-meter addressable LED strip mounted on the door that automatically reacts to camera motion alerts.",
+    stack: ["ESP32-S3", "BLE ELK-BLEDOM", "400W Power Rig", "C++ / PlatformIO", "HTML5 Color Wheel"],
     highlights: [
-      "Coded an ESP32-S3 chip to spin up its own instant captive-portal touch color wheel, brightness slider, and 8 mood presets—zero internet, zero accounts, zero lag.",
-      "Installed and calibrated a 5-meter, 450-LED (150-zone) 12V addressable halo on the back of the Smart TV powered by a dedicated 400W switching supply.",
-      "Solved swapped BRG color channels, 3-LED-per-IC pixel grouping, and dual-mode Bluetooth + microcontroller control."
+      "Coded an ESP32-S3 chip to run dual-mode Wi-Fi + Bluetooth—preserving its standalone captive-portal desk lamp web app (/) while controlling a doorway LED strip (/strip).",
+      "Mounted the addressable LED strip on the door and synced it with the Home NVR's AI alerts so the doorway lights up automatically for 30 seconds: Blue for family, Red for cat alerts, and Green for visitors.",
+      "Controlled both from the browser dashboard and the custom Lamp & Strip Android companion app."
     ],
     engineeringWins: [
       "Crushed ESP32 flash bootloops and mobile disconnects with custom 60ms command throttling.",
-      "Caught reversed factory data connectors and shared-ground quirks before a single LED could fry."
+      "Reverse-engineered Bluetooth ELK-BLEDOM packets with 10-second auto-reconnect and fixed swapped BRG color channels."
     ],
     nextMilestone: ""
   },

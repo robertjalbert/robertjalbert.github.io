@@ -378,6 +378,28 @@
         "</div>";
     }
 
+    if (p.relatedIds && p.relatedIds.length) {
+      const relatedItems = p.relatedIds
+        .map(function (rid) {
+          return allProjects.find(function (item) { return item.id === rid; });
+        })
+        .filter(Boolean);
+      if (relatedItems.length) {
+        html +=
+          '<div class="modal-section-lbl">Connected Builds in This Ecosystem</div>' +
+          '<div class="related-builds-row">' +
+          relatedItems
+            .map(function (rel) {
+              return (
+                '<button class="related-pill" onclick="openProjectById(\'' + esc(rel.id) + '\')">' +
+                "🔗 " + esc(rel.title) + " →</button>"
+              );
+            })
+            .join("") +
+          "</div>";
+      }
+    }
+
     if (p.stack && p.stack.length) {
       html +=
         '<div class="modal-tech-drawer">' +

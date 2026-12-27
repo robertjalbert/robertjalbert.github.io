@@ -52,6 +52,11 @@ window.PROJECTS = [
     featured: true,
     timeline: "Dec 27, 2026",
     relatedIds: ["P-31", "P-02"],
+    media: {
+      type: "image",
+      src: "assets/previews/android-suite-icons.jpg",
+      alt: "4 custom native Android app icons: Home NVR, Lamp & Strip, NVR AI Tagger, and NVR Display"
+    },
     summary:
       "Built four custom native Android apps from scratch—a monochrome Media3 ExoPlayer live NVR viewer, a companion Lamp & Door Strip controller, an AI dataset labeling app, and a legacy Android 4.4 KitKat wall-display app.",
     stack: ["Kotlin & Android SDK", "Media3 ExoPlayer", "H.264 + AAC Audio", "Python Backends", "KitKat (API 19) Support"],

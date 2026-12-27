@@ -59,14 +59,16 @@ window.PROJECTS = [
     },
     summary:
       "Built four custom native Android apps from scratch—a monochrome Media3 ExoPlayer live NVR viewer, a companion Lamp & Door Strip controller, an AI dataset labeling app, and a legacy Android 4.4 KitKat wall-display app.",
-    stack: ["Kotlin & Android SDK", "Media3 ExoPlayer", "H.264 + AAC Audio", "Python Backends", "KitKat (API 19) Support"],
+    stack: ["Kotlin & Android SDK", "Go tsnet + gomobile (.aar)", "Media3 ExoPlayer", "H.264 + AAC Audio", "KitKat (API 19) Support"],
     highlights: [
       "Home NVR v2.0: Clean #000000/#FFFFFF monochrome app using Media3 ExoPlayer for live H.264 video + AAC audio, edge-to-edge split-screen landscape viewing, and fullscreen swipe-PTZ with auto-hiding controls.",
       "Lamp & Strip Companion: Dedicated mobile controller for the ESP32-S3 desk lamp and doorway LED strip with an Android Quick Settings Tile (Lights On/Off), HSV color wheel, and Mic-Reactive audio lighting mode over home Wi-Fi and encrypted remote VPN.",
       "NVR AI Tagger: Custom annotation app built to label 1,100+ snapshots and 850+ motion clips, featuring a Date Filter picker to jump straight to high-activity days for local AI training.",
+      "Built-In Embedded Tailscale (Go tsnet + gomobile): Compiled a custom 14.4 MB Go-to-Android bridge (.aar) directly into Home NVR and Lamp & Strip—auto-switching between direct home Wi-Fi and an encrypted 4G+ loopback proxy with zero standalone VPN app required.",
       "Legacy KitKat Display App: Compiled with minSdk 19 compatibility so an old Android 4.4.2 tablet runs as a dedicated common-area camera monitor."
     ],
     engineeringWins: [
+      "Solved Android 11+ SELinux netlink blocks inside Go's tsnet runtime by registering a custom non-loopback network interface getter and switching to s.Up(ctx) with panic recovery.",
       "Split the mobile APK streaming backend onto a dedicated laptop server with go2rtc so the phone NVR never crashes or drops frames.",
       "Shipped one cohesive native Android ecosystem spanning 10-year-old KitKat hardware up to modern flagship phones."
     ],

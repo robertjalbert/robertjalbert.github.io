@@ -178,12 +178,14 @@ window.PROJECTS = [
       alt: "5 AI-Automated Channels — 8,333+ Views, 278 Videos, 24/7 Autopilot"
     },
     summary:
-      "An entire 24/7 digital production crew built in Python—researching stories, writing scripts, generating lifelike English & Urdu voiceovers, rendering captions & B-roll, and publishing 100+ episodes automatically.",
+      "An entire 24/7 digital production crew built in Python—researching stories, writing scripts, generating lifelike English & Urdu voiceovers, rendering captions & B-roll, and publishing 278+ episodes automatically (8,333+ views across 5 channels).",
     stack: ["Python", "Cloud Cron", "Neural Voice", "FFmpeg Engine"],
     highlights: [
-      "Runs five distinct storytelling channels (untold history, AI breakthroughs, Urdu history, Urdu tech, and comic/film lore) without me touching an editor.",
-      "Includes a 30-minute breaking-trend radar that spots fresh pop-culture drops and renders reactive episodes on its own.",
-      "Self-cleans its cloud storage every 48 hours while backing up master MP4s straight to cloud drive archives."
+      "The Fact Ledger (History — 4,120 views, 71 videos): https://www.youtube.com/channel/UCSbuLAj9f57Bz5MjEWP3AbA",
+      "Neural Brief (AI News — 2,192 views, 65 videos): https://www.youtube.com/channel/UCyU7EhR7GgUgMKYyyT1gaOQ",
+      "E0 to 616 & Beyond (Marvel & DC — 867 views, 69 videos): https://www.youtube.com/channel/UCz2dMXOfN2AWU-cVx1vkkkw",
+      "Anjani Tareekh (Urdu History — 1,034 views, 37 videos): https://www.youtube.com/channel/UCS3WkN8BHRBXhE0pbqB7uVQ",
+      "AI Urdu Brief (Urdu AI — 120 views, 36 videos): https://www.youtube.com/channel/UC-RPcc4QTAs54Usfd9x0ktA"
     ],
     engineeringWins: [
       "Built multi-tier voice fallbacks and per-video crash shields so a throttled server never stops the daily drop."

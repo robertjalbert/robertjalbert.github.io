@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=19" />
+  <link rel="stylesheet" href="styles.css?v=20" />
 </head>
 <body data-page="home">
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
@@ -51,7 +51,7 @@
   </header>
 
   <main id="top">
-    <!-- Hero Showroom Intro -->
+    <!-- Hero Showroom Intro (Trimmed ~15% for fast mobile impact) -->
     <section class="hero container">
       <div class="hero-content reveal">
         <div class="maker-pill">
@@ -59,70 +59,93 @@
           <span id="heroVibe">100% Self-Built • Code, Circuits, Lenses &amp; Verse</span>
         </div>
         <h1 id="heroHeadline">Most people buy the gadget, stream the show &amp; hang someone else’s art. I wire the circuits, write the code, shoot the frame &amp; pen the verse.</h1>
-        <p class="hero-sub">Welcome to my personal showroom—where old phones become smart security hubs, spare microcontrollers light up the doorway, and late-night drives turn into mountain photos and poetry.</p>
+        <p class="hero-sub">Welcome to my personal corner of the internet. Old phones become 24/7 home security servers, spare chips light up the doorway, and late-night drives turn into mountain photography and original poetry.</p>
         <div class="hero-btns">
-          <a href="#flagship" class="btn btn-primary">★ See My #1 Flagship Build</a>
+          <a href="#flagship" class="btn btn-primary">★ See My #1 Smart-Home Build</a>
           <a href="gallery.html" class="btn btn-outline">Photos &amp; Film →</a>
-          <a href="builds.html" class="btn btn-ghost">All 33+ Builds</a>
+          <a href="builds.html" class="btn btn-ghost">Explore All 35 Builds</a>
         </div>
       </div>
 
       <!-- Compact "By the Numbers" Brag Strip -->
       <div class="brag-strip compact-brag reveal" id="bragStrip" aria-label="Milestones by the numbers">
         <div class="brag-item">
-          <div class="brag-number" data-target="30" data-suffix="+">0+</div>
+          <div class="brag-number" data-target="35" data-suffix="+">35+</div>
           <div class="brag-label">Builds &amp; Lab Projects</div>
         </div>
         <div class="brag-divider" aria-hidden="true"></div>
         <div class="brag-item">
-          <div class="brag-number" data-target="25" data-suffix="">0</div>
+          <div class="brag-number" data-target="25" data-suffix="">25</div>
           <div class="brag-label">Photography Awards</div>
         </div>
         <div class="brag-divider" aria-hidden="true"></div>
         <div class="brag-item">
-          <div class="brag-number" data-target="13" data-suffix="">0</div>
+          <div class="brag-number" data-target="13" data-suffix="">13</div>
           <div class="brag-label">Years Behind the Lens</div>
         </div>
         <div class="brag-divider" aria-hidden="true"></div>
         <div class="brag-item">
-          <div class="brag-number" data-target="10" data-suffix="+">0+</div>
+          <div class="brag-number" data-target="10" data-suffix="+">10+</div>
           <div class="brag-label">Websites Built</div>
         </div>
       </div>
     </section>
 
     <!-- Show Before Bragging: Visual Proof Up Front -->
-    <section class="section container" style="padding-top:10px;">
+    <section class="section container" style="padding-top:12px;">
       <div class="section-head reveal">
         <div>
-          <span class="eyebrow">See It In Action First</span>
-          <h2>Live Results, Not Just Claims</h2>
+          <span class="eyebrow">Show First • Explain Second</span>
+          <h2>See the Creations Before the Claims</h2>
         </div>
-        <p class="section-desc">Watch a 20-second sample from my self-running video studio alongside one of my favorite captures—before diving into the details.</p>
+        <p class="section-desc">Watch a 20-second reel from my self-running video studio right beside my untouched photography—before reading a single spec.</p>
       </div>
 
       <div class="show-first-grid">
+        <!-- Left Proof: 20s 5-Channel Studio Video -->
         <div class="show-card reveal">
           <div class="show-media">
             <video src="assets/previews/5-channels-showcase.mp4" poster="assets/previews/5-channels-poster.jpg" controls muted loop playsinline preload="metadata"></video>
           </div>
           <div class="show-body">
-            <span class="mini-eyebrow">24/7 Autopilot</span>
-            <h3>5-Channel Automated Video Studio</h3>
-            <p>My code picks topics, writes scripts, records English &amp; Urdu voiceovers, edits video, and has published 278 episodes (8,333+ views) on its own.</p>
-            <a href="builds.html#P-01" class="portal-link">See all 5 channels →</a>
+            <div>
+              <span class="mini-eyebrow">24/7 Autopilot • 278 Videos • 8,333+ Views</span>
+              <h3>5-Channel Automated Video Studio</h3>
+              <p>My Python studio picks topics, writes scripts, records English &amp; Urdu voiceovers, edits video, and publishes across 5 YouTube channels while I sleep.</p>
+            </div>
+            <div class="show-card-footer">
+              <div class="channel-chip-row">
+                <span class="subtle-tag">The Fact Ledger</span>
+                <span class="subtle-tag">Neural Brief</span>
+                <span class="subtle-tag">E0 to 616</span>
+                <span class="subtle-tag">Anjani Tareekh</span>
+                <span class="subtle-tag">AI Urdu Brief</span>
+              </div>
+              <a href="builds.html#P-01" class="portal-link">Explore all 5 channels &amp; links →</a>
+            </div>
           </div>
         </div>
 
+        <!-- Right Proof: Interactive Untouched Photography Preview -->
         <div class="show-card reveal">
-          <div class="show-media">
-            <img src="assets/gallery/supermoon-239yr.jpg" alt="The 239-Year Christmas Eve Cold Supermoon shot by Robert Albert" loading="lazy" />
+          <div class="show-media photo-stage">
+            <img id="heroFlagshipPhoto" src="assets/previews/original-photography-hero.jpg" alt="Untouched golden misty valley sunrise shot by Robert Albert" />
+            <div class="photo-picker-overlay" aria-label="Preview different photographs">
+              <button type="button" class="photo-pick-btn active" onclick="setHeroPhoto('assets/previews/original-photography-hero.jpg', 'Golden Mist Over Northern Valleys', 'Thirteen years chasing real light—from misty mountain sunrises and snow passes to rare night-sky events, winning 25 international awards with untouched colors.', this)">Sunrise Mist</button>
+              <button type="button" class="photo-pick-btn" onclick="setHeroPhoto('assets/poetry/dhalta-sooraj.jpg', 'Dhalta Sooraj — Dusk Over Water', 'Captured as molten amber light broke beneath storm clouds at dusk—later paired with my own original Urdu couplet.', this)">Dusk Storm</button>
+              <button type="button" class="photo-pick-btn" onclick="setHeroPhoto('assets/gallery/mehran-snow-peaks.jpg', 'High-Altitude Snow Peaks &amp; The Mehran', 'Taking my trusty 2000 Suzuki Mehran all the way up to snow-covered mountain ridges—zero color filters.', this)">Snow Peaks</button>
+              <button type="button" class="photo-pick-btn" onclick="setHeroPhoto('assets/gallery/chalet-night-reflections.jpg', 'Warm Chalets on Still Night Water', 'Amber-lit wooden chalets mirrored cleanly across dark, glassy water at night.', this)">Night Mirror</button>
+            </div>
           </div>
           <div class="show-body">
-            <span class="mini-eyebrow">13 Years Behind the Lens • 25 Awards</span>
-            <h3>The 239-Year Cold Supermoon</h3>
-            <p>Shot handheld on December 24, 2026—the closest Christmas Eve supermoon since 1787—alongside 12 more untouched mountain, night-sky, and street clicks.</p>
-            <a href="gallery.html" class="portal-link">Open Full Photo &amp; Film Gallery →</a>
+            <div>
+              <span class="mini-eyebrow">13 Years Behind the Lens • 25 International Awards</span>
+              <h3 id="heroPhotoTitle">Golden Mist Over Northern Valleys</h3>
+              <p id="heroPhotoDesc">Thirteen years chasing real light—from misty mountain sunrises and snow passes to rare night-sky events, winning 25 international awards with untouched colors.</p>
+            </div>
+            <div class="show-card-footer">
+              <a href="gallery.html" class="portal-link">Open Full Photo &amp; Music Video Gallery →</a>
+            </div>
           </div>
         </div>
       </div>
@@ -132,165 +155,207 @@
     <section id="flagship" class="section container">
       <div class="flagship-shell reveal">
         <div class="flagship-badge-row">
-          <span class="crown-pill">★ CROWN JEWEL • #1 BUILD</span>
-          <span class="flagship-sub-pill">Zero Monthly Subscriptions • Built From Old Devices</span>
+          <span class="crown-pill">★ CROWN JEWEL • #1 SMART-HOME BUILD</span>
+          <span class="flagship-sub-pill">Zero Monthly Fees • Built From Old Devices • Running 24/7</span>
         </div>
 
         <div class="flagship-grid">
           <div class="flagship-media-col">
-            <a href="builds.html#P-31" class="flagship-screen" style="display:block;">
-              <img src="assets/previews/home-nvr-s8.jpg" alt="Home NVR dual-camera live dashboard" />
-              <span class="flagship-zoom-hint">View Full Tech Specs in Builds &amp; Lab ↗</span>
+            <a href="builds.html#P-31" class="flagship-screen">
+              <img src="assets/previews/home-nvr-s8.jpg" alt="Home NVR dual-camera live web dashboard" />
+              <span class="flagship-zoom-hint">Open Full Technical Breakdown ↗</span>
             </a>
 
             <!-- Clickable 4-Node Ecosystem Map -->
-            <div class="node-mesh" id="nodeMesh">
-              <button type="button" class="node-chip active" data-node="s8">
+            <div class="node-mesh" id="nodeMesh" role="tablist" aria-label="Explore the 4 repurposed devices">
+              <button type="button" class="node-chip active" data-title="Old Galaxy S8 Server" data-explain="An unrooted 2017 phone quietly records both cameras 24/7, serves the live web dashboard, and restarts itself automatically within 60 seconds if anything ever hiccups.">
                 <span class="node-dot dot-cyan"></span>
                 <div>
                   <strong>Old Galaxy S8 Server</strong>
-                  <span>24/7 recorder &amp; live video</span>
+                  <span>24/7 recorder &amp; live hub</span>
                 </div>
               </button>
-              <button type="button" class="node-chip" data-node="ai">
-                <span class="node-dot dot-purple"></span>
-                <div>
-                  <strong>AI Vision (In-Progress R&amp;D)</strong>
-                  <span>Training local person &amp; cat ID</span>
-                </div>
-              </button>
-              <button type="button" class="node-chip" data-node="esp">
+              <button type="button" class="node-chip" data-title="Doorway Smart Lights" data-explain="A spare ESP32 chip + 5-meter Bluetooth LED strip mounted at the doorway. When motion is spotted outside, the doorway lights up in color for 30 seconds.">
                 <span class="node-dot dot-amber"></span>
                 <div>
                   <strong>Doorway Smart Lights</strong>
-                  <span>Flashes color on alerts</span>
+                  <span>Physical color alerts at door</span>
                 </div>
               </button>
-              <button type="button" class="node-chip" data-node="cloud">
+              <button type="button" class="node-chip" data-title="5 TB Cloud + Living-Room TV" data-explain="Every 30 minutes, recordings back up automatically to 5 TB of cloud storage—while my living-room TV pops up a live corner feed whenever someone approaches.">
                 <span class="node-dot dot-emerald"></span>
                 <div>
                   <strong>5 TB Cloud + TV</strong>
-                  <span>30-day backup &amp; TV pop-ups</span>
+                  <span>30-day archive &amp; TV pop-ups</span>
+                </div>
+              </button>
+              <button type="button" class="node-chip" data-title="Local AI Vision (In-Progress R&D)" data-explain="Currently labeling 1,100+ motion snapshots in my custom NVR AI Tagger app to train local person and cat recognition—zero paid cloud AI required.">
+                <span class="node-dot dot-purple"></span>
+                <div>
+                  <strong>AI Vision (In-Progress R&amp;D)</strong>
+                  <span>Training person &amp; cat ID</span>
                 </div>
               </button>
             </div>
             <div class="node-explain-box" id="nodeExplainBox">
-              <strong>Old Galaxy S8 Server:</strong> An unrooted 2017 phone quietly records both cameras 24/7, streams instant live video, and restarts itself automatically if anything ever stops.
+              <strong>Old Galaxy S8 Server:</strong> An unrooted 2017 phone quietly records both cameras 24/7, serves the live web dashboard, and restarts itself automatically within 60 seconds if anything ever hiccups.
             </div>
           </div>
 
           <div class="flagship-copy-col">
-            <span class="eyebrow eyebrow-gold">Featured Ecosystem • Zero Subscriptions</span>
+            <span class="eyebrow eyebrow-gold">Plain-English Story • Zero Subscriptions</span>
             <h2>Repurposed Old Devices Turned Into a Smart Home Surveillance System</h2>
             <p class="flagship-lead">
-              I built my own smart home security system using an old 2017 Galaxy S8, two cameras, a spare microcontroller, and custom apps—with zero monthly fees.
+              Instead of paying monthly cloud fees for my home cameras, I turned an old 2017 Galaxy S8, a spare tablet, a TV box, and a microcontroller into my own private home security ecosystem.
             </p>
             <p class="flagship-lead">
-              It records 24/7, backs up to 5 TB of cloud storage, pops up on my living-room TV when someone approaches the door, and flashes my doorway lights in different colors. <em>(AI person recognition is currently in-progress R&amp;D as I label my dataset.)</em>
+              It records 24/7, backs up a full month of clips to 5 TB of cloud storage, pops up automatically on my TV when someone walks up, and lights up my doorway LEDs. <span class="rnd-inline-note">(Local AI person &amp; cat recognition is active in-progress R&amp;D as I finish labeling my training clips.)</span>
             </p>
 
-            <!-- Interactive Doorway LED Simulator -->
+            <!-- Interactive Doorway LED Simulator + Real 6s Door Camera Clip -->
             <div class="led-sim-box">
               <div class="led-sim-head">
-                <span>Interactive Demo: Tap to test my Doorway LEDs</span>
-                <span id="ledSimStatus" class="led-sim-status">🔵 Family Detected (30s)</span>
+                <span class="led-sim-title">💡 Interactive Demo: Test My Doorway Alert LEDs</span>
+                <span id="ledSimStatus" class="led-sim-status">🔵 Family Rule — Warm Welcome (30s)</span>
               </div>
-              <div class="led-strip-bar mode-blue" id="ledStripBar"></div>
+              <div class="led-strip-bar mode-blue" id="ledStripBar" aria-hidden="true"></div>
               <div class="led-sim-btns">
-                <button type="button" class="led-btn active" onclick="setLedSim('blue', '🔵 Family Detected — Warm Welcome (30s)', this)">🔵 Family</button>
-                <button type="button" class="led-btn" onclick="setLedSim('red', '🔴 Cat Alert — Doorway Intrusion!', this)">🔴 Cat Alert</button>
-                <button type="button" class="led-btn" onclick="setLedSim('green', '🟢 Visitor / Motion at Door', this)">🟢 Visitor</button>
+                <button type="button" class="led-sim-btn active" onclick="setLedSim('blue', '🔵 Family Rule — Warm Blue Glow (30s)', this)">🔵 Family</button>
+                <button type="button" class="led-sim-btn" onclick="setLedSim('red', '🔴 Cat Alert — Crimson Flash at Door!', this)">🔴 Cat Alert</button>
+                <button type="button" class="led-sim-btn" onclick="setLedSim('green', '🟢 Visitor / Motion Spotted Outside', this)">🟢 Visitor</button>
+                <button type="button" class="led-clip-toggle" onclick="toggleRealLedClip(this)">▶ Watch 6s Real Door Clip</button>
+              </div>
+              <div id="realLedVideoWrap" class="real-led-video-wrap" style="display:none;">
+                <video id="realLedVideo" src="assets/previews/door-leds-clip.mp4" controls muted loop playsinline preload="metadata"></video>
               </div>
             </div>
 
             <div class="flagship-cta-row">
-              <a href="builds.html#P-31" class="btn btn-primary">Read Full Technical Breakdown →</a>
-              <a href="builds.html#P-02" class="btn btn-outline">See Door LED Build</a>
+              <a href="builds.html#P-31" class="btn btn-primary">Full Story &amp; Tech Specs →</a>
+              <a href="builds.html#P-02" class="btn btn-outline">Door LED Hardware Build</a>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Three Native Android Apps Block -->
+    <!-- Three Native Android Apps Block (Studio Device Frames + Interactive Screen Switchers) -->
     <section class="section container">
       <div class="section-head reveal">
         <div>
-          <span class="eyebrow">Built With Antigravity • Tailored Per Screen</span>
-          <h2>THREE NATIVE ANDROID APPS. THREE DIFFERENT EXPERIENCES. ONE SECURITY ECOSYSTEM.</h2>
+          <span class="eyebrow">Custom Kotlin Apps • Tailored For Each Screen</span>
+          <h2 class="three-apps-heading">THREE NATIVE ANDROID APPS. THREE DIFFERENT EXPERIENCES. ONE SECURITY ECOSYSTEM.</h2>
         </div>
-        <p class="section-desc">Instead of stretching one screen everywhere, I built three dedicated apps—each designed for how that device is actually used.</p>
+        <p class="section-desc">Rather than stretching one layout onto every screen, I designed each app around how that device is actually used in daily life.</p>
       </div>
 
       <div class="three-apps-grid">
-        <a href="builds.html#P-32" class="app-showcase-card reveal">
-          <div class="app-ss-wrap">
-            <img src="assets/previews/app-phone.jpg" alt="Home NVR Main Phone App" loading="lazy" />
+        <!-- 1. PHONE: Control Everything -->
+        <article class="app-showcase-card reveal">
+          <div class="device-stage stage-phone">
+            <div class="bezel-phone">
+              <div class="phone-notch" aria-hidden="true"></div>
+              <img id="phoneMockImg" src="assets/previews/app-phone.jpg" alt="Home NVR phone command center app UI" loading="lazy" />
+            </div>
+          </div>
+          <div class="device-switcher" aria-label="Switch phone companion apps">
+            <button type="button" class="device-tab-btn active" onclick="switchAppScreen('phoneMockImg', 'assets/previews/app-phone.jpg', 'phoneMockCap', 'Home NVR v2.0 — Live feeds, pan/tilt speed & presets', this)">Home NVR</button>
+            <button type="button" class="device-tab-btn" onclick="switchAppScreen('phoneMockImg', 'assets/previews/app-lamp-strip.jpg', 'phoneMockCap', 'Lamp & Strip — HSV color wheel & mic-reactive lighting', this)">Lamp &amp; Strip</button>
+            <button type="button" class="device-tab-btn" onclick="switchAppScreen('phoneMockImg', 'assets/previews/app-ai-tagger.jpg', 'phoneMockCap', 'NVR AI Tagger — Custom dataset trainer (In-Progress R&D)', this)">AI Tagger</button>
           </div>
           <div class="app-ss-body">
-            <span class="app-device-pill">📱 Phone</span>
+            <div class="app-pill-row">
+              <span class="app-device-pill">📱 Phone</span>
+              <span id="phoneMockCap" class="app-screen-caption">Home NVR v2.0 — Live feeds, pan/tilt speed &amp; presets</span>
+            </div>
             <h3>Control Everything</h3>
-            <p>Full command center—live feeds, camera pan/tilt, recording timeline, privacy controls, and built-in remote access.</p>
+            <p>Full pocket command center—live audio &amp; video, camera pan/tilt presets, timeline playback, doorway LED wheel, and built-in encrypted 4G remote access.</p>
+            <a href="builds.html#P-32" class="portal-link">See Phone App Suite Details →</a>
           </div>
-        </a>
+        </article>
 
-        <a href="builds.html#P-32" class="app-showcase-card reveal">
-          <div class="app-ss-wrap">
-            <img src="assets/previews/app-tablet.jpg" alt="MediaPad Tablet Edge-to-Edge Monitor" loading="lazy" />
+        <!-- 2. TABLET: Monitor Everything -->
+        <article class="app-showcase-card reveal">
+          <div class="device-stage stage-tablet">
+            <div class="bezel-tablet">
+              <span class="tablet-cam" aria-hidden="true"></span>
+              <img id="tabletMockImg" src="assets/previews/app-tablet-ui.jpg" alt="Tablet edge-to-edge dual camera monitor" loading="lazy" />
+            </div>
+          </div>
+          <div class="device-switcher" aria-label="Switch tablet UI and real hardware photo">
+            <button type="button" class="device-tab-btn active" onclick="switchAppScreen('tabletMockImg', 'assets/previews/app-tablet-ui.jpg', 'tabletMockCap', 'Zero-clutter dual live view • Pan/tilt & audio', this)">Edge-to-Edge View</button>
+            <button type="button" class="device-tab-btn" onclick="switchAppScreen('tabletMockImg', 'assets/previews/app-tablet-clean.jpg', 'tabletMockCap', 'Running 24/7 on an upcycled 2015 Android 4.4 tablet', this)">📷 Real Tablet</button>
           </div>
           <div class="app-ss-body">
-            <span class="app-device-pill">📟 Tablet</span>
+            <div class="app-pill-row">
+              <span class="app-device-pill">📟 Tablet</span>
+              <span id="tabletMockCap" class="app-screen-caption">Zero-clutter dual live view • Pan/tilt &amp; audio</span>
+            </div>
             <h3>Monitor Everything</h3>
-            <p>Edge-to-edge split-screen live feeds on an upcycled 2015 tablet, with clean pan/tilt and audio controls—zero clutter.</p>
+            <p>Breathed new life into a 10-year-old tablet as an always-on desk &amp; hallway monitor. Pure edge-to-edge camera feeds with touch pan/tilt and audio—nothing else in the way.</p>
+            <a href="builds.html#P-32" class="portal-link">See Upcycled Tablet Build →</a>
           </div>
-        </a>
+        </article>
 
-        <a href="builds.html#P-33" class="app-showcase-card reveal">
-          <div class="app-ss-wrap">
-            <img src="assets/previews/app-tv.jpg" alt="Android TV Split-Screen & Motion Pop-up App" loading="lazy" />
+        <!-- 3. TV: See What Matters -->
+        <article class="app-showcase-card reveal">
+          <div class="device-stage stage-tv">
+            <div class="tv-assembly">
+              <div class="bezel-tv">
+                <img id="tvMockImg" src="assets/previews/app-tv-pip.jpg" alt="Living-room TV motion-triggered corner camera pop-up" loading="lazy" />
+              </div>
+              <div class="tv-stand-neck" aria-hidden="true"></div>
+              <div class="tv-stand-base" aria-hidden="true"></div>
+            </div>
+          </div>
+          <div class="device-switcher" aria-label="Switch TV modes">
+            <button type="button" class="device-tab-btn active" onclick="switchAppScreen('tvMockImg', 'assets/previews/app-tv-pip.jpg', 'tvMockCap', 'Pops up automatically in the corner over movies/YouTube', this)">⚡ Motion Pop-Up</button>
+            <button type="button" class="device-tab-btn" onclick="switchAppScreen('tvMockImg', 'assets/previews/app-tv-ui.jpg', 'tvMockCap', 'Full living-room split view with TV remote pan/tilt', this)">Split View</button>
+            <button type="button" class="device-tab-btn" onclick="switchAppScreen('tvMockImg', 'assets/previews/app-tv-clean.jpg', 'tvMockCap', 'Live on the wall-mounted living-room TCL TV', this)">📷 Wall TV</button>
           </div>
           <div class="app-ss-body">
-            <span class="app-device-pill">📺 TV</span>
+            <div class="app-pill-row">
+              <span class="app-device-pill">📺 TV</span>
+              <span id="tvMockCap" class="app-screen-caption">Pops up automatically in the corner over movies/YouTube</span>
+            </div>
             <h3>See What Matters</h3>
-            <p>Living-room watchtower with edge-to-edge feeds, remote-control pan/tilt, and floating corner pop-ups right over YouTube or Netflix.</p>
+            <p>You’re watching a movie. Someone walks up to the gate. The doorway camera automatically pops up in the corner of the TV for 18 seconds—or expands fullscreen with the TV remote.</p>
+            <a href="builds.html#P-33" class="portal-link">See Android TV App Story →</a>
           </div>
-        </a>
+        </article>
       </div>
     </section>
 
     <!-- Origin Story: How an ESP32 Experiment Became My Smart Home -->
     <section class="section container">
       <div class="origin-card reveal">
-        <span class="eyebrow eyebrow-gold">The Origin Story</span>
-        <h2>How an ESP32 Experiment Became My Smart Home</h2>
+        <div class="origin-head">
+          <div>
+            <span class="eyebrow eyebrow-gold">The Origin Story</span>
+            <h2>How an ESP32 Experiment Became My Smart Home</h2>
+          </div>
+          <p class="origin-quote">“None of it started as a grand plan. I just kept finding new things to build with the hardware I already had.”</p>
+        </div>
         <div class="origin-steps">
           <div class="origin-step">
             <span class="ostep-num">01</span>
-            <div>
-              <strong>A Wi-Fi Sensing Test</strong>
-              <p>It started with a tiny ESP32 chip I bought to test whether Wi-Fi signals could sense people in a room.</p>
-            </div>
+            <strong>A Wi-Fi Sensing Test</strong>
+            <p>I originally bought a tiny ESP32 chip just to test whether room Wi-Fi signals could sense human movement.</p>
           </div>
           <div class="origin-step">
             <span class="ostep-num">02</span>
-            <div>
-              <strong>A Portable Wi-Fi Lamp</strong>
-              <p>When that test ended, the chip sat unused—so I turned it into a portable ambient lamp with its own Wi-Fi and color wheel, even testing it in my car.</p>
-            </div>
+            <strong>A Portable Wi-Fi Lamp</strong>
+            <p>When that test ended, the chip sat in a drawer—until I turned it into a portable RGB lamp with its own Wi-Fi color-wheel web app, even testing it in my car.</p>
           </div>
           <div class="origin-step">
             <span class="ostep-num">03</span>
-            <div>
-              <strong>Two Cameras &amp; an Old Galaxy S8</strong>
-              <p>Later I got two cameras. Instead of buying an expensive cloud plan, I turned my old Galaxy S8 into the 24/7 server.</p>
-            </div>
+            <strong>2 Cameras &amp; an Old Phone</strong>
+            <p>Two cameras arrived next. Refusing to buy a cloud subscription, I turned my retired 2017 Galaxy S8 into the 24/7 recording server.</p>
           </div>
           <div class="origin-step">
             <span class="ostep-num">04</span>
-            <div>
-              <strong>3 Apps &amp; Smart Doorway Lights</strong>
-              <p>One experiment led to another—three custom Android apps, TV pop-ups, and doorway lights. None of it started as a grand plan; I just kept building with what I had.</p>
-            </div>
+            <strong>Apps, TV Pop-Ups &amp; Door LEDs</strong>
+            <p>One experiment connected to the next—native apps for my phone, tablet, and TV, plus doorway LEDs reacting to the cameras.</p>
           </div>
         </div>
       </div>
@@ -300,28 +365,34 @@
     <section class="section container">
       <div class="section-head reveal">
         <div>
-          <span class="eyebrow">Explore the Rest of the Showroom</span>
-          <h2>Jump Straight Into Each World</h2>
+          <span class="eyebrow">4-Page Personal Showroom</span>
+          <h2>Explore Every Corner</h2>
         </div>
       </div>
       <div class="portal-grid">
         <a href="gallery.html" class="portal-card reveal">
-          <span class="portal-num">02</span>
-          <h3>Photography &amp; Film</h3>
-          <p>13 untouched clicks (Supermoon, Khaira Gali stars, mountain roads), music videos, and 25 international awards.</p>
-          <span class="portal-cta">Open Gallery →</span>
+          <div>
+            <span class="portal-num">PAGE 02 • VISUAL ARCHIVE</span>
+            <h3>Photography &amp; Film</h3>
+            <p>13 untouched photographs (Supermoon, Khaira Gali stars, mountain roads), official music video cinematography, and 25 international awards.</p>
+          </div>
+          <span class="portal-cta">Open Photo &amp; Film Gallery →</span>
         </a>
         <a href="builds.html" class="portal-card reveal">
-          <span class="portal-num">03</span>
-          <h3>Builds &amp; Lab Vault</h3>
-          <p>All 33+ hardware, audio, app, and automation projects—with plain-English stories and "Under the hood" tech specs.</p>
-          <span class="portal-cta">Explore 33+ Builds →</span>
+          <div>
+            <span class="portal-num">PAGE 03 • THE WORKSHOP</span>
+            <h3>Builds &amp; Lab (35 Projects)</h3>
+            <p>Every smart-home rig, Mehran car audio system, Android app, optical projector, and Wi-Fi experiment—plain English first, full specs under the hood.</p>
+          </div>
+          <span class="portal-cta">Browse All 35 Builds →</span>
         </a>
         <a href="poetry.html" class="portal-card reveal">
-          <span class="portal-num">04</span>
-          <h3>Poetry &amp; Writing</h3>
-          <p>Framed Urdu nazms, English birthday verse, and my own sunset photography in a distraction-free reading room.</p>
-          <span class="portal-cta">Enter Reading Room →</span>
+          <div>
+            <span class="portal-num">PAGE 04 • QUIET HOURS</span>
+            <h3>Original Poetry &amp; Verse</h3>
+            <p>Framed Urdu nazms, couplets, and English milestone verse paired with my own dusk photography inside a distraction-free Reading Room.</p>
+          </div>
+          <span class="portal-cta">Enter Poetry Reading Room →</span>
         </a>
       </div>
     </section>
@@ -352,7 +423,7 @@
   <footer class="footer container">
     <div class="footer-left">
       <span class="brand-mark small">RA</span>
-      <span>© <span id="yearSpan"></span> Robert Albert — Built from scratch with code, coffee, and curiosity.</span>
+      <span>© <span id="yearSpan">2026</span> Robert Albert — Built from scratch with code, coffee, and curiosity.</span>
     </div>
     <div class="footer-right">
       <a href="#top" class="back-top-link">Back to top ↑</a>
@@ -417,8 +488,8 @@
     </div>
   </div>
 
-  <script src="data/projects.js?v=19"></script>
-  <script src="data/art.js?v=19"></script>
-  <script src="app.js?v=19"></script>
+  <script src="data/projects.js?v=20"></script>
+  <script src="data/art.js?v=20"></script>
+  <script src="app.js?v=20"></script>
 </body>
 </html>

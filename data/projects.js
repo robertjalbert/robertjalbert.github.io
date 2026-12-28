@@ -46,14 +46,19 @@ window.PROJECTS = [
   // ==========================================================================
   {
     id: "P-33",
-    title: "Home NVR TV — Android TV Box Split-Screen & Floating PiP App",
+    title: "Home NVR TV — Living-Room TV Split-Screen & Motion Pop-Up App",
     category: "Automation & Software",
     status: "COMPLETED",
     featured: true,
     timeline: "Dec 28, 2026",
     relatedIds: ["P-31", "P-32"],
+    media: {
+      type: "image",
+      src: "assets/previews/app-tv-pip.jpg",
+      alt: "Living-room TV app popping up a live doorway camera corner alert over a movie"
+    },
     summary:
-      "Built a native Android TV surveillance app from scratch for my living-room media box—featuring an edge-to-edge 2-camera split view, full TV-remote D-pad pan/tilt control, and a floating corner Picture-in-Picture alert window that pops up right over YouTube or Netflix.",
+      "Built a dedicated Android TV app for my living-room television—displaying both home cameras edge-to-edge, steering camera angles with the TV remote, and popping up a live corner alert right over YouTube or Netflix when motion happens outside.",
     stack: ["Kotlin & Android TV", "Media3 ExoPlayer", "Floating Corner PiP", "Sub-Second Motion Alerts", "Software AVC Decoder"],
     highlights: [
       "Full TV Remote & D-Pad Navigation: Monochrome edge-to-edge split view where arrow keys select cameras, OK expands fullscreen, and holding directional keys pans/tilts the camera with a 1.3-second safety watchdog.",
@@ -80,7 +85,7 @@ window.PROJECTS = [
       alt: "4 custom native Android app icons: Home NVR, Lamp & Strip, NVR AI Tagger, and NVR Display"
     },
     summary:
-      "Built four custom native Android apps from scratch—a monochrome Media3 ExoPlayer live NVR viewer, a companion Lamp & Door Strip controller, an AI dataset labeling app, and a legacy Android 4.4 KitKat wall-display app.",
+      "Built four dedicated native Android apps from scratch—a full phone command center for my security cameras, a smart lamp & doorway LED controller, an AI clip-labeling app, and an edge-to-edge monitor app for a 10-year-old tablet.",
     stack: ["Kotlin & Android SDK", "Go tsnet + gomobile (.aar)", "Media3 ExoPlayer", "H.264 + AAC Audio", "KitKat (API 19) Support"],
     highlights: [
       "Home NVR v2.0: Clean #000000/#FFFFFF monochrome app using Media3 ExoPlayer for live H.264 video + AAC audio, edge-to-edge split-screen landscape viewing, and fullscreen swipe-PTZ with auto-hiding controls.",
@@ -127,7 +132,7 @@ window.PROJECTS = [
       "2. Dual-Camera 24/7 Recording, 5 TB Cloud Tiering & On-Device Timelapses: Zero-reencode (-c:v copy -an) 5-minute MP4 segments across both cameras with 3-day local S8 retention, 30-minute rclone custom-OAuth sync to 5 TB Google Drive (30-day archive), root-free direct browser cloud playback (rclone serve http), and on-phone FFmpeg 30×–45× timelapses.",
       "3. Touch Swipe-to-PTZ, IR & 4-Second Anti-Glare Auto-Exposure: Full ONVIF WS-Security ContinuousMove/Stop, P1/P2 presets, direct drag/swipe-on-video pan/tilt, IR (AUTO/ON/OFF) control, and a 4-second luminance analyzer (SetImagingSettings) that drops Brightness (35) and boosts Contrast (60) whenever bulbs or doorway LEDs cause washout.",
       "4. Motion Clips & AI Tagging (In-Progress R&D): Captures 5-second motion clips and keyframes; currently building and labeling a local dataset (via MacroDroid + NVR AI Tagger) to train offline person/cat recognition.",
-      "5. ESP32-S3 Dual-Mode Lamp + Bluetooth Doorway LED Color Alerts: Custom WIFI_AP_STA firmware preserves the standalone captive-portal RGB lamp (/) while maintaining a self-healing BLE connection to an ELK-BLEDOM doorway LED strip (/strip)—automatically lighting the door for 30s on AI triggers: Blue (Me & Family), Red (Cat Intrusion), or Green (General Motion).",
+      "5. ESP32-S3 Dual-Mode Lamp + Bluetooth Doorway LED Color Alerts: Custom WIFI_AP_STA firmware preserves the standalone captive-portal RGB lamp (/) while maintaining a self-healing BLE connection to an ELK-BLEDOM doorway LED strip (/strip)—lighting the door for 30s on motion alerts, with Blue (Family), Red (Cat), and Green (Visitor) color rules wired for my in-progress local AI model.",
       "6. 24-Hour Pinch-to-Zoom Timeline, TV Kiosk, 4G Tailscale & 60s Self-Healing Watchdog: Interactive 00:00→24:00 scrubber with 2-finger pinch-to-zoom, 10-min ticks, 1×–10× speed & auto-next-clip; distraction-free ?kiosk=1 TV/MediaPad collage; 100vw×100vh Focus Mode; userspace Tailscale Tap-to-Stream 4G view; and a 60-second watchdog.sh daemon keeping all 6 background services immortal."
     ],
     engineeringWins: [
@@ -155,7 +160,7 @@ window.PROJECTS = [
     stack: ["ESP32-S3", "BLE ELK-BLEDOM", "400W Power Rig", "C++ / PlatformIO", "HTML5 Color Wheel"],
     highlights: [
       "Coded an ESP32-S3 chip to run dual-mode Wi-Fi + Bluetooth—preserving its standalone captive-portal desk lamp web app (/) while controlling a doorway LED strip (/strip).",
-      "Mounted the addressable LED strip on the door and synced it with the Home NVR's AI alerts so the doorway lights up automatically for 30 seconds: Blue for family, Red for cat alerts, and Green for visitors.",
+      "Mounted the addressable LED strip on the door and linked it to my Home NVR motion alerts so the doorway lights up automatically for 30 seconds—with Blue (Family), Red (Cat), and Green (Visitor) color rules ready as I train my local AI recognition model.",
       "Controlled both from the browser dashboard and the custom Lamp & Strip Android companion app."
     ],
     engineeringWins: [
@@ -665,8 +670,8 @@ window.PROJECTS = [
     featured: false,
     timeline: "R&D Experiment",
     summary:
-      "Using an ESP32-S3 and a spare Huawei E5573c 4G hotspot to measure how human movement bends Wi-Fi signals—and comparing it against camera motion timestamps.",
-    stack: ["ESP32-S3 Wi-Fi CSI", "Huawei E5573c", "Presence Fusion"],
+      "Using an ESP32-S3 and a spare pocket 4G Wi-Fi hotspot to measure how human movement bends wireless signals—and comparing it against camera motion timestamps.",
+    stack: ["ESP32-S3 Wi-Fi CSI", "4G Pocket Hotspot", "Presence Fusion"],
     highlights: [
       "Exploring whether Wi-Fi Channel State Information (CSI) can detect movement in camera blind spots or reduce false alerts."
     ],

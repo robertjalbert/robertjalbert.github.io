@@ -1160,58 +1160,176 @@ html[data-theme="light"] .pcard-media::after {
   .modal-card { padding: 22px 18px; }
 }
 
-/* ============================================================
-   4-PAGE SHOWROOM UPGRADE: COMPACT MOBILE, INTERACTIVE DEMOS,
-   THREE-APP SHOWCASE, ORIGIN STORY & PORTAL CARDS
-   ============================================================ */
+/* ==========================================================================
+   4-PAGE SHOWROOM v20: THEME LINK COLORS, COMPACT HERO & SPACING,
+   PHOTO SWITCHER, 4-NODE MAP, LED SIMULATOR & STUDIO DEVICE BEZELS
+   ========================================================================== */
+
+/* 1. Global Theme-Consistent Link Colors (Never Browser Default Purple/Blue) */
+a {
+  color: var(--accent);
+  text-decoration: none;
+  transition: color 0.18s ease;
+}
+a:visited {
+  color: var(--accent);
+}
+a:hover {
+  color: var(--accent-2);
+}
+.brand, .brand:visited, .brand:hover {
+  color: var(--text);
+}
+.btn-primary, .btn-primary:visited, .btn-primary:hover {
+  color: #ffffff;
+}
+.btn-outline, .btn-outline:visited, .btn-outline:hover {
+  color: var(--text);
+}
+.btn-ghost, .btn-ghost:visited {
+  color: var(--text-muted);
+}
+.btn-ghost:hover {
+  color: var(--text);
+}
+.cinema-item, .cinema-item:visited, .cinema-item:hover,
+.portal-card, .portal-card:visited, .portal-card:hover {
+  color: var(--text);
+}
+
+.portal-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--accent) !important;
+  text-decoration: none;
+  transition: color 0.18s ease, transform 0.18s ease;
+}
+.portal-link:hover {
+  color: var(--gold) !important;
+  transform: translateX(3px);
+}
+
+.inline-ext-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 6px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  background: rgba(79, 140, 255, 0.13);
+  border: 1px solid rgba(79, 140, 255, 0.34);
+  color: var(--accent) !important;
+  text-decoration: none;
+}
+.inline-ext-link:hover {
+  border-color: var(--gold-border);
+  color: var(--gold) !important;
+}
+
+/* 2. Scroll Progress & Refined Active Navbar Pill */
 .scroll-progress {
   position: fixed;
   top: 0;
   left: 0;
   height: 3px;
   width: 0%;
-  background: linear-gradient(90deg, var(--accent), var(--gold));
+  background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--gold));
   z-index: 9999;
   transition: width 0.08s linear;
 }
-.active-nav {
-  color: var(--text-primary) !important;
-  background: rgba(56, 189, 248, 0.14);
-  border-color: rgba(56, 189, 248, 0.35) !important;
+.nav-links {
+  gap: 8px;
 }
-.compact-brag {
-  padding: 1rem 0 0.5rem;
+.nav-links a,
+.nav-links a:visited {
+  color: var(--text-muted);
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid transparent;
 }
-.compact-brag .brag-grid {
-  gap: 0.75rem;
+.nav-links a:hover {
+  color: var(--text);
+  background: var(--tag-bg);
 }
-.compact-brag .brag-card {
-  padding: 0.85rem 0.9rem;
-}
-.compact-brag .brag-num {
-  font-size: clamp(1.55rem, 3vw, 2.15rem);
+.nav-links a.active-nav {
+  color: var(--text) !important;
+  background: rgba(79, 140, 255, 0.14);
+  border-color: rgba(79, 140, 255, 0.36);
 }
 
-/* Show Before Bragging */
+/* 3. ~15-20% Tighter Vertical Spacing, Hero Headline & Compact Brag Strip */
+.hero {
+  padding: 46px 22px 28px;
+}
+.hero h1 {
+  font-size: clamp(1.72rem, 3.55vw, 2.78rem);
+  line-height: 1.16;
+  margin: 16px 0 14px;
+  max-width: 920px;
+}
+.hero-sub {
+  margin: 0 0 22px;
+  font-size: clamp(0.95rem, 1.25vw, 1.06rem);
+}
+.hero-btns {
+  margin-bottom: 30px;
+}
+.section {
+  padding: 44px 22px;
+}
+.section-head {
+  margin-bottom: 22px;
+}
+.section-head h1 {
+  margin: 0;
+  font-size: clamp(1.7rem, 3vw, 2.35rem);
+  letter-spacing: -0.025em;
+}
+
+.brag-strip.compact-brag {
+  padding: 18px 22px;
+  border-radius: 18px;
+}
+.brag-strip.compact-brag .brag-number {
+  font-size: clamp(1.72rem, 2.75vw, 2.25rem);
+}
+.brag-strip.compact-brag .brag-label {
+  font-size: 0.84rem;
+  margin-top: 4px;
+}
+.brag-strip.compact-brag .brag-divider {
+  height: 40px;
+}
+
+/* 4. Show Before Bragging (Balanced Dual Visual Proof Cards) */
 .show-first-grid {
   display: grid;
-  grid-template-columns: 1.25fr 0.75fr;
-  gap: 1rem;
-  margin-top: 0.75rem;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 20px;
+  align-items: stretch;
 }
 .show-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: 18px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 20px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  box-shadow: var(--shadow-card);
 }
 .show-media {
   position: relative;
-  aspect-ratio: 16 / 9;
-  background: #02040a;
+  width: 100%;
+  height: 295px;
+  background: #03060d;
   overflow: hidden;
+  border-bottom: 1px solid var(--border);
 }
 .show-media video,
 .show-media img {
@@ -1219,252 +1337,659 @@ html[data-theme="light"] .pcard-media::after {
   height: 100%;
   object-fit: cover;
   display: block;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.show-card:hover .show-media img {
+  transform: scale(1.03);
+}
+.photo-picker-overlay {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  right: 10px;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.photo-pick-btn {
+  appearance: none;
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(6, 9, 17, 0.76);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #e2e8f0;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+.photo-pick-btn:hover,
+.photo-pick-btn.active {
+  background: rgba(234, 179, 8, 0.9);
+  border-color: #fde047;
+  color: #060911;
 }
 .show-body {
-  padding: 0.95rem 1.1rem;
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 1;
 }
 .show-body h3 {
-  margin: 0.25rem 0 0.35rem;
-  font-size: 1.05rem;
+  margin: 4px 0 7px;
+  font-size: 1.14rem;
+  letter-spacing: -0.01em;
 }
 .show-body p {
   margin: 0;
-  font-size: 0.88rem;
+  font-size: 0.89rem;
   color: var(--text-muted);
-  line-height: 1.45;
+  line-height: 1.54;
+}
+.show-card-footer {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+.channel-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 4px;
 }
 
-/* Clickable Node Explain Box & LED Simulator */
-.node-card {
-  cursor: pointer;
-  text-align: left;
-  font-family: inherit;
-  color: inherit;
-  transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+/* 5. Crown Jewel Interactive 4-Node Map & Doorway LED Simulator */
+.flagship-screen, .flagship-screen:visited {
+  display: block;
+  color: #ffffff;
+  text-decoration: none;
 }
-.node-card.active-node,
-.node-card:hover {
-  border-color: var(--accent);
-  background: rgba(56, 189, 248, 0.08);
+.node-chip {
+  appearance: none;
+  font-family: inherit;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  width: 100%;
+  transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+}
+.node-chip:hover {
+  border-color: var(--border-strong);
   transform: translateY(-2px);
 }
+.node-chip.active {
+  border-color: var(--accent);
+  background: rgba(79, 140, 255, 0.12);
+  box-shadow: 0 6px 18px rgba(79, 140, 255, 0.16);
+}
 .node-explain-box {
-  margin-top: 0.65rem;
-  padding: 0.75rem 0.95rem;
+  margin-top: 10px;
+  padding: 12px 14px;
   border-radius: 12px;
-  background: rgba(56, 189, 248, 0.07);
-  border: 1px solid rgba(56, 189, 248, 0.22);
-  font-size: 0.86rem;
-  line-height: 1.45;
+  background: rgba(79, 140, 255, 0.08);
+  border: 1px solid rgba(79, 140, 255, 0.28);
+  font-size: 0.85rem;
+  line-height: 1.5;
   color: var(--text-secondary);
 }
+.node-explain-box strong {
+  color: var(--text);
+}
+.rnd-inline-note {
+  color: var(--text-muted);
+  font-size: 0.88rem;
+}
+
 .led-sim-box {
-  margin-top: 0.85rem;
-  padding: 0.85rem 1rem;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid var(--border);
+  margin: 16px 0 20px;
+  padding: 15px 16px;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
 }
 .led-sim-head {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 0.75rem;
+  gap: 8px;
   flex-wrap: wrap;
-  margin-bottom: 0.55rem;
-  font-size: 0.85rem;
+  margin-bottom: 10px;
+  font-size: 0.83rem;
+}
+.led-sim-title {
+  font-weight: 700;
+  color: var(--text);
+}
+.led-sim-status {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.76rem;
+  color: var(--gold);
+  font-weight: 600;
 }
 .led-strip-bar {
-  height: 10px;
+  position: relative;
+  height: 12px;
   border-radius: 999px;
-  background: linear-gradient(90deg, #38bdf8, #60a5fa, #38bdf8);
-  box-shadow: 0 0 16px rgba(56, 189, 248, 0.65);
-  transition: all 0.25s ease;
-  margin-bottom: 0.65rem;
+  margin-bottom: 12px;
+  overflow: hidden;
+  transition: background 0.28s ease, box-shadow 0.28s ease;
+}
+.led-strip-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.38) 0px,
+    rgba(255, 255, 255, 0.38) 4px,
+    transparent 4px,
+    transparent 10px
+  );
 }
 .led-strip-bar.mode-blue {
-  background: linear-gradient(90deg, #2563eb, #38bdf8, #2563eb);
-  box-shadow: 0 0 18px rgba(56, 189, 248, 0.75);
+  background: linear-gradient(90deg, #1d4ed8, #38bdf8, #60a5fa, #2563eb);
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.8);
 }
 .led-strip-bar.mode-red {
-  background: linear-gradient(90deg, #dc2626, #f87171, #dc2626);
-  box-shadow: 0 0 20px rgba(239, 68, 68, 0.85);
+  background: linear-gradient(90deg, #b91c1c, #ef4444, #f87171, #dc2626);
+  box-shadow: 0 0 22px rgba(239, 68, 68, 0.88);
 }
 .led-strip-bar.mode-green {
-  background: linear-gradient(90deg, #16a34a, #4ade80, #16a34a);
-  box-shadow: 0 0 18px rgba(74, 222, 128, 0.75);
+  background: linear-gradient(90deg, #15803d, #22c55e, #4ade80, #16a34a);
+  box-shadow: 0 0 20px rgba(34, 197, 94, 0.82);
 }
 .led-sim-btns {
   display: flex;
-  gap: 0.5rem;
+  gap: 8px;
   flex-wrap: wrap;
+  align-items: center;
 }
-.led-sim-btn {
-  padding: 0.4rem 0.75rem;
+.led-sim-btn,
+.led-clip-toggle {
+  appearance: none;
+  font-family: inherit;
+  padding: 6px 12px;
   border-radius: 999px;
-  border: 1px solid var(--border);
-  background: transparent;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-alt);
   color: var(--text-secondary);
-  font-size: 0.8rem;
+  font-size: 0.79rem;
+  font-weight: 700;
   cursor: pointer;
   transition: all 0.18s ease;
 }
-.led-sim-btn.active,
-.led-sim-btn:hover {
+.led-sim-btn:hover,
+.led-sim-btn.active {
   border-color: var(--accent);
-  color: var(--text-primary);
-  background: rgba(56, 189, 248, 0.12);
+  color: var(--text);
+  background: rgba(79, 140, 255, 0.18);
 }
-
-/* Three Native Android Apps */
-.three-apps-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1rem;
-  margin-top: 0.75rem;
+.led-clip-toggle {
+  margin-left: auto;
+  border-color: var(--gold-border);
+  color: var(--gold);
 }
-.app-showcase-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: 18px;
+.led-clip-toggle:hover {
+  background: var(--gold-soft);
+}
+.real-led-video-wrap {
+  margin-top: 12px;
+  border-radius: 12px;
   overflow: hidden;
-  display: flex;
-  flex-direction: column;
+  border: 1px solid var(--border-strong);
+  background: #03050a;
 }
-.app-shot-wrap {
-  aspect-ratio: 16 / 10;
-  background: #02040a;
-  overflow: hidden;
-}
-.app-shot-wrap img {
+.real-led-video-wrap video {
   width: 100%;
-  height: 100%;
+  max-height: 210px;
   object-fit: cover;
   display: block;
 }
-.app-shot-body {
-  padding: 0.9rem 1rem;
+
+/* 6. Three Native Android Apps Showcase — Studio Device Bezels & Stages */
+.three-apps-heading {
+  max-width: 780px;
+  font-size: clamp(1.35rem, 2.35vw, 1.88rem) !important;
+  line-height: 1.22;
 }
-.app-shot-body h3 {
-  margin: 0.25rem 0 0.3rem;
-  font-size: 1rem;
+.three-apps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  align-items: stretch;
 }
-.app-shot-body p {
-  margin: 0;
-  font-size: 0.85rem;
-  color: var(--text-muted);
-  line-height: 1.42;
+.app-showcase-card {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 22px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  color: var(--text);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+.app-showcase-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
 }
 
-/* Origin Story */
-.origin-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
+.device-stage {
+  position: relative;
+  height: 292px;
+  padding: 18px 16px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(79, 140, 255, 0.18), rgba(6, 9, 17, 0.96) 72%),
+    #050811;
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+}
+.stage-tv {
+  background:
+    radial-gradient(circle at 50% 42%, rgba(234, 179, 8, 0.15), rgba(6, 9, 17, 0.96) 74%),
+    #050811;
+}
+
+/* Smartphone Hardware Bezel (Preserves full 9:20 portrait app UI cleanly!) */
+.bezel-phone {
+  position: relative;
+  height: 256px;
+  aspect-ratio: 461 / 1024;
+  background: #000000;
   border-radius: 20px;
-  padding: 1.25rem;
+  padding: 5px;
+  border: 2px solid #334155;
+  box-shadow:
+    0 16px 36px rgba(0, 0, 0, 0.72),
+    0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 0 26px rgba(79, 140, 255, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.phone-notch {
+  position: absolute;
+  top: 7px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 28px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.35);
+  z-index: 2;
+}
+.bezel-phone img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 14px;
+  display: block;
+}
+
+/* Landscape Tablet Hardware Bezel */
+.bezel-tablet {
+  position: relative;
+  width: 100%;
+  max-width: 326px;
+  aspect-ratio: 16 / 10;
+  background: #05070c;
+  border-radius: 16px;
+  padding: 8px 11px;
+  border: 2px solid #334155;
+  box-shadow:
+    0 16px 36px rgba(0, 0, 0, 0.72),
+    0 0 24px rgba(34, 211, 238, 0.16);
+}
+.tablet-cam {
+  position: absolute;
+  left: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #475569;
+}
+.bezel-tablet img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+}
+
+/* Living-Room Widescreen TV Bezel + Stand */
+.tv-assembly {
+  width: 100%;
+  max-width: 336px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.bezel-tv {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #030508;
+  border-radius: 10px;
+  padding: 5px;
+  border: 2px solid #3b475c;
+  box-shadow:
+    0 16px 38px rgba(0, 0, 0, 0.75),
+    0 0 28px rgba(234, 179, 8, 0.16);
+}
+.bezel-tv img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 5px;
+  display: block;
+}
+.tv-stand-neck {
+  width: 34px;
+  height: 10px;
+  background: linear-gradient(180deg, #334155, #1e293b);
+}
+.tv-stand-base {
+  width: 108px;
+  height: 5px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #1e293b, #475569, #1e293b);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+}
+
+/* Device Mode Switcher Strip */
+.device-switcher {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 9px 12px;
+  background: var(--bg-alt);
+  border-bottom: 1px solid var(--border);
+}
+.device-tab-btn {
+  appearance: none;
+  font-family: inherit;
+  font-size: 0.73rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+.device-tab-btn:hover {
+  color: var(--text);
+  border-color: var(--accent);
+}
+.device-tab-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.app-ss-body {
+  padding: 16px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 1;
+}
+.app-pill-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  margin-bottom: 6px;
+}
+.app-device-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.73rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  background: rgba(79, 140, 255, 0.13);
+  border: 1px solid rgba(79, 140, 255, 0.32);
+  color: var(--accent);
+}
+.app-screen-caption {
+  font-size: 0.75rem;
+  color: var(--gold);
+  font-weight: 600;
+}
+.app-ss-body h3 {
+  margin: 2px 0 7px;
+  font-size: 1.15rem;
+  color: var(--text);
+}
+.app-ss-body p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.54;
+}
+
+/* 7. Origin Story Timeline Card */
+.origin-card {
+  background: linear-gradient(145deg, var(--surface-solid), var(--bg-alt));
+  border: 1px solid var(--gold-border);
+  border-radius: 24px;
+  padding: 28px 28px;
+  box-shadow: var(--shadow-card);
+}
+.origin-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.origin-head h2 {
+  margin: 4px 0 0;
+  font-size: clamp(1.45rem, 2.5vw, 1.95rem);
+  letter-spacing: -0.02em;
+}
+.origin-quote {
+  margin: 0;
+  max-width: 420px;
+  font-family: "Playfair Display", Georgia, serif;
+  font-style: italic;
+  font-size: 0.96rem;
+  color: var(--gold);
 }
 .origin-steps {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 0.85rem;
-  margin-top: 0.9rem;
+  gap: 14px;
 }
 .origin-step {
-  padding: 0.85rem;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.025);
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--surface);
   border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }
-.origin-step-num {
+.ostep-num {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 24px;
+  width: 30px;
   height: 24px;
   border-radius: 999px;
-  background: rgba(56, 189, 248, 0.16);
-  color: var(--accent);
-  font-size: 0.78rem;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.74rem;
   font-weight: 700;
-  margin-bottom: 0.45rem;
+  background: var(--gold-soft);
+  border: 1px solid var(--gold-border);
+  color: var(--gold);
 }
-.origin-step h4 {
-  margin: 0 0 0.3rem;
-  font-size: 0.92rem;
+.origin-step strong {
+  font-size: 0.96rem;
+  color: var(--text);
 }
 .origin-step p {
   margin: 0;
-  font-size: 0.82rem;
+  font-size: 0.84rem;
   color: var(--text-muted);
-  line-height: 1.4;
+  line-height: 1.5;
 }
 
-/* Portal Cards & Page Next Row */
+/* 8. Portal Cards & Page Navigation Row */
 .portal-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 1rem;
+  gap: 18px;
 }
 .portal-card {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 1.1rem 1.2rem;
-  border-radius: 18px;
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  text-decoration: none;
-  color: inherit;
-  transition: transform 0.2s ease, border-color 0.2s ease;
+  padding: 22px 22px;
+  border-radius: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.22s ease, border-color 0.22s ease;
 }
 .portal-card:hover {
-  transform: translateY(-3px);
-  border-color: var(--accent);
+  transform: translateY(-4px);
+  border-color: var(--gold-border);
+}
+.portal-num {
+  display: block;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+  margin-bottom: 6px;
 }
 .portal-card h3 {
-  margin: 0.3rem 0 0.35rem;
-  font-size: 1.05rem;
+  margin: 0 0 8px;
+  font-size: 1.16rem;
+  color: var(--text);
 }
 .portal-card p {
-  margin: 0 0 0.75rem;
-  font-size: 0.86rem;
+  margin: 0 0 16px;
+  font-size: 0.88rem;
   color: var(--text-muted);
-  line-height: 1.42;
+  line-height: 1.52;
 }
 .portal-cta {
-  font-size: 0.84rem;
-  font-weight: 600;
+  font-size: 0.86rem;
+  font-weight: 700;
   color: var(--accent);
 }
+.portal-card:hover .portal-cta {
+  color: var(--gold);
+}
+
 .page-next-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 1rem;
+  gap: 14px;
   flex-wrap: wrap;
-  padding: 1.25rem 0 2.25rem;
+  margin-top: 34px;
+  padding-top: 22px;
+  border-top: 1px solid var(--border);
 }
 
-@media (max-width: 900px) {
+/* 9. Expandable Technical Accordion inside Builds Modal */
+.tech-accordion {
+  margin-top: 20px;
+  border-radius: 14px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-alt);
+  overflow: hidden;
+}
+.tech-accordion summary {
+  padding: 12px 16px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--accent);
+  cursor: pointer;
+  user-select: none;
+  list-style: none;
+}
+.tech-accordion summary::-webkit-details-marker {
+  display: none;
+}
+.tech-accordion[open] summary {
+  border-bottom: 1px solid var(--border);
+  color: var(--gold);
+}
+.tech-accordion-body {
+  padding: 12px 16px 16px;
+}
+
+/* 10. Responsive Breakpoints */
+@media (max-width: 980px) {
   .show-first-grid,
   .three-apps-grid,
-  .origin-steps,
   .portal-grid {
     grid-template-columns: 1fr;
   }
+  .origin-steps {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .show-media {
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
 }
+
 @media (max-width: 640px) {
+  .hero {
+    padding: 28px 16px 20px;
+  }
   .hero h1 {
-    font-size: clamp(1.75rem, 6.8vw, 2.25rem) !important;
+    font-size: clamp(1.52rem, 6.1vw, 1.98rem);
+    line-height: 1.18;
+  }
+  .hero-btns {
+    margin-bottom: 22px;
   }
   .section {
-    padding: 1.5rem 0 !important;
+    padding: 28px 16px;
   }
-  .compact-brag .brag-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 0.6rem;
+  .brag-strip.compact-brag {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 10px;
+    padding: 15px 14px;
   }
-  .compact-brag .brag-card {
-    padding: 0.7rem 0.75rem;
+  .origin-card {
+    padding: 20px 16px;
+  }
+  .origin-steps {
+    grid-template-columns: 1fr;
+  }
+  .led-clip-toggle {
+    margin-left: 0;
+  }
+  .device-stage {
+    height: 268px;
+  }
+  .bezel-phone {
+    height: 234px;
   }
 }

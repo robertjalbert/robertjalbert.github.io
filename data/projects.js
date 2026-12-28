@@ -45,6 +45,28 @@ window.PROJECTS = [
   // 1. COMPLETED BUILDS (16)
   // ==========================================================================
   {
+    id: "P-33",
+    title: "Home NVR TV — Android TV Box Split-Screen & Floating PiP App",
+    category: "Automation & Software",
+    status: "COMPLETED",
+    featured: true,
+    timeline: "Dec 28, 2026",
+    relatedIds: ["P-31", "P-32"],
+    summary:
+      "Built a native Android TV surveillance app from scratch for my living-room media box—featuring an edge-to-edge 2-camera split view, full TV-remote D-pad pan/tilt control, and a floating corner Picture-in-Picture alert window that pops up right over YouTube or Netflix.",
+    stack: ["Kotlin & Android TV", "Media3 ExoPlayer", "Floating Corner PiP", "Sub-Second Motion Alerts", "Software AVC Decoder"],
+    highlights: [
+      "Full TV Remote & D-Pad Navigation: Monochrome edge-to-edge split view where arrow keys select cameras, OK expands fullscreen, and holding directional keys pans/tilts the camera with a 1.3-second safety watchdog.",
+      "True Floating Corner PiP Over YouTube & Netflix: Pops up a compact 38% top-right live camera window directly over streaming apps with an 18-second auto-dismiss countdown (OK expands fullscreen, Back dismisses).",
+      "Sub-Second Motion Alerts & Burn-In Protection: Powered by 24/7 lightweight motion pipes, long-poll alert wakeup, a 6-second auto-hiding HUD, and automatic stream pausing when the app is backgrounded."
+    ],
+    engineeringWins: [
+      "Bypassed a hardware SurfaceView scanline glitch and a wedged Allwinner chip video decoder by switching to texture_view and forcing Google's built-in software AVC decoder.",
+      "Built a custom WindowManager corner PiP overlay after discovering the Android 10 box disabled system PiP, and added a 16ms local AI shim to eliminate 60-second alert delays."
+    ],
+    nextMilestone: ""
+  },
+  {
     id: "P-32",
     title: "4-App Custom Native Android Suite (NVR, Lamp, AI Tagger & KitKat Display)",
     category: "Automation & Software",
@@ -82,7 +104,7 @@ window.PROJECTS = [
     isCrownJewel: true,
     featured: true,
     timeline: "Dec 2026 — Flagship Ecosystem (Running 24/7)",
-    relatedIds: ["P-32", "P-02"],
+    relatedIds: ["P-32", "P-33", "P-02"],
     media: {
       type: "image",
       src: "assets/previews/home-nvr-s8.jpg",

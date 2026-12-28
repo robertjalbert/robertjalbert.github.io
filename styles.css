@@ -1159,3 +1159,312 @@ html[data-theme="light"] .pcard-media::after {
   .form-row2 { grid-template-columns: 1fr; }
   .modal-card { padding: 22px 18px; }
 }
+
+/* ============================================================
+   4-PAGE SHOWROOM UPGRADE: COMPACT MOBILE, INTERACTIVE DEMOS,
+   THREE-APP SHOWCASE, ORIGIN STORY & PORTAL CARDS
+   ============================================================ */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent), var(--gold));
+  z-index: 9999;
+  transition: width 0.08s linear;
+}
+.active-nav {
+  color: var(--text-primary) !important;
+  background: rgba(56, 189, 248, 0.14);
+  border-color: rgba(56, 189, 248, 0.35) !important;
+}
+.compact-brag {
+  padding: 1rem 0 0.5rem;
+}
+.compact-brag .brag-grid {
+  gap: 0.75rem;
+}
+.compact-brag .brag-card {
+  padding: 0.85rem 0.9rem;
+}
+.compact-brag .brag-num {
+  font-size: clamp(1.55rem, 3vw, 2.15rem);
+}
+
+/* Show Before Bragging */
+.show-first-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 1rem;
+  margin-top: 0.75rem;
+}
+.show-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.show-media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #02040a;
+  overflow: hidden;
+}
+.show-media video,
+.show-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.show-body {
+  padding: 0.95rem 1.1rem;
+}
+.show-body h3 {
+  margin: 0.25rem 0 0.35rem;
+  font-size: 1.05rem;
+}
+.show-body p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+/* Clickable Node Explain Box & LED Simulator */
+.node-card {
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  color: inherit;
+  transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+}
+.node-card.active-node,
+.node-card:hover {
+  border-color: var(--accent);
+  background: rgba(56, 189, 248, 0.08);
+  transform: translateY(-2px);
+}
+.node-explain-box {
+  margin-top: 0.65rem;
+  padding: 0.75rem 0.95rem;
+  border-radius: 12px;
+  background: rgba(56, 189, 248, 0.07);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+.led-sim-box {
+  margin-top: 0.85rem;
+  padding: 0.85rem 1rem;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+}
+.led-sim-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.55rem;
+  font-size: 0.85rem;
+}
+.led-strip-bar {
+  height: 10px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #38bdf8, #60a5fa, #38bdf8);
+  box-shadow: 0 0 16px rgba(56, 189, 248, 0.65);
+  transition: all 0.25s ease;
+  margin-bottom: 0.65rem;
+}
+.led-strip-bar.mode-blue {
+  background: linear-gradient(90deg, #2563eb, #38bdf8, #2563eb);
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.75);
+}
+.led-strip-bar.mode-red {
+  background: linear-gradient(90deg, #dc2626, #f87171, #dc2626);
+  box-shadow: 0 0 20px rgba(239, 68, 68, 0.85);
+}
+.led-strip-bar.mode-green {
+  background: linear-gradient(90deg, #16a34a, #4ade80, #16a34a);
+  box-shadow: 0 0 18px rgba(74, 222, 128, 0.75);
+}
+.led-sim-btns {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.led-sim-btn {
+  padding: 0.4rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+.led-sim-btn.active,
+.led-sim-btn:hover {
+  border-color: var(--accent);
+  color: var(--text-primary);
+  background: rgba(56, 189, 248, 0.12);
+}
+
+/* Three Native Android Apps */
+.three-apps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-top: 0.75rem;
+}
+.app-showcase-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.app-shot-wrap {
+  aspect-ratio: 16 / 10;
+  background: #02040a;
+  overflow: hidden;
+}
+.app-shot-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.app-shot-body {
+  padding: 0.9rem 1rem;
+}
+.app-shot-body h3 {
+  margin: 0.25rem 0 0.3rem;
+  font-size: 1rem;
+}
+.app-shot-body p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.42;
+}
+
+/* Origin Story */
+.origin-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 1.25rem;
+}
+.origin-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.85rem;
+  margin-top: 0.9rem;
+}
+.origin-step {
+  padding: 0.85rem;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid var(--border);
+}
+.origin-step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.16);
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 700;
+  margin-bottom: 0.45rem;
+}
+.origin-step h4 {
+  margin: 0 0 0.3rem;
+  font-size: 0.92rem;
+}
+.origin-step p {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+/* Portal Cards & Page Next Row */
+.portal-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+.portal-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.1rem 1.2rem;
+  border-radius: 18px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.portal-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+}
+.portal-card h3 {
+  margin: 0.3rem 0 0.35rem;
+  font-size: 1.05rem;
+}
+.portal-card p {
+  margin: 0 0 0.75rem;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  line-height: 1.42;
+}
+.portal-cta {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+.page-next-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 1.25rem 0 2.25rem;
+}
+
+@media (max-width: 900px) {
+  .show-first-grid,
+  .three-apps-grid,
+  .origin-steps,
+  .portal-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 640px) {
+  .hero h1 {
+    font-size: clamp(1.75rem, 6.8vw, 2.25rem) !important;
+  }
+  .section {
+    padding: 1.5rem 0 !important;
+  }
+  .compact-brag .brag-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.6rem;
+  }
+  .compact-brag .brag-card {
+    padding: 0.7rem 0.75rem;
+  }
+}

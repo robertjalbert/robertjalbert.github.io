@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Robert Albert — Maker, Photographer, Poet &amp; Personal Showroom</title>
-  <meta name="description" content="Personal showroom of Robert Albert — 30+ custom hardware & ESP32 builds, 24/7 autonomous cloud studios, 25x award-winning photography, cinematography, and original Urdu & English poetry." />
+  <title>Robert Albert — Personal Showroom, Builds, Photos &amp; Poetry</title>
+  <meta name="description" content="Personal showroom of Robert Albert — repurposed smart home security, custom Android apps, photography, film, and original poetry." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=18" />
+  <link rel="stylesheet" href="styles.css?v=19" />
 </head>
-<body>
-  <!-- Ambient Showroom Lighting -->
+<body data-page="home">
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   <div class="bg-orb orb-1" aria-hidden="true"></div>
   <div class="bg-orb orb-2" aria-hidden="true"></div>
   <div class="bg-orb orb-3" aria-hidden="true"></div>
@@ -19,18 +19,15 @@
   <!-- Navigation -->
   <header class="navbar">
     <div class="container nav-inner">
-      <a href="#top" class="brand">
+      <a href="index.html" class="brand">
         <span class="brand-mark">RA</span>
         <span class="brand-text">Robert Albert</span>
       </a>
       <nav class="nav-links" id="navLinks">
-        <a href="#flagship">★ Best Build</a>
-        <a href="#work" onclick="quickJumpStatus('ALL')">The Vault</a>
-        <a href="#work" onclick="quickJumpStatus('COMPLETED')">Completed</a>
-        <a href="#work" onclick="quickJumpStatus('UNDER PROCESS')">In the Lab</a>
-        <a href="#work" onclick="quickJumpStatus('BRAINSTORMING')">R&amp;D Ideas</a>
-        <a href="#poetry">Poetry &amp; Shots</a>
-        <a href="#visuals">Film &amp; Lens</a>
+        <a href="index.html" class="active-nav">Home</a>
+        <a href="gallery.html">Photos &amp; Film</a>
+        <a href="builds.html">Builds &amp; Lab</a>
+        <a href="poetry.html">Poetry</a>
       </nav>
       <div class="nav-actions">
         <button class="theme-toggle" id="themeToggle" title="Switch Dark / Light Mode" aria-label="Toggle Dark or Light Mode">
@@ -62,214 +59,274 @@
           <span id="heroVibe">100% Self-Built • Code, Circuits, Lenses &amp; Verse</span>
         </div>
         <h1 id="heroHeadline">Most people buy the gadget, stream the show &amp; hang someone else’s art. I wire the circuits, write the code, shoot the frame &amp; pen the verse.</h1>
-        <p class="hero-sub" id="heroSubheadline"></p>
+        <p class="hero-sub">Welcome to my personal showroom—where old phones become smart security hubs, spare microcontrollers light up the doorway, and late-night drives turn into mountain photos and poetry.</p>
         <div class="hero-btns">
           <a href="#flagship" class="btn btn-primary">★ See My #1 Flagship Build</a>
-          <a href="#work" class="btn btn-outline">Explore All 31 Builds</a>
-          <a href="#poetry" class="btn btn-ghost">My Photos &amp; Poetry →</a>
+          <a href="gallery.html" class="btn btn-outline">Photos &amp; Film →</a>
+          <a href="builds.html" class="btn btn-ghost">All 33+ Builds</a>
         </div>
       </div>
 
-      <!-- "By the Numbers" Animated Brag Strip -->
-      <div class="brag-strip reveal" id="bragStrip" aria-label="Milestones by the numbers">
+      <!-- Compact "By the Numbers" Brag Strip -->
+      <div class="brag-strip compact-brag reveal" id="bragStrip" aria-label="Milestones by the numbers">
         <div class="brag-item">
           <div class="brag-number" data-target="30" data-suffix="+">0+</div>
           <div class="brag-label">Builds &amp; Lab Projects</div>
-          <div class="brag-sub">Hardware, optics, sound &amp; cloud bots</div>
         </div>
         <div class="brag-divider" aria-hidden="true"></div>
         <div class="brag-item">
           <div class="brag-number" data-target="25" data-suffix="">0</div>
           <div class="brag-label">Photography Awards</div>
-          <div class="brag-sub">Ranked Top 20% All-Time on Pixoto</div>
         </div>
         <div class="brag-divider" aria-hidden="true"></div>
         <div class="brag-item">
           <div class="brag-number" data-target="13" data-suffix="">0</div>
           <div class="brag-label">Years Behind the Lens</div>
-          <div class="brag-sub">Music videos, films &amp; mountain peaks</div>
         </div>
         <div class="brag-divider" aria-hidden="true"></div>
         <div class="brag-item">
           <div class="brag-number" data-target="10" data-suffix="+">0+</div>
           <div class="brag-label">Websites Built</div>
-          <div class="brag-sub">Storefronts, engines &amp; this showroom</div>
         </div>
       </div>
-
-      <!-- Signature Flex Reel Bento -->
-      <div class="flex-reel-grid" id="flexReelGrid"></div>
     </section>
 
-    <!-- Crown Jewel / #1 Best Build Spotlight (P-31) -->
-    <section id="flagship" class="section container" style="padding-top:24px;">
+    <!-- Show Before Bragging: Visual Proof Up Front -->
+    <section class="section container" style="padding-top:10px;">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">See It In Action First</span>
+          <h2>Live Results, Not Just Claims</h2>
+        </div>
+        <p class="section-desc">Watch a 20-second sample from my self-running video studio alongside one of my favorite captures—before diving into the details.</p>
+      </div>
+
+      <div class="show-first-grid">
+        <div class="show-card reveal">
+          <div class="show-media">
+            <video src="assets/previews/5-channels-showcase.mp4" poster="assets/previews/5-channels-poster.jpg" controls muted loop playsinline preload="metadata"></video>
+          </div>
+          <div class="show-body">
+            <span class="mini-eyebrow">24/7 Autopilot</span>
+            <h3>5-Channel Automated Video Studio</h3>
+            <p>My code picks topics, writes scripts, records English &amp; Urdu voiceovers, edits video, and has published 278+ episodes on its own.</p>
+            <a href="builds.html#P-01" class="portal-link">See how it works →</a>
+          </div>
+        </div>
+
+        <div class="show-card reveal">
+          <div class="show-media">
+            <img src="assets/gallery/supermoon-239yr.jpg" alt="The 239-Year Christmas Eve Cold Supermoon shot by Robert Albert" loading="lazy" />
+          </div>
+          <div class="show-body">
+            <span class="mini-eyebrow">13 Years Behind the Lens • 25 Awards</span>
+            <h3>The 239-Year Cold Supermoon</h3>
+            <p>Shot handheld on December 24, 2026—the closest Christmas Eve supermoon since 1787—alongside 12 more untouched mountain, night-sky, and street clicks.</p>
+            <a href="gallery.html" class="portal-link">Open Full Photo &amp; Film Gallery →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Crown Jewel Flagship: Repurposed Old Devices Turned Into a Smart Home Surveillance System -->
+    <section id="flagship" class="section container">
       <div class="flagship-shell reveal">
         <div class="flagship-badge-row">
-          <span class="crown-pill">★ CROWN JEWEL • BEST BUILD SO FAR</span>
-          <span class="flagship-sub-pill">Zero Paid Subscriptions • 4-Node Home Ecosystem • Running 24/7</span>
+          <span class="crown-pill">★ CROWN JEWEL • #1 BUILD</span>
+          <span class="flagship-sub-pill">Zero Monthly Subscriptions • Built From Old Devices</span>
         </div>
 
         <div class="flagship-grid">
           <div class="flagship-media-col">
-            <div class="flagship-screen" onclick="openProjectById('P-31')" role="button" tabindex="0" aria-label="Open full P-31 architecture">
-              <img src="assets/previews/home-nvr-s8.jpg" alt="Live Home NVR dual-camera WebRTC dashboard with PTZ and AI Tags" />
-              <span class="flagship-zoom-hint">Click for Full 8-Part Architecture ↗</span>
-            </div>
+            <a href="builds.html#P-31" class="flagship-screen" style="display:block;">
+              <img src="assets/previews/home-nvr-s8.jpg" alt="Home NVR dual-camera live dashboard" />
+              <span class="flagship-zoom-hint">View Full Tech Specs in Builds &amp; Lab ↗</span>
+            </a>
 
-            <!-- 4-Node Hardware Ecosystem Mini-Diagram -->
-            <div class="node-mesh">
-              <div class="node-chip">
+            <!-- Clickable 4-Node Ecosystem Map -->
+            <div class="node-mesh" id="nodeMesh">
+              <button type="button" class="node-chip active" data-node="s8">
                 <span class="node-dot dot-cyan"></span>
                 <div>
-                  <strong>Galaxy S8 Core</strong>
-                  <span>go2rtc &lt;0.5s WebRTC • 24h Pinch-Zoom DVR • 60s Watchdog</span>
+                  <strong>Old Galaxy S8 Server</strong>
+                  <span>24/7 recorder &amp; live video</span>
                 </div>
-              </div>
-              <div class="node-chip">
+              </button>
+              <button type="button" class="node-chip" data-node="ai">
                 <span class="node-dot dot-purple"></span>
                 <div>
-                  <strong>GPU Vision Brain</strong>
-                  <span>Local Ollama Moondream2 • 99.5% Matcher • Cat Alarm</span>
+                  <strong>AI Vision (In-Progress R&amp;D)</strong>
+                  <span>Training local person &amp; cat ID</span>
                 </div>
-              </div>
-              <div class="node-chip">
+              </button>
+              <button type="button" class="node-chip" data-node="esp">
                 <span class="node-dot dot-amber"></span>
                 <div>
-                  <strong>ESP32-S3 + BLE Strip</strong>
-                  <span>Doorway LED: 🔵 Family • 🔴 Cat Alert • 🟢 Motion</span>
+                  <strong>Doorway Smart Lights</strong>
+                  <span>Flashes color on alerts</span>
                 </div>
-              </div>
-              <div class="node-chip">
+              </button>
+              <button type="button" class="node-chip" data-node="cloud">
                 <span class="node-dot dot-emerald"></span>
                 <div>
-                  <strong>5 TB Cloud + Tailscale</strong>
-                  <span>3d Local / 30d Drive Sync • :8086 Stream • 4G Remote</span>
+                  <strong>5 TB Cloud + TV</strong>
+                  <span>30-day backup &amp; TV pop-ups</span>
                 </div>
-              </div>
+              </button>
+            </div>
+            <div class="node-explain-box" id="nodeExplainBox">
+              <strong>Old Galaxy S8 Server:</strong> An unrooted 2017 phone quietly records both cameras 24/7, streams instant live video, and restarts itself automatically if anything ever stops.
             </div>
           </div>
 
           <div class="flagship-copy-col">
-            <span class="eyebrow eyebrow-gold">Featured Masterpiece • P-31</span>
-            <h2>Local-First Home NVR, Edge-AI Vision &amp; BLE Hardware Alert Ecosystem</h2>
+            <span class="eyebrow eyebrow-gold">Featured Ecosystem • Zero Subscriptions</span>
+            <h2>Repurposed Old Devices Turned Into a Smart Home Surveillance System</h2>
             <p class="flagship-lead">
-              Instead of paying monthly cloud camera fees, I retired an unrooted 2017 <strong>Samsung Galaxy S8</strong> into a 24/7 self-healing surveillance server—linking two ONVIF pan/tilt cameras, a local laptop GPU running <strong>Moondream2</strong> vision AI, <strong>5 TB Google Drive</strong> tiered recording, and an <strong>ESP32-S3</strong> that physically lights up my doorway Bluetooth LED strip by color whenever family—or a stray cat—walks up.
+              I built my own smart home security system using an old 2017 Galaxy S8, two cameras, a spare microcontroller, and custom apps—with zero monthly fees.
+            </p>
+            <p class="flagship-lead">
+              It records 24/7, backs up to 5 TB of cloud storage, pops up on my living-room TV when someone approaches the door, and flashes my doorway lights in different colors. <em>(AI person recognition is currently in-progress R&amp;D as I label my dataset.)</em>
             </p>
 
-            <div class="flagship-feature-list">
-              <div class="ff-item"><strong>⚡ Sub-0.5s WebRTC &amp; Swipe-to-PTZ:</strong> Remuxes raw RTSP feeds with drag-on-video pan/tilt, P1/P2 presets, and a 4-second anti-glare exposure loop that stops bright bulbs from washing out faces.</div>
-              <div class="ff-item"><strong>🧠 Self-Training AI + Cat Siren:</strong> Captures 5s motion clips, pairs a 99.5% cosine-similarity recognizer (trained live from phone notifications via MacroDroid + InsightFace) with Moondream2 GPU descriptions &amp; instant <code>ntfy</code> alerts.</div>
-              <div class="ff-item"><strong>🚨 Physical Doorway LED Alerts:</strong> Dual-mode ESP32-S3 keeps my captive-portal desk lamp alive while driving a BLE doorway strip for 30s on triggers—<strong>Blue</strong> for family, <strong>Red</strong> for cat alerts, <strong>Green</strong> for visitors.</div>
-              <div class="ff-item"><strong>🎞️ 24h Pinch-Zoom DVR &amp; 5 TB Cloud Play:</strong> 3-day local + 30-day Drive archive playable directly in any browser (<code>1×–10×</code> speed, HTTP 206 scrubbing, TV <code>?kiosk=1</code> collage &amp; 4G Tailscale Tap-to-Stream).</div>
+            <!-- Interactive Doorway LED Simulator -->
+            <div class="led-sim-box">
+              <div class="led-sim-head">
+                <span>Interactive Demo: Tap to test my Doorway LEDs</span>
+                <span id="ledSimStatus" class="led-sim-status">🔵 Family Detected (30s)</span>
+              </div>
+              <div class="led-strip-bar mode-blue" id="ledStripBar"></div>
+              <div class="led-sim-btns">
+                <button type="button" class="led-btn active" onclick="setLedSim('blue', '🔵 Family Detected — Warm Welcome (30s)', this)">🔵 Family</button>
+                <button type="button" class="led-btn" onclick="setLedSim('red', '🔴 Cat Alert — Doorway Intrusion!', this)">🔴 Cat Alert</button>
+                <button type="button" class="led-btn" onclick="setLedSim('green', '🟢 Visitor / Motion at Door', this)">🟢 Visitor</button>
+              </div>
             </div>
 
             <div class="flagship-cta-row">
-              <button class="btn btn-primary" onclick="openProjectById('P-31')">Read All 8 System Layers →</button>
-              <span class="flagship-immortal">Self-healed every 60s by <code>watchdog.sh</code></span>
+              <a href="builds.html#P-31" class="btn btn-primary">Read Full Technical Breakdown →</a>
+              <a href="builds.html#P-02" class="btn btn-outline">See Door LED Build</a>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Gallery Section: Original Poetry & Self-Shot Photography (Moved high so friends & family see his real art early!) -->
-    <section id="poetry" class="section gallery-section">
-      <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <span class="eyebrow eyebrow-gold">Shot Through My Lens • Written In My Words</span>
-            <h2 class="poetry-heading">
-              <span>Original Poetry &amp; Visual Verse</span>
-              <span class="urdu-badge" lang="ur" dir="rtl">اردو شاعری</span>
-            </h2>
-          </div>
-          <p class="section-desc">Every photograph below was captured by me—and every couplet and stanza was written from scratch. Tap any framed piece to open the full-screen gallery &amp; reading room.</p>
-        </div>
-
-        <div class="poetry-gallery-grid" id="poetryGrid"></div>
-      </div>
-    </section>
-
-    <!-- Projects, Active Lab & R&D Showroom -->
-    <section id="work" class="section container">
+    <!-- Three Native Android Apps Block -->
+    <section class="section container">
       <div class="section-head reveal">
         <div>
-          <span class="eyebrow">Mad Science &amp; Late-Night Engineering</span>
-          <h2>The Build Vault, Active Lab &amp; R&amp;D</h2>
+          <span class="eyebrow">Built With Antigravity • Tailored Per Screen</span>
+          <h2>THREE NATIVE ANDROID APPS. THREE DIFFERENT EXPERIENCES. ONE SECURITY ECOSYSTEM.</h2>
         </div>
-        <p class="section-desc">From a 450-LED living-room TV halo and a Canon-lens smartwatch projector to a 24/7 self-running cloud studio. Tap any card for the full story.</p>
+        <p class="section-desc">Instead of stretching one screen everywhere, I built three dedicated apps—each designed for how that device is actually used.</p>
       </div>
 
-      <!-- Status Tabs -->
-      <div class="status-tabs reveal" id="statusTabs"></div>
+      <div class="three-apps-grid">
+        <a href="builds.html#P-32" class="app-showcase-card reveal">
+          <div class="app-ss-wrap">
+            <img src="assets/previews/app-phone.jpg" alt="Home NVR Main Phone App" loading="lazy" />
+          </div>
+          <div class="app-ss-body">
+            <span class="app-device-pill">📱 Phone</span>
+            <h3>Control Everything</h3>
+            <p>Full command center—live feeds, camera pan/tilt, recording timeline, privacy controls, and built-in remote access.</p>
+          </div>
+        </a>
 
-      <!-- Search & Dynamic Category Pills -->
-      <div class="filter-bar reveal">
-        <div class="search-wrap">
-          <span class="search-icon" aria-hidden="true">⌕</span>
-          <input type="text" id="searchInput" placeholder="Search 30+ builds &amp; experiments (TV halo, smartwatch projector, Mehran audio, cloud studio)..." />
-        </div>
-        <div class="cat-pills" id="categoryPills"></div>
+        <a href="builds.html#P-32" class="app-showcase-card reveal">
+          <div class="app-ss-wrap">
+            <img src="assets/previews/app-tablet.jpg" alt="MediaPad Tablet Edge-to-Edge Monitor" loading="lazy" />
+          </div>
+          <div class="app-ss-body">
+            <span class="app-device-pill">📟 Tablet</span>
+            <h3>Monitor Everything</h3>
+            <p>Edge-to-edge split-screen live feeds on an upcycled 2015 tablet, with clean pan/tilt and audio controls—zero clutter.</p>
+          </div>
+        </a>
+
+        <a href="builds.html#P-33" class="app-showcase-card reveal">
+          <div class="app-ss-wrap">
+            <img src="assets/previews/app-tv.jpg" alt="Android TV Split-Screen & Motion Pop-up App" loading="lazy" />
+          </div>
+          <div class="app-ss-body">
+            <span class="app-device-pill">📺 TV</span>
+            <h3>See What Matters</h3>
+            <p>Living-room watchtower with edge-to-edge feeds, remote-control pan/tilt, and floating corner pop-ups right over YouTube or Netflix.</p>
+          </div>
+        </a>
       </div>
-
-      <!-- Visual Projects Grid -->
-      <div class="projects-grid" id="projectsGrid"></div>
     </section>
 
-    <!-- Film & Photography Showcase -->
-    <section id="visuals" class="section container">
+    <!-- Origin Story: How an ESP32 Experiment Became My Smart Home -->
+    <section class="section container">
+      <div class="origin-card reveal">
+        <span class="eyebrow eyebrow-gold">The Origin Story</span>
+        <h2>How an ESP32 Experiment Became My Smart Home</h2>
+        <div class="origin-steps">
+          <div class="origin-step">
+            <span class="ostep-num">01</span>
+            <div>
+              <strong>A Wi-Fi Sensing Test</strong>
+              <p>It started with a tiny ESP32 chip I bought to test whether Wi-Fi signals could sense people in a room.</p>
+            </div>
+          </div>
+          <div class="origin-step">
+            <span class="ostep-num">02</span>
+            <div>
+              <strong>A Portable Wi-Fi Lamp</strong>
+              <p>When that test ended, the chip sat unused—so I turned it into a portable ambient lamp with its own Wi-Fi and color wheel, even testing it in my car.</p>
+            </div>
+          </div>
+          <div class="origin-step">
+            <span class="ostep-num">03</span>
+            <div>
+              <strong>Two Cameras &amp; an Old Galaxy S8</strong>
+              <p>Later I got two cameras. Instead of buying an expensive cloud plan, I turned my old Galaxy S8 into the 24/7 server.</p>
+            </div>
+          </div>
+          <div class="origin-step">
+            <span class="ostep-num">04</span>
+            <div>
+              <strong>3 Apps &amp; Smart Doorway Lights</strong>
+              <p>One experiment led to another—three custom Android apps, TV pop-ups, and doorway lights. None of it started as a grand plan; I just kept building with what I had.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Portal Cards to Other Pages -->
+    <section class="section container">
       <div class="section-head reveal">
         <div>
-          <span class="eyebrow">13 Years Behind the Camera • 25 International Awards</span>
-          <h2>Cinematography &amp; Photography Trophy Room</h2>
-        </div>
-        <p class="section-desc">From directing official music videos in low light to freezing mid-air galloping horses and twilight horizons across Pakistan.</p>
-      </div>
-
-      <div class="visuals-showcase" id="visualsShowcase">
-        <div class="art-panel reveal">
-          <div class="art-panel-head">
-            <div>
-              <span class="mini-eyebrow">Director • Cinematographer • Editor</span>
-              <h3>Music Videos &amp; Narrative Film</h3>
-            </div>
-          </div>
-          <div id="cinemaHeroMedia"></div>
-          <div id="cinemaList" class="cinema-list"></div>
-        </div>
-
-        <div class="art-panel reveal">
-          <div class="art-panel-head">
-            <div>
-              <span class="mini-eyebrow">25x Pixoto Award Winner</span>
-              <h3>Original Photography Archive</h3>
-            </div>
-            <div class="inline-links">
-              <a id="flickrLink" href="#" target="_blank" rel="noopener" class="pill-link">Flickr Archive ↗</a>
-              <a id="pixotoLink" href="#" target="_blank" rel="noopener" class="pill-link">25 Pixoto Awards ↗</a>
-            </div>
-          </div>
-          <div id="photoHeroMedia"></div>
-          <p id="photoSummary" class="photo-summary"></p>
-          <div id="photoHighlights" class="cinema-list"></div>
-          <div id="photoGear" class="subtle-tag-row" style="margin-top:16px;"></div>
+          <span class="eyebrow">Explore the Rest of the Showroom</span>
+          <h2>Jump Straight Into Each World</h2>
         </div>
       </div>
-
-      <!-- Interactive Photography Gallery -->
-      <div class="gallery-wall-wrap reveal" id="gallery">
-        <div class="gallery-wall-head">
-          <div>
-            <span class="eyebrow eyebrow-gold">Original Clicks • Unedited Colors</span>
-            <h3>Selected Photo Gallery</h3>
-          </div>
-          <div class="cat-pills" id="galleryPills"></div>
-        </div>
-        <div class="photo-wall-grid" id="photoWallGrid"></div>
+      <div class="portal-grid">
+        <a href="gallery.html" class="portal-card reveal">
+          <span class="portal-num">02</span>
+          <h3>Photography &amp; Film</h3>
+          <p>13 untouched clicks (Supermoon, Khaira Gali stars, mountain roads), music videos, and 25 international awards.</p>
+          <span class="portal-cta">Open Gallery →</span>
+        </a>
+        <a href="builds.html" class="portal-card reveal">
+          <span class="portal-num">03</span>
+          <h3>Builds &amp; Lab Vault</h3>
+          <p>All 33+ hardware, audio, app, and automation projects—with plain-English stories and "Under the hood" tech specs.</p>
+          <span class="portal-cta">Explore 33+ Builds →</span>
+        </a>
+        <a href="poetry.html" class="portal-card reveal">
+          <span class="portal-num">04</span>
+          <h3>Poetry &amp; Writing</h3>
+          <p>Framed Urdu nazms, English birthday verse, and my own sunset photography in a distraction-free reading room.</p>
+          <span class="portal-cta">Enter Reading Room →</span>
+        </a>
       </div>
     </section>
 
-    <!-- Editorial Closing Manifesto: Letter to My Future Self (2025) -->
+    <!-- Editorial Closing Manifesto -->
     <section id="manifesto" class="section container">
       <div class="manifesto-spread reveal">
         <div class="manifesto-top">
@@ -279,22 +336,12 @@
             <em>You didn’t panic. You built.</em>”
           </h2>
         </div>
-
         <div class="manifesto-body">
-          <p>
-            “If you’re reading this, it means you’ve built something—or maybe you’re still deep in the middle of building. Either way, I need you to remember why you started.
-          </p>
-          <p>
-            You started in an era when AI was booming and self-learning systems were rewriting the rules overnight. Everyone around you was worried about being replaced or left behind. Maybe they had reason to be. <strong>But you didn’t panic. You built.</strong>
-          </p>
-          <p>
-            You built because you wanted something unmistakably yours—real tools and living systems you could wire, command, and shape with your own hands. You never wanted to sit on the sidelines watching technology happen to you. You wanted to be the one at the controls—the one who understands it under the hood and turns it into something tangible.
-          </p>
-          <p>
-            I don’t know what year it is as you read this, or which version of you is sitting with these words. But if you’ve made it this far—if you’ve built something that lasts—then I already know it’s something phenomenal.”
-          </p>
+          <p>“If you’re reading this, it means you’ve built something—or maybe you’re still deep in the middle of building. Either way, I need you to remember why you started.</p>
+          <p>You started in an era when AI was booming and self-learning systems were rewriting the rules overnight. Everyone around you was worried about being replaced or left behind. Maybe they had reason to be. <strong>But you didn’t panic. You built.</strong></p>
+          <p>You built because you wanted something unmistakably yours—real tools and living systems you could wire, command, and shape with your own hands. You wanted to be the one at the controls—the one who understands it under the hood and turns it into something tangible.</p>
+          <p>I don’t know what year it is as you read this, or which version of you is sitting with these words. But if you’ve made it this far—if you’ve built something that lasts—then I already know it’s something phenomenal.”</p>
         </div>
-
         <div class="manifesto-sig-row">
           <div class="manifesto-sig">— Robert Albert <span>• Originally written in 2025, not to remember what I built, but why I started.</span></div>
         </div>
@@ -302,7 +349,6 @@
     </section>
   </main>
 
-  <!-- Footer -->
   <footer class="footer container">
     <div class="footer-left">
       <span class="brand-mark small">RA</span>
@@ -314,190 +360,65 @@
     </div>
   </footer>
 
-  <!-- Project Story Detail Modal -->
-  <div class="modal-backdrop" id="detailModal" onclick="if(event.target===this)closeDetailModal()">
-    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="detailModalTitle">
-      <button class="modal-close" onclick="closeDetailModal()" aria-label="Close">✕</button>
-      <div id="detailModalBody"></div>
-    </div>
-  </div>
-
-  <!-- Poetry & Original Photo Gallery Reading Room Modal -->
-  <div class="modal-backdrop poetry-modal-backdrop" id="poetryModal" onclick="if(event.target===this)closePoetryModal()">
-    <div class="modal-card poetry-reading-card" role="dialog" aria-modal="true">
-      <div class="poetry-modal-toolbar">
-        <div class="font-controls" aria-label="Adjust verse text size">
-          <button class="fsize-btn" onclick="adjustPoemFont(-0.15)" title="Smaller text">A−</button>
-          <button class="fsize-btn" onclick="adjustPoemFont(0.15)" title="Larger text">A+</button>
-        </div>
-        <button class="modal-close static-close" onclick="closePoetryModal()" aria-label="Close Reading Room">✕</button>
-      </div>
-      <div id="poetryModalBody"></div>
-    </div>
-  </div>
-
-  <!-- Full-Screen Photo Lightbox Modal -->
-  <div class="modal-backdrop" id="lightboxModal" onclick="if(event.target===this)closeLightbox()">
-    <div class="modal-card lightbox-card" role="dialog" aria-modal="true">
-      <div class="lightbox-toolbar">
-        <span id="lbCounter" class="pcard-cat"></span>
-        <div style="display:flex;gap:8px;align-items:center;">
-          <button class="fsize-btn" onclick="stepLightbox(-1)" aria-label="Previous photo">← Prev</button>
-          <button class="fsize-btn" onclick="stepLightbox(1)" aria-label="Next photo">Next →</button>
-          <button class="modal-close static-close" onclick="closeLightbox()" aria-label="Close">✕</button>
-        </div>
-      </div>
-      <div class="lightbox-img-wrap">
-        <img id="lbImg" src="" alt="" />
-      </div>
-      <div class="lightbox-meta">
-        <h3 id="lbTitle" style="margin:0 0 4px;"></h3>
-        <div id="lbSpecs" style="font-size:0.8rem;color:var(--gold);margin-bottom:6px;font-weight:600;"></div>
-        <p id="lbCaption" style="margin:0;color:var(--text-muted);font-size:0.9rem;"></p>
-      </div>
-    </div>
-  </div>
-
-  <!-- Hidden Author Content Studio Modal (Triggered via Ctrl/Cmd+Shift+A or discreet footer ✦) -->
+  <!-- Hidden Author Content Studio Modal -->
   <div class="modal-backdrop" id="authorModal" onclick="if(event.target===this)closeAuthorModal()">
     <div class="modal-card" role="dialog" aria-modal="true">
       <button class="modal-close" onclick="closeAuthorModal()" aria-label="Close">✕</button>
       <span class="eyebrow">Author Content Studio (Ctrl + Shift + A)</span>
       <h3 style="margin:4px 0 6px;">Add a New Build or Poem</h3>
-      <p class="modal-note">Preview new entries live in your browser, and download the updated <code>projects.js</code> or <code>art.js</code> file in one click.</p>
-
+      <p class="modal-note">Preview new entries live in your browser, and download the updated <code>projects.js</code> or <code>art.js</code> file.</p>
       <div class="author-tabs">
         <button class="atab active" id="tabBtnProj" onclick="switchAuthorTab('project')">New Build / Idea</button>
         <button class="atab" id="tabBtnPoem" onclick="switchAuthorTab('poem')">New Poem &amp; Photo</button>
       </div>
-
-      <!-- Project Form -->
       <div id="authorProjForm">
         <div class="form-row2">
-          <div class="fgroup">
-            <label>Section / Status</label>
-            <select id="apStatus">
-              <option value="COMPLETED">Completed</option>
-              <option value="UNDER PROCESS">In the Lab</option>
-              <option value="BRAINSTORMING">R&amp;D Idea</option>
-            </select>
-          </div>
-          <div class="fgroup">
-            <label>Category (pick or type a new one)</label>
-            <input type="text" id="apCategory" list="catSuggestions" placeholder="e.g. IoT & Hardware" />
-            <datalist id="catSuggestions">
-              <option value="Automation & Software"></option>
-              <option value="IoT & Hardware"></option>
-              <option value="Networking & Security"></option>
-              <option value="OS & Device Tuning"></option>
-              <option value="Audio & Automotive"></option>
-              <option value="Web & Creative"></option>
-            </datalist>
-          </div>
+          <div class="fgroup"><label>Section</label><select id="apStatus"><option value="COMPLETED">Completed</option><option value="UNDER PROCESS">In the Lab</option><option value="BRAINSTORMING">R&amp;D Idea</option></select></div>
+          <div class="fgroup"><label>Category</label><input type="text" id="apCategory" placeholder="IoT & Hardware" /></div>
         </div>
         <div class="form-row2">
-          <div class="fgroup">
-            <label>Build Title</label>
-            <input type="text" id="apTitle" placeholder="e.g. Screen-Reactive Ambilight Controller" />
-          </div>
-          <div class="fgroup">
-            <label>Timeline</label>
-            <input type="text" id="apTimeline" placeholder="e.g. Jan 2027" />
-          </div>
+          <div class="fgroup"><label>Title</label><input type="text" id="apTitle" /></div>
+          <div class="fgroup"><label>Timeline</label><input type="text" id="apTimeline" placeholder="2027" /></div>
         </div>
         <div class="form-row2">
-          <div class="fgroup">
-            <label>Preview Media Path or URL (optional)</label>
-            <input type="text" id="apMediaSrc" placeholder="assets/previews/my-build.jpg or .gif / .mp4" />
-          </div>
-          <div class="fgroup">
-            <label>Media Type</label>
-            <select id="apMediaType">
-              <option value="image">Image (.jpg / .png / .webp)</option>
-              <option value="gif">Looping GIF (.gif)</option>
-              <option value="video">Looping Video (.mp4 / .webm)</option>
-            </select>
-          </div>
+          <div class="fgroup"><label>Preview Media Path</label><input type="text" id="apMediaSrc" placeholder="assets/previews/..." /></div>
+          <div class="fgroup"><label>Media Type</label><select id="apMediaType"><option value="image">Image</option><option value="gif">GIF</option><option value="video">Video</option></select></div>
         </div>
-        <div class="fgroup">
-          <label>Story Summary (1–2 sentences)</label>
-          <textarea id="apSummary" rows="2"></textarea>
-        </div>
-        <div class="fgroup">
-          <label>Tools / Tech Tags (comma-separated, shown subtly)</label>
-          <input type="text" id="apStack" placeholder="ESP32-S3, WS2811, C++" />
-        </div>
-        <div class="fgroup">
-          <label>What Was Built / Highlights (one bullet per line)</label>
-          <textarea id="apHighlights" rows="3"></textarea>
-        </div>
-        <div class="fgroup">
-          <label>Cool Problems Solved (optional, one per line)</label>
-          <textarea id="apWins" rows="2"></textarea>
-        </div>
-        <div class="fgroup">
-          <label>Next Lab Milestone (optional)</label>
-          <input type="text" id="apNext" placeholder="Next step in the lab..." />
-        </div>
+        <div class="fgroup"><label>Summary</label><textarea id="apSummary" rows="2"></textarea></div>
+        <div class="fgroup"><label>Tech Tags (comma-separated)</label><input type="text" id="apStack" /></div>
+        <div class="fgroup"><label>Highlights (one per line)</label><textarea id="apHighlights" rows="3"></textarea></div>
+        <div class="fgroup"><label>Problems Solved (one per line)</label><textarea id="apWins" rows="2"></textarea></div>
+        <div class="fgroup"><label>Next Milestone</label><input type="text" id="apNext" /></div>
         <div class="modal-actions">
-          <button class="btn btn-primary" onclick="addProjectFromAuthor()">Add &amp; Preview Live</button>
+          <button class="btn btn-primary" onclick="addProjectFromAuthor()">Add &amp; Save Draft</button>
           <button class="btn btn-outline" onclick="downloadUpdatedProjectsJS()">Download projects.js</button>
         </div>
       </div>
-
-      <!-- Poem Form -->
       <div id="authorPoemForm" style="display:none;">
         <div class="form-row2">
-          <div class="fgroup">
-            <label>Urdu Title (or leave blank for English)</label>
-            <input type="text" id="auTitleUrdu" dir="rtl" placeholder="مثلاً: ڈھلتا سورج" />
-          </div>
-          <div class="fgroup">
-            <label>Roman / English Title</label>
-            <input type="text" id="auTitleRoman" placeholder="e.g. Dhalta Sooraj" />
-          </div>
+          <div class="fgroup"><label>Urdu Title</label><input type="text" id="auTitleUrdu" dir="rtl" /></div>
+          <div class="fgroup"><label>Roman / English Title</label><input type="text" id="auTitleRoman" /></div>
         </div>
         <div class="form-row2">
-          <div class="fgroup">
-            <label>Language</label>
-            <select id="auLang">
-              <option value="ur">Urdu (Nastaliq RTL)</option>
-              <option value="en">English Verse</option>
-            </select>
-          </div>
-          <div class="fgroup">
-            <label>Original Photo Path/URL (optional)</label>
-            <input type="text" id="auPhoto" placeholder="assets/poetry/my-shot.jpg" />
-          </div>
+          <div class="fgroup"><label>Language</label><select id="auLang"><option value="ur">Urdu</option><option value="en">English</option></select></div>
+          <div class="fgroup"><label>Photo Path</label><input type="text" id="auPhoto" /></div>
         </div>
         <div class="form-row2">
-          <div class="fgroup">
-            <label>Form (Ghazal / Nazm / Sher / Poem)</label>
-            <input type="text" id="auForm" placeholder="Original Sher & Photography" />
-          </div>
-          <div class="fgroup">
-            <label>Date / Occasion</label>
-            <input type="text" id="auDate" placeholder="December 2026" />
-          </div>
+          <div class="fgroup"><label>Form</label><input type="text" id="auForm" /></div>
+          <div class="fgroup"><label>Date</label><input type="text" id="auDate" /></div>
         </div>
-        <div class="fgroup">
-          <label>Verses (one line per line)</label>
-          <textarea id="auLines" rows="4"></textarea>
-        </div>
-        <div class="fgroup">
-          <label>Story / Behind-the-Shot Note (optional)</label>
-          <textarea id="auNote" rows="2"></textarea>
-        </div>
+        <div class="fgroup"><label>Verses</label><textarea id="auLines" rows="4"></textarea></div>
+        <div class="fgroup"><label>Note</label><textarea id="auNote" rows="2"></textarea></div>
         <div class="modal-actions">
-          <button class="btn btn-primary" onclick="addPoemFromAuthor()">Add Poem &amp; Preview</button>
+          <button class="btn btn-primary" onclick="addPoemFromAuthor()">Add &amp; Save Draft</button>
           <button class="btn btn-outline" onclick="downloadUpdatedArtJS()">Download art.js</button>
         </div>
       </div>
     </div>
   </div>
 
-  <script src="data/projects.js?v=18"></script>
-  <script src="data/art.js?v=18"></script>
-  <script src="app.js?v=18"></script>
+  <script src="data/projects.js?v=19"></script>
+  <script src="data/art.js?v=19"></script>
+  <script src="app.js?v=19"></script>
 </body>
 </html>

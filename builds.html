@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Builds &amp; Lab — Robert Albert</title>
+  <meta name="description" content="33+ hardware, smart home, Android app, audio, and automation projects built by Robert Albert." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=19" />
+</head>
+<body data-page="builds">
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <div class="bg-orb orb-1" aria-hidden="true"></div>
+  <div class="bg-orb orb-3" aria-hidden="true"></div>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">RA</span>
+        <span class="brand-text">Robert Albert</span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="gallery.html">Photos &amp; Film</a>
+        <a href="builds.html" class="active-nav">Builds &amp; Lab</a>
+        <a href="poetry.html">Poetry</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" title="Switch Dark / Light Mode" aria-label="Toggle Dark or Light Mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Open Navigation Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section id="work" class="section container" style="padding-top:42px;">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">Page 3 of 4 • The Workshop &amp; Build Log</span>
+          <h1>Builds, Active Lab &amp; R&amp;D</h1>
+        </div>
+        <p class="section-desc">Plain-English stories on every card—tap any build to open the full story and peek "Under the hood" for the technical specs.</p>
+      </div>
+
+      <div class="status-tabs reveal" id="statusTabs"></div>
+
+      <div class="filter-bar reveal">
+        <div class="search-wrap">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input type="text" id="searchInput" placeholder="Search 33+ builds (smart home, door lights, Mehran audio, Android apps, Wi-Fi)..." />
+        </div>
+        <div class="cat-pills" id="categoryPills"></div>
+      </div>
+
+      <div class="projects-grid" id="projectsGrid"></div>
+
+      <div class="page-next-row reveal">
+        <a href="gallery.html" class="btn btn-ghost">← Back: Photos &amp; Film</a>
+        <a href="poetry.html" class="btn btn-primary">Next: Original Poetry →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <div class="footer-left">
+      <span class="brand-mark small">RA</span>
+      <span>© <span id="yearSpan"></span> Robert Albert — Built from scratch with code, coffee, and curiosity.</span>
+    </div>
+    <div class="footer-right">
+      <a href="#top" class="back-top-link">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <!-- Project Story Detail Modal -->
+  <div class="modal-backdrop" id="detailModal" onclick="if(event.target===this)closeDetailModal()">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="detailModalTitle">
+      <button class="modal-close" onclick="closeDetailModal()" aria-label="Close">✕</button>
+      <div id="detailModalBody"></div>
+    </div>
+  </div>
+
+  <script src="data/projects.js?v=19"></script>
+  <script src="data/art.js?v=19"></script>
+  <script src="app.js?v=19"></script>
+</body>
+</html>

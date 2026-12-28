@@ -851,3 +851,69 @@
   observeReveals(document);
   initBragCountUp();
 })();
+
+// ==========================================================================
+// 4-PAGE SHOWROOM INTERACTIONS (SCROLL PROGRESS, LED SIM, NODE MESH, SWIPE, DEEP-LINK)
+// ==========================================================================
+window.setLedSim = function (mode, label, btn) {
+  var bar = document.getElementById("ledStripBar");
+  var status = document.getElementById("ledSimStatus");
+  if (!bar || !status) return;
+  bar.classList.remove("mode-blue", "mode-red", "mode-green");
+  bar.classList.add("mode-" + mode);
+  status.textContent = label;
+  document.querySelectorAll(".led-sim-btn").forEach(function (b) {
+    b.classList.remove("active");
+  });
+  if (btn) btn.classList.add("active");
+};
+
+document.addEventListener("DOMContentLoaded", function () {
+  var progressEl = document.getElementById("scrollProgress");
+  if (progressEl) {
+    window.addEventListener("scroll", function () {
+      var docH = document.documentElement.scrollHeight - window.innerHeight;
+      var pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
+      progressEl.style.width = pct + "%";
+    }, { passive: true });
+  }
+
+  var nodeMesh = document.getElementById("nodeMesh");
+  var nodeExplainBox = document.getElementById("nodeExplainBox");
+  if (nodeMesh && nodeExplainBox) {
+    nodeMesh.querySelectorAll(".node-card").forEach(function (card) {
+      card.addEventListener("click", function () {
+        nodeMesh.querySelectorAll(".node-card").forEach(function (c) { c.classList.remove("active-node"); });
+        card.classList.add("active-node");
+        var explain = card.getAttribute("data-explain");
+        if (explain) nodeExplainBox.textContent = explain;
+      });
+    });
+  }
+
+  var swipeZone = document.getElementById("lbSwipeZone");
+  if (swipeZone) {
+    var touchStartX = 0;
+    swipeZone.addEventListener("touchstart", function (e) {
+      if (e.changedTouches && e.changedTouches.length) {
+        touchStartX = e.changedTouches[0].screenX;
+      }
+    }, { passive: true });
+    swipeZone.addEventListener("touchend", function (e) {
+      if (!e.changedTouches || !e.changedTouches.length) return;
+      var dx = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(dx) > 45) {
+        var btn = document.getElementById(dx < 0 ? "lbNext" : "lbPrev");
+        if (btn) btn.click();
+      }
+    }, { passive: true });
+  }
+
+  if (window.location.hash && /^#P-\d+$/i.test(window.location.hash)) {
+    var targetId = window.location.hash.slice(1).toUpperCase();
+    setTimeout(function () {
+      var card = document.querySelector('[data-id="' + targetId + '"]');
+      if (card) card.click();
+    }, 120);
+  }
+});

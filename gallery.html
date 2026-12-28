@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Photography &amp; Film — Robert Albert</title>
+  <meta name="description" content="13 untouched photographs, music video direction, and 25 international photography awards by Robert Albert." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=19" />
+</head>
+<body data-page="gallery">
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <div class="bg-orb orb-1" aria-hidden="true"></div>
+  <div class="bg-orb orb-2" aria-hidden="true"></div>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">RA</span>
+        <span class="brand-text">Robert Albert</span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="gallery.html" class="active-nav">Photos &amp; Film</a>
+        <a href="builds.html">Builds &amp; Lab</a>
+        <a href="poetry.html">Poetry</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" title="Switch Dark / Light Mode" aria-label="Toggle Dark or Light Mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Open Navigation Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="section container" style="padding-top:42px;">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow eyebrow-gold">Page 2 of 4 • 13 Years Behind the Lens</span>
+          <h1>Photography &amp; Film Archive</h1>
+        </div>
+        <p class="section-desc">Untouched colors, real-world lighting, music video direction, and 25 international photography awards. Tap any photo to open the swipeable lightbox.</p>
+      </div>
+
+      <!-- Interactive Photography Gallery -->
+      <div class="gallery-wall-wrap reveal" id="gallery" style="margin-top:0;">
+        <div class="gallery-wall-head">
+          <div>
+            <span class="eyebrow eyebrow-gold">Original Clicks • Unedited Colors</span>
+            <h3>Selected Photo Gallery</h3>
+          </div>
+          <div class="cat-pills" id="galleryPills"></div>
+        </div>
+        <div class="photo-wall-grid" id="photoWallGrid"></div>
+      </div>
+
+      <!-- Cinematography & Awards Trophy Panels -->
+      <div class="visuals-showcase" id="visualsShowcase" style="margin-top:44px;">
+        <div class="art-panel reveal">
+          <div class="art-panel-head">
+            <div>
+              <span class="mini-eyebrow">Director • Cinematographer • Editor</span>
+              <h3>Music Videos &amp; Narrative Film</h3>
+            </div>
+          </div>
+          <div id="cinemaHeroMedia"></div>
+          <div id="cinemaList" class="cinema-list"></div>
+        </div>
+
+        <div class="art-panel reveal">
+          <div class="art-panel-head">
+            <div>
+              <span class="mini-eyebrow">25x Pixoto Award Winner</span>
+              <h3>Original Photography Highlights</h3>
+            </div>
+            <div class="inline-links">
+              <a id="flickrLink" href="#" target="_blank" rel="noopener" class="pill-link">Flickr Archive ↗</a>
+              <a id="pixotoLink" href="#" target="_blank" rel="noopener" class="pill-link">25 Pixoto Awards ↗</a>
+            </div>
+          </div>
+          <div id="photoHeroMedia"></div>
+          <p id="photoSummary" class="photo-summary"></p>
+          <div id="photoHighlights" class="cinema-list"></div>
+          <div id="photoGear" class="subtle-tag-row" style="margin-top:16px;"></div>
+        </div>
+      </div>
+
+      <div class="page-next-row reveal">
+        <a href="index.html" class="btn btn-ghost">← Back to Home</a>
+        <a href="builds.html" class="btn btn-primary">Next: Builds &amp; Lab (33+ Projects) →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <div class="footer-left">
+      <span class="brand-mark small">RA</span>
+      <span>© <span id="yearSpan"></span> Robert Albert — Built from scratch with code, coffee, and curiosity.</span>
+    </div>
+    <div class="footer-right">
+      <a href="#top" class="back-top-link">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <!-- Full-Screen Swipeable Photo Lightbox Modal -->
+  <div class="modal-backdrop" id="lightboxModal" onclick="if(event.target===this)closeLightbox()">
+    <div class="modal-card lightbox-card" role="dialog" aria-modal="true">
+      <div class="lightbox-toolbar">
+        <span id="lbCounter" class="pcard-cat"></span>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button class="fsize-btn" onclick="stepLightbox(-1)" aria-label="Previous photo">← Prev</button>
+          <button class="fsize-btn" onclick="stepLightbox(1)" aria-label="Next photo">Next →</button>
+          <button class="modal-close static-close" onclick="closeLightbox()" aria-label="Close">✕</button>
+        </div>
+      </div>
+      <div class="lightbox-img-wrap" id="lbSwipeZone">
+        <img id="lbImg" src="" alt="" />
+      </div>
+      <div class="lightbox-meta">
+        <h3 id="lbTitle" style="margin:0 0 4px;"></h3>
+        <div id="lbSpecs" style="font-size:0.8rem;color:var(--gold);margin-bottom:6px;font-weight:600;"></div>
+        <p id="lbCaption" style="margin:0;color:var(--text-muted);font-size:0.9rem;"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="data/projects.js?v=19"></script>
+  <script src="data/art.js?v=19"></script>
+  <script src="app.js?v=19"></script>
+</body>
+</html>

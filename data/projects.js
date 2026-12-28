@@ -98,20 +98,20 @@ window.PROJECTS = [
   },
   {
     id: "P-31",
-    title: "Local-First Home NVR, Edge-AI Vision & BLE Hardware Alert Ecosystem",
+    title: "Repurposed Old Devices Turned Into a Smart Home Surveillance System",
     category: "IoT & Hardware",
     status: "COMPLETED",
     isCrownJewel: true,
     featured: true,
-    timeline: "Dec 2026 — Flagship Ecosystem (Running 24/7)",
+    timeline: "Dec 2026 — Running 24/7",
     relatedIds: ["P-32", "P-33", "P-02"],
     media: {
       type: "image",
       src: "assets/previews/home-nvr-s8.jpg",
-      alt: "Home NVR dark web dashboard streaming Living Room and Doorway WebRTC feeds with ONVIF PTZ controls"
+      alt: "Home NVR dark web dashboard streaming Living Room and Doorway feeds"
     },
     summary:
-      "Ditched paid cloud camera subscriptions by engineering a 100% self-owned, 4-node smart surveillance ecosystem: an unrooted Galaxy S8 running a sub-0.5s WebRTC NVR & 24-hour pinch-to-zoom DVR, 5 TB tiered cloud archival, a local GPU vision LLM (Moondream2) + 99.5% cosine-similarity recognizer, and an ESP32-S3 that flashes a Bluetooth doorway LED strip Blue for family and Red for cat intrusions.",
+      "I turned an old 2017 Galaxy S8 and spare home hardware into a 24/7 smart home security system with zero monthly subscriptions—streaming instant live video, backing up to 5 TB cloud storage, and flashing doorway lights when someone walks up.",
     stack: [
       "Galaxy S8 NVR (Termux)",
       "go2rtc WebRTC + FFmpeg 9.1",
@@ -126,7 +126,7 @@ window.PROJECTS = [
       "1. Pocket NVR Core & Sub-0.5s WebRTC (Galaxy S8 + go2rtc + Python 3.14): Unrooted Snapdragon 835 handset (3.3 GB RAM, 48 GB storage) remuxing dual V380 Pro RTSP feeds to strip non-standard empty AAC headers—serving <0.5s WebRTC live video with SD/HD toggles, 9 REST API endpoints, and HTTP 206 Partial Content byte-range streaming for smooth mobile Chrome scrubbing.",
       "2. Dual-Camera 24/7 Recording, 5 TB Cloud Tiering & On-Device Timelapses: Zero-reencode (-c:v copy -an) 5-minute MP4 segments across both cameras with 3-day local S8 retention, 30-minute rclone custom-OAuth sync to 5 TB Google Drive (30-day archive), root-free direct browser cloud playback (rclone serve http), and on-phone FFmpeg 30×–45× timelapses.",
       "3. Touch Swipe-to-PTZ, IR & 4-Second Anti-Glare Auto-Exposure: Full ONVIF WS-Security ContinuousMove/Stop, P1/P2 presets, direct drag/swipe-on-video pan/tilt, IR (AUTO/ON/OFF) control, and a 4-second luminance analyzer (SetImagingSettings) that drops Brightness (35) and boosts Contrast (60) whenever bulbs or doorway LEDs cause washout.",
-      "4. Hybrid Edge-AI Vision (Local GPU Moondream2 + 99.5% Matcher + MacroDroid + Cat Alarm): Captures 5-second motion clips and t=2s keyframes; pairs a 0.995 cosine-similarity multi-tag offline recognizer (Me, Mom, Wife, House Help, Guests, Delivery, Cat, Ignore + custom sentences, trainable live via MacroDroid notification forwarding and sorted with InsightFace) with local laptop GPU Ollama (Moondream2 + Gemini fallback) to fire rich ntfy alerts—including urgent CAT ALERT sirens.",
+      "4. Motion Clips & AI Tagging (In-Progress R&D): Captures 5-second motion clips and keyframes; currently building and labeling a local dataset (via MacroDroid + NVR AI Tagger) to train offline person/cat recognition.",
       "5. ESP32-S3 Dual-Mode Lamp + Bluetooth Doorway LED Color Alerts: Custom WIFI_AP_STA firmware preserves the standalone captive-portal RGB lamp (/) while maintaining a self-healing BLE connection to an ELK-BLEDOM doorway LED strip (/strip)—automatically lighting the door for 30s on AI triggers: Blue (Me & Family), Red (Cat Intrusion), or Green (General Motion).",
       "6. 24-Hour Pinch-to-Zoom Timeline, TV Kiosk, 4G Tailscale & 60s Self-Healing Watchdog: Interactive 00:00→24:00 scrubber with 2-finger pinch-to-zoom, 10-min ticks, 1×–10× speed & auto-next-clip; distraction-free ?kiosk=1 TV/MediaPad collage; 100vw×100vh Focus Mode; userspace Tailscale Tap-to-Stream 4G view; and a 60-second watchdog.sh daemon keeping all 6 background services immortal."
     ],
@@ -145,9 +145,10 @@ window.PROJECTS = [
     timeline: "Nov – Dec 2026",
     relatedIds: ["P-31", "P-32"],
     media: {
-      type: "image",
-      src: "assets/previews/esp32-tv-bias.jpg",
-      alt: "Addressable RGB LED lighting controlled by ESP32-S3"
+      type: "video",
+      src: "assets/previews/door-leds-clip.mp4",
+      poster: "assets/previews/esp32-tv-bias.jpg",
+      alt: "Doorway LED strip lighting up automatically on camera trigger"
     },
     summary:
       "A custom Wi-Fi & Bluetooth ESP32-S3 lighting controller with its own built-in color-wheel web app, paired with a 5-meter addressable LED strip mounted on the door that automatically reacts to camera motion alerts.",
@@ -171,9 +172,10 @@ window.PROJECTS = [
     featured: true,
     timeline: "Running 24/7 in the Cloud",
     media: {
-      type: "image",
-      src: "assets/previews/cloud-media-studio.jpg",
-      alt: "Autonomous cloud video rendering waveforms and storyboards"
+      type: "video",
+      src: "assets/previews/5-channels-showcase.mp4",
+      poster: "assets/previews/5-channels-poster.jpg",
+      alt: "5 AI-Automated Channels — 8,333+ Views, 278 Videos, 24/7 Autopilot"
     },
     summary:
       "An entire 24/7 digital production crew built in Python—researching stories, writing scripts, generating lifelike English & Urdu voiceovers, rendering captions & B-roll, and publishing 100+ episodes automatically.",
@@ -649,6 +651,38 @@ window.PROJECTS = [
     stack: ["3D Video Storyboards", "9:16 Cinema Prompts"],
     highlights: [
       "Scripted a 4-scene birthday storyboard and rendered the opening 3D animated scene."
+    ],
+    engineeringWins: [],
+    nextMilestone: ""
+  },
+  {
+    id: "P-34",
+    title: "Invisible Presence — Sensing Movement With Wi-Fi Waves",
+    category: "IoT & Hardware",
+    status: "BRAINSTORMING",
+    featured: false,
+    timeline: "R&D Experiment",
+    summary:
+      "Using an ESP32-S3 and a spare Huawei E5573c 4G hotspot to measure how human movement bends Wi-Fi signals—and comparing it against camera motion timestamps.",
+    stack: ["ESP32-S3 Wi-Fi CSI", "Huawei E5573c", "Presence Fusion"],
+    highlights: [
+      "Exploring whether Wi-Fi Channel State Information (CSI) can detect movement in camera blind spots or reduce false alerts."
+    ],
+    engineeringWins: [],
+    nextMilestone: ""
+  },
+  {
+    id: "P-35",
+    title: "Home NVR Windows Desktop App",
+    category: "Automation & Software",
+    status: "BRAINSTORMING",
+    featured: false,
+    timeline: "Planned Next",
+    summary:
+      "A native Windows desktop companion app for my Home NVR so I can monitor both cameras, scrub recordings, and control PTZ straight from my laptop.",
+    stack: ["Windows Desktop", "Home NVR API", "Low-Latency Video"],
+    highlights: [
+      "Next software build after finishing the AI dataset tagging pipeline."
     ],
     engineeringWins: [],
     nextMilestone: ""

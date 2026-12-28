@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Original Poetry — Robert Albert</title>
+  <meta name="description" content="Original Urdu nazms, couplets, and English poetry paired with Robert Albert's own photography." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=19" />
+</head>
+<body data-page="poetry">
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <div class="bg-orb orb-2" aria-hidden="true"></div>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">RA</span>
+        <span class="brand-text">Robert Albert</span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="gallery.html">Photos &amp; Film</a>
+        <a href="builds.html">Builds &amp; Lab</a>
+        <a href="poetry.html" class="active-nav">Poetry</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" title="Switch Dark / Light Mode" aria-label="Toggle Dark or Light Mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Open Navigation Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section id="poetry" class="section gallery-section" style="padding-top:42px;border-top:none;">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow eyebrow-gold">Page 4 of 4 • Shot Through My Lens • Written In My Words</span>
+            <h1 class="poetry-heading" style="margin:0;font-size:clamp(1.7rem,3vw,2.3rem);">
+              <span>Original Poetry &amp; Visual Verse</span>
+              <span class="urdu-badge" lang="ur" dir="rtl">اردو شاعری</span>
+            </h1>
+          </div>
+          <p class="section-desc">Quiet reflections written in Urdu and English—framed for unhurried reading. Tap any piece to open the full-screen Reading Room.</p>
+        </div>
+
+        <div class="poetry-gallery-grid" id="poetryGrid"></div>
+
+        <div class="page-next-row reveal">
+          <a href="builds.html" class="btn btn-ghost">← Back: Builds &amp; Lab</a>
+          <a href="index.html" class="btn btn-primary">Return to Home ↑</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <div class="footer-left">
+      <span class="brand-mark small">RA</span>
+      <span>© <span id="yearSpan"></span> Robert Albert — Built from scratch with code, coffee, and curiosity.</span>
+    </div>
+    <div class="footer-right">
+      <a href="#top" class="back-top-link">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <!-- Poetry & Original Photo Gallery Reading Room Modal -->
+  <div class="modal-backdrop poetry-modal-backdrop" id="poetryModal" onclick="if(event.target===this)closePoetryModal()">
+    <div class="modal-card poetry-reading-card" role="dialog" aria-modal="true">
+      <div class="poetry-modal-toolbar">
+        <div class="font-controls" aria-label="Adjust verse text size">
+          <button class="fsize-btn" onclick="adjustPoemFont(-0.15)" title="Smaller text">A−</button>
+          <button class="fsize-btn" onclick="adjustPoemFont(0.15)" title="Larger text">A+</button>
+        </div>
+        <button class="modal-close static-close" onclick="closePoetryModal()" aria-label="Close Reading Room">✕</button>
+      </div>
+      <div id="poetryModalBody"></div>
+    </div>
+  </div>
+
+  <script src="data/projects.js?v=19"></script>
+  <script src="data/art.js?v=19"></script>
+  <script src="app.js?v=19"></script>
+</body>
+</html>
